@@ -21,7 +21,7 @@ export async function POST(request: Request) {
     const options = {
       plan_id: plan_id,
       total_count: total_count,
-      customer_notify: 1,
+      customer_notify: 1 as const,
     };
 
     const subscription = await razorpay.subscriptions.create(options);
