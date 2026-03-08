@@ -1,65 +1,226 @@
-import Image from "next/image";
+"use client";
+
+import React, { useEffect, useRef } from 'react';
+import Image from 'next/image';
+import Link from 'next/link';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { HeroScene } from '../components/3d/HeroScene';
+import { SubscribeForm } from '../components/community/SubscribeForm';
+
+gsap.registerPlugin(ScrollTrigger);
 
 export default function Home() {
+  const heroRef = useRef<HTMLDivElement>(null);
+  const donationRef = useRef<HTMLDivElement>(null);
+  const featureRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    // Hero Animations
+    const ctx = gsap.context(() => {
+      gsap.fromTo(".hero-element", 
+        { y: 50, opacity: 0 }, 
+        { y: 0, opacity: 1, duration: 1, stagger: 0.15, ease: "power3.out" }
+      );
+
+      gsap.fromTo(".screenshot-element",
+        { y: 100, opacity: 0, scale: 0.95, rotationX: 10 },
+        { y: 0, opacity: 1, scale: 1, rotationX: 0, duration: 1.5, delay: 0.5, ease: "power4.out" }
+      );
+      
+      gsap.fromTo(".search-bar-mock",
+        { y: -20, opacity: 0 },
+        { y: 0, opacity: 1, duration: 1, delay: 1, ease: "elastic.out(1, 0.5)" }
+      );
+
+      // Scroll Animations
+      gsap.fromTo(donationRef.current,
+        { y: 50, opacity: 0 },
+        {
+          y: 0, opacity: 1, duration: 1, ease: "power3.out",
+          scrollTrigger: {
+            trigger: donationRef.current,
+            start: "top 80%",
+          }
+        }
+      );
+
+      gsap.fromTo(".feature-card",
+        { y: 50, opacity: 0 },
+        {
+          y: 0, opacity: 1, duration: 0.8, stagger: 0.2, ease: "power3.out",
+          scrollTrigger: {
+            trigger: featureRef.current,
+            start: "top 80%",
+          }
+        }
+      );
+
+    }, heroRef);
+
+    return () => ctx.revert();
+  }, []);
+
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
+    <div className="flex flex-col min-h-screen" ref={heroRef}>
+      {/* Hero Section */}
+      <section className="relative w-full min-h-[95vh] flex items-center justify-center overflow-hidden py-24">
+        <div className="absolute inset-0 bg-gradient-to-br from-blue-900/10 via-black to-purple-900/10" />
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(255,255,255,0.03)_1px,transparent_1px)] bg-[length:24px_24px]" />
+        
+        <HeroScene />
+        
+        <div className="z-10 text-center px-4 max-w-5xl mx-auto flex flex-col items-center">
+          <div className="hero-element inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-sm font-medium text-blue-400 mb-8 backdrop-blur-md">
+            <span className="relative flex h-2 w-2">
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-400 opacity-75"></span>
+              <span className="relative inline-flex rounded-full h-2 w-2 bg-blue-500"></span>
+            </span>
+            Open Source Pre-Release
+          </div>
+          <h1 className="hero-element text-5xl md:text-8xl font-bold tracking-tighter mb-6 bg-clip-text text-transparent bg-gradient-to-b from-white to-white/60">
+            The Engine for <br /> Next-Gen AI
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+          <p className="hero-element text-lg md:text-xl text-zinc-400 max-w-2xl mx-auto mb-10 leading-relaxed font-light">
+            ZepraBrowser is a from-scratch rendering and Javascript engine prioritizing security, raw performance, and uncompromised graphical power via NXRender.
           </p>
+          
+          <div className="hero-element flex flex-col sm:flex-row gap-4 items-center">
+            <Link href="/docs" className="px-8 py-4 bg-white text-black font-semibold rounded-full hover:bg-zinc-200 transition-colors">
+              Read Documentation
+            </Link>
+            <Link 
+               href="/donate"
+               className="px-8 py-4 bg-white/10 hover:bg-white/20 border border-white/10 text-white font-semibold rounded-full backdrop-blur-md transition-colors"
+            >
+              Support the Project
+            </Link>
+          </div>
+
+          {/* Screenshot Preview with Animated Ketivee Search integration */}
+          <div className="screenshot-element mt-16 relative w-full max-w-5xl mx-auto rounded-xl border border-white/10 shadow-[0_0_80px_rgba(37,99,235,0.2)] bg-[#1a1b1e] [perspective:1000px] flex flex-col">
+            
+            {/* Fake Mac / Browser Native Titlebar */}
+            <div className="h-10 border-b border-white/10 bg-[#1e2024] flex items-center px-4 gap-4 z-20">
+              <div className="flex items-center gap-2">
+                <div className="w-3 h-3 rounded-full bg-red-500/80"></div>
+                <div className="w-3 h-3 rounded-full bg-yellow-500/80"></div>
+                <div className="w-3 h-3 rounded-full bg-green-500/80"></div>
+              </div>
+              
+              {/* Animated Ketivee Search Overlay */}
+              <div className="search-bar-mock flex-1 max-w-lg mx-auto bg-black/40 border border-white/5 rounded-md h-7 flex items-center justify-center text-xs text-zinc-500">
+                <span className="flex items-center gap-2">
+                   Powered by Ketivee Search
+                </span>
+              </div>
+            </div>
+
+            <div className="relative w-full overflow-hidden rounded-b-xl">
+              <div className="absolute inset-0 bg-gradient-to-b from-transparent to-black/80 z-10 pointer-events-none"></div>
+              <Image 
+                src="/resources/mainwindow default.png" 
+                alt="ZepraBrowser Interface" 
+                width={1400} 
+                height={900} 
+                className="w-full h-auto object-cover opacity-90 transition-transform duration-1000 origin-top hover:scale-[1.02]"
+              />
+            </div>
+          </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+      </section>
+
+      {/* Donation Section */}
+      <section id="donate" className="py-24 px-8 bg-black relative" ref={donationRef}>
+        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-3/4 inset-x-0 h-[1px] bg-gradient-to-r from-transparent via-blue-500/50 to-transparent"></div>
+        <div className="max-w-6xl mx-auto">
+          <div className="relative rounded-3xl overflow-hidden glass-panel border border-white/10 bg-gradient-to-b from-blue-900/10 to-transparent p-1 md:p-12">
+            <div className="absolute inset-0 bg-[linear-gradient(to_right,#4f4f4f2e_1px,transparent_1px),linear-gradient(to_bottom,#4f4f4f2e_1px,transparent_1px)] bg-[size:14px_24px] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)]"></div>
+            <div className="relative z-10 flex flex-col md:flex-row items-center gap-12 text-center md:text-left p-8">
+              <div className="flex-1">
+                <h2 className="text-4xl md:text-5xl font-bold tracking-tight mb-4 text-white">
+                  Join the Zepra Community
+                </h2>
+                <div className="inline-flex items-center gap-2 px-3 py-1 bg-white/10 rounded-full text-xs font-medium text-zinc-300 mb-6 border border-white/5">
+                  <span className="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>
+                  Supported by Ketivee AI
+                </div>
+                <p className="text-lg text-zinc-400 mb-8 max-w-xl">
+                  ZepraBrowser is a massive, independent undertaking. By joining our network, you’ll get early access to builds, development logs from the Ketivee team, and help us test the future of the web.
+                </p>
+                
+                <SubscribeForm />
+
+                <div className="mt-8 flex gap-6 text-sm text-zinc-500">
+                  <span className="flex items-center gap-2"><div className="w-1 h-1 rounded-full bg-blue-500"></div> No spam</span>
+                  <span className="flex items-center gap-2"><div className="w-1 h-1 rounded-full bg-purple-500"></div> Direct updates</span>
+                  <span className="flex items-center gap-2"><div className="w-1 h-1 rounded-full bg-green-500"></div> Open Source</span>
+                </div>
+              </div>
+              <div className="w-full md:w-1/3 flex justify-center">
+                <div className="relative w-64 h-64 rounded-full bg-gradient-to-tr from-blue-500/20 to-purple-500/20 flex items-center justify-center border border-white/10 shadow-[0_0_50px_rgba(0,0,0,0.5)]">
+                  <div className="absolute w-48 h-48 rounded-full border-t border-blue-500/50 animate-[spin_10s_linear_infinite]"></div>
+                  <div className="absolute w-56 h-56 rounded-full border-b border-purple-500/50 animate-[spin_15s_linear_infinite_reverse]"></div>
+                  <span className="text-6xl" role="img" aria-label="Globe">🌍</span>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
-      </main>
+      </section>
+
+      {/* Embedded Donation Section */}
+      <section className="py-24 px-8 border-t border-white/5 relative bg-[#09090b]">
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(37,99,235,0.05),transparent_50%)]"></div>
+        <div className="max-w-4xl mx-auto text-center relative z-10">
+          <h2 className="text-3xl md:text-5xl font-bold tracking-tight mb-6 text-white">
+            Support the Future of the Web
+          </h2>
+          <p className="text-lg text-zinc-400 mb-10 max-w-2xl mx-auto leading-relaxed">
+            Building a brand new, independent browser engine takes thousands of hours of rigorous systems engineering. If you believe in a faster, more secure web not controlled by massive corporations, consider supporting our development.
+          </p>
+          
+          <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
+            <Link 
+              href="/donate" 
+              className="group relative inline-flex items-center justify-center px-8 py-4 font-bold text-white bg-blue-600 rounded-full overflow-hidden transition-transform hover:scale-105 active:scale-95 w-full sm:w-auto shadow-[0_0_40px_rgba(37,99,235,0.3)]"
+            >
+              <span className="absolute w-0 h-0 transition-all duration-500 ease-out bg-white rounded-full group-hover:w-56 group-hover:h-56 opacity-10"></span>
+              <span className="relative flex items-center gap-2">
+                Make a Donation <span className="text-lg leading-none">❤️</span>
+              </span>
+            </Link>
+            
+            <a 
+              href="https://github.com/KetiveeAI/zepra" 
+              target="_blank" 
+              rel="noopener noreferrer"
+              className="px-8 py-4 bg-white/5 hover:bg-white/10 border border-white/10 text-white font-semibold rounded-full transition-colors w-full sm:w-auto"
+            >
+               Sponsor on GitHub
+            </a>
+          </div>
+        </div>
+      </section>
+
+      {/* Feature Section */}
+      <section className="py-24 px-8 max-w-7xl mx-auto" ref={featureRef}>
+        <h2 className="text-3xl md:text-5xl font-bold tracking-tight text-center mb-16 text-white">
+          Architectural Purity
+        </h2>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          {[
+            { title: "ZepraScript Engine", desc: "Multi-tier JIT compiler with advanced hidden class optimization and sweeping garbage collection." },
+            { title: "NXRender Pipeline", desc: "Hardware-accelerated rendering bypassing OS composition. Direct GPU damage tracking." },
+            { title: "Capability Sandboxing", desc: "Site isolation at the process level. Completely restrictive capability-based security model." }
+          ].map((feature, i) => (
+            <div key={i} className="feature-card p-8 rounded-2xl bg-white/5 border border-white/10 hover:bg-white/10 transition-colors">
+              <h3 className="text-xl font-semibold mb-3 text-white">{feature.title}</h3>
+              <p className="text-zinc-400">{feature.desc}</p>
+            </div>
+          ))}
+        </div>
+      </section>
     </div>
   );
 }

@@ -1,0 +1,43 @@
+{
+	"folders": [
+		{
+			"path": "../.."
+		},
+		{
+			"path": "../../../../search/zeprabrowser/docs"
+		},
+		{
+			"path": "../../../../ketivee.com"
+		},
+		{
+			"path": "../../../../ketiveeAI"
+		},
+		{
+			"path": "../../../../Public/blog"
+		},
+		{
+			"path": "../../../../Public/about"
+		},
+		{
+			"path": "../../../reoxweb"
+		},
+		{
+			"path": "../../../../ketiveeprojects/cloud/ekam"
+		},
+		{
+			"path": "../../../../services/Accounts"
+		},
+		{
+			"path": "../../../../services/Oauth2"
+		},
+		{
+			"path": "../../../../services/kcd3"
+		},
+		{
+			"path": "../../../../ketiveeprojects/calander2.0"
+		}
+	],
+	"settings": {
+		"liveServer.settings.multiRootWorkspaceName": "Oauth2"
+	}
+}
