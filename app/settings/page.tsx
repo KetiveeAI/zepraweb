@@ -1,10 +1,97 @@
 'use client';
 
 import Link from "next/link";
-import { useState, useEffect } from "react";
-import { Settings as SettingsIcon, ShieldAlert, User, Mail, Heart, MessageSquare, CheckCircle2, Trash2, Edit2, Zap } from 'lucide-react';
+import { useState, useEffect, useRef } from "react";
+import { 
+  Settings as SettingsIcon, ShieldAlert, User, Mail, Heart, MessageSquare, 
+  CheckCircle2, Trash2, Edit2, Zap, Palette, Sun, Moon, Droplet, Type, 
+  Image as ImageIcon, LayoutTemplate, MousePointer2, Check, ChevronRight 
+} from 'lucide-react';
 import Image from "next/image";
 import { showAlert } from "@/components/ui/Alert";
+import { useTheme, ThemePreset } from "../contexts/ThemeContext";
+
+// --- THEME BUILDER RESOURCES ---
+
+const fonts = [
+    { name: 'Inter', value: 'Inter, sans-serif', type: 'sans', icon: Type },
+    { name: 'Roboto', value: "'Roboto', sans-serif", type: 'sans', icon: Type },
+    { name: 'Open Sans', value: "'Open Sans', sans-serif", type: 'sans', icon: Type },
+    { name: 'Lato', value: "'Lato', sans-serif", type: 'sans', icon: Type },
+    { name: 'Montserrat', value: "'Montserrat', sans-serif", type: 'sans', icon: Type },
+    { name: 'Raleway', value: "'Raleway', sans-serif", type: 'sans', icon: Type },
+    { name: 'Playfair Display', value: "'Playfair Display', serif", type: 'serif', icon: Type },
+    { name: 'Merriweather', value: "'Merriweather', serif", type: 'serif', icon: Type },
+    { name: 'Lora', value: "'Lora', serif", type: 'serif', icon: Type },
+    { name: 'Roboto Mono', value: "'Roboto Mono', monospace", type: 'mono', icon: Type },
+    { name: 'Fira Code', value: "'Fira Code', monospace", type: 'mono', icon: Type },
+    { name: 'JetBrains Mono', value: "'JetBrains Mono', monospace", type: 'mono', icon: Type },
+    { name: 'Dancing Script', value: "'Dancing Script', cursive", type: 'cursive', icon: Type },
+    { name: 'Pacifico', value: "'Pacifico', cursive", type: 'cursive', icon: Type },
+    { name: 'Great Vibes', value: "'Great Vibes', cursive", type: 'cursive', icon: Type },
+    { name: 'Satisfy', value: "'Satisfy', cursive", type: 'cursive', icon: Type },
+    { name: 'Caveat', value: "'Caveat', cursive", type: 'hand', icon: Type },
+    { name: 'Shadows Into Light', value: "'Shadows Into Light', cursive", type: 'hand', icon: Type },
+    { name: 'Indie Flower', value: "'Indie Flower', cursive", type: 'hand', icon: Type },
+    { name: 'Oswald', value: "'Oswald', sans-serif", type: 'display', icon: Type },
+];
+
+function FontSelector({ currentFont, onChange }: { currentFont: string, onChange: (font: string) => void }) {
+    const [isOpen, setIsOpen] = useState(false);
+    const dropdownRef = useRef<HTMLDivElement>(null);
+    const selectedFont = fonts.find(f => f.value === currentFont) || fonts[0];
+
+    useEffect(() => {
+        const handleClickOutside = (event: MouseEvent) => {
+            if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
+                setIsOpen(false);
+            }
+        };
+        document.addEventListener('mousedown', handleClickOutside);
+        return () => document.removeEventListener('mousedown', handleClickOutside);
+    }, []);
+
+    return (
+        <div className="relative" ref={dropdownRef}>
+            <button
+                onClick={() => setIsOpen(!isOpen)}
+                className="w-full flex items-center justify-between p-3 rounded-xl bg-black/40 border border-white/10 text-white hover:bg-white/5 transition-colors"
+            >
+                <div className="flex items-center gap-3 min-w-0 flex-1">
+                    <selectedFont.icon className="w-4 h-4 opacity-70 flex-shrink-0" />
+                    <span style={{ fontFamily: selectedFont.value }} className="text-lg truncate">
+                        {selectedFont.name}
+                    </span>
+                </div>
+                <ChevronRight className={`w-4 h-4 transition-transform ${isOpen ? 'rotate-90' : ''}`} />
+            </button>
+
+            {isOpen && (
+                <div className="absolute top-full left-0 right-0 mt-2 max-h-60 overflow-y-auto bg-black/95 backdrop-blur-xl border border-white/10 rounded-xl shadow-2xl z-[1100] relative">
+                    {fonts.map((font) => (
+                        <button
+                            key={font.name}
+                            onClick={() => {
+                                onChange(font.value);
+                                setIsOpen(false);
+                            }}
+                            className={`w-full flex items-center gap-3 p-3 hover:bg-blue-600 hover:text-white transition-colors text-left
+                                ${currentFont === font.value ? 'bg-blue-500/20 text-blue-400' : 'text-zinc-300'}
+                            `}
+                        >
+                            <font.icon className="w-4 h-4 opacity-70 flex-shrink-0" />
+                            <span style={{ fontFamily: font.value }} className="text-lg flex-1 truncate">
+                                {font.name}
+                            </span>
+                            {currentFont === font.value && <Check className="w-4 h-4 flex-shrink-0" />}
+                        </button>
+                    ))}
+                </div>
+            )}
+        </div>
+    );
+}
+// --- END THEME BUILDER RESOURCES ---
 
 export default function SettingsPage() {
   const [currentUser, setCurrentUser] = useState<any>(null);
@@ -21,6 +108,12 @@ export default function SettingsPage() {
   const [newsletter, setNewsletter] = useState(true);
   const [savingConfig, setSavingConfig] = useState(false);
   const [uploadingAvatar, setUploadingAvatar] = useState(false);
+
+  // --- THEME STATE (Now using Context) ---
+  const { preset, customConfig, setPreset, updateConfig } = useTheme();
+  const colorInputRef = useRef<HTMLInputElement>(null);
+  const bgInputRef = useRef<HTMLInputElement>(null);
+  // --- END THEME STATE ---
 
   useEffect(() => {
     const fetchSessionAndProfile = async () => {
@@ -210,8 +303,8 @@ export default function SettingsPage() {
       
       {/* Header section */}
       <div className="w-full text-left mb-4">
-        <h1 className="text-4xl md:text-5xl font-bold tracking-tight text-white mb-3">Community Hub</h1>
-        <p className="text-zinc-400 text-lg">Manage your Zepra Engine identity, newsletters, and contributions</p>
+        <h1 className="text-4xl md:text-5xl font-bold tracking-tight text-white mb-3">Settings Hub</h1>
+        <p className="text-zinc-400 text-lg">Manage your Zepra Engine identity, themes, and contributions</p>
       </div>
 
       <div className="flex flex-col md:flex-row w-full gap-8 md:gap-12">
@@ -223,6 +316,12 @@ export default function SettingsPage() {
              className={`flex items-center gap-3 w-full px-4 py-3 rounded-xl text-sm font-medium transition-colors border ${activeTab === 'profile' ? 'bg-blue-500/10 text-blue-400 border-blue-500/20' : 'text-zinc-400 border-transparent hover:bg-white/5 hover:text-white'}`}
            >
                <User className="w-4 h-4" /> Account Profile
+           </button>
+           <button 
+             onClick={() => setActiveTab('appearance')}
+             className={`flex items-center gap-3 w-full px-4 py-3 rounded-xl text-sm font-medium transition-colors border mt-1 ${activeTab === 'appearance' ? 'bg-blue-500/10 text-blue-400 border-blue-500/20' : 'text-zinc-400 border-transparent hover:bg-white/5 hover:text-white'}`}
+           >
+               <Palette className="w-4 h-4" /> Appearance Setting
            </button>
            <button 
              onClick={() => setActiveTab('newsletter')}
@@ -360,6 +459,209 @@ export default function SettingsPage() {
                        </div>
                      </div>
                   </div>
+               </div>
+             </div>
+           )}
+
+           {activeTab === 'appearance' && (
+             <div className="animate-in fade-in slide-in-from-right-4 duration-300">
+               <div className="mb-8 border-b border-white/5 pb-8 relative z-10">
+                 <h2 className="text-2xl font-bold mb-2">Theme Builder</h2>
+                 <p className="text-zinc-400 text-sm max-w-xl">
+                   Customize your experience and appearance settings globally.
+                 </p>
+               </div>
+               
+               <div className="space-y-8 relative z-10">
+                 {/* 1. Presets */}
+                 <div className="space-y-3">
+                     <label className="text-sm font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">Presets</label>
+                     <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+                         {[
+                             { id: 'light', icon: Sun, label: 'Light', color: 'bg-white text-gray-900 border-gray-200' },
+                             { id: 'dark', icon: Moon, label: 'Dark', color: 'bg-zinc-900 text-white border-zinc-700' },
+                             { id: 'glass', icon: Droplet, label: 'Glass', color: 'bg-gradient-to-br from-blue-400/20 to-purple-500/20 border-white/10 text-white' },
+                             { id: 'glass-dark', icon: Droplet, label: 'Glass Dark', color: 'bg-gradient-to-br from-gray-800 to-black text-white border border-gray-700' }
+                         ].map((mode) => (
+                             <button
+                                 key={mode.id}
+                                 onClick={() => setPreset(mode.id as ThemePreset)}
+                                 className={`relative overflow-hidden group flex flex-col items-center justify-center gap-3 p-4 rounded-xl border-2 transition-all duration-300 ${preset === mode.id
+                                     ? 'border-blue-500 scale-105 shadow-lg shadow-blue-500/20 bg-blue-500/10'
+                                     : 'border-white/5 hover:border-white/20 hover:bg-white/5'
+                                     }`}
+                             >
+                                 <div className={`w-full h-12 rounded-lg mb-2 ${mode.color} shadow-inner flex items-center justify-center border`}>
+                                     <mode.icon className="w-5 h-5 opacity-80" />
+                                 </div>
+                                 <span className="text-sm font-medium text-white">{mode.label}</span>
+                                 {preset === mode.id && (
+                                     <div className="absolute top-2 right-2 text-blue-500">
+                                         <Check className="w-4 h-4" />
+                                     </div>
+                                 )}
+                             </button>
+                         ))}
+                     </div>
+                 </div>
+
+                 <hr className="border-white/10" />
+
+                 {/* 2. Granular Customization Grid */}
+                 <div className="grid md:grid-cols-2 gap-8">
+                     {/* Typography */}
+                     <div className="space-y-3 relative z-50">
+                         <label className="flex items-center gap-2 text-sm font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">
+                             <Type className="w-4 h-4" /> Typography
+                         </label>
+
+                         <FontSelector
+                             currentFont={customConfig.fontFamily}
+                             onChange={(font) => updateConfig('fontFamily', font)}
+                         />
+                     </div>
+
+                     {/* Primary Color */}
+                     <div className="space-y-3">
+                         <label className="flex items-center gap-2 text-sm font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">
+                             <Palette className="w-4 h-4" /> Primary Highlight
+                         </label>
+                         <div className="flex items-center gap-4">
+                             <button
+                                 onClick={() => colorInputRef.current?.click()}
+                                 className="w-12 h-12 rounded-full border border-white/10 shadow-sm transition-transform hover:scale-110"
+                                 style={{ backgroundColor: customConfig.primaryColor }}
+                             />
+                             <input
+                                 ref={colorInputRef}
+                                 type="color"
+                                 value={customConfig.primaryColor}
+                                 onChange={(e) => updateConfig('primaryColor', e.target.value)}
+                                 className="opacity-0 w-0 h-0 absolute"
+                             />
+                             <span className="text-sm text-zinc-300 font-mono">
+                                 {customConfig.primaryColor}
+                             </span>
+                         </div>
+                     </div>
+
+                     {/* Background (Color or Image) */}
+                     <div className="space-y-3 md:col-span-2">
+                         <label className="flex items-center gap-2 text-sm font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">
+                             <ImageIcon className="w-4 h-4" /> Background
+                         </label>
+                         <div className="flex gap-4">
+                             <input
+                                 type="text"
+                                 value={customConfig.backgroundColor}
+                                 onChange={(e) => updateConfig('backgroundColor', e.target.value)}
+                                 placeholder="Hex (#fff), URL (http://...), or Gradient (linear-gradient(...))"
+                                 className="flex-1 p-3 rounded-xl bg-black/40 border border-white/10 text-white outline-none focus:ring-2 focus:ring-blue-500 font-mono text-sm"
+                             />
+                             <div className="relative">
+                                 <input
+                                     ref={bgInputRef}
+                                     type="color"
+                                     onChange={(e) => updateConfig('backgroundColor', e.target.value)}
+                                     className="opacity-0 absolute inset-0 w-full h-full cursor-pointer"
+                                 />
+                                 <button className="h-full px-4 rounded-xl bg-white/5 border border-white/10 text-white hover:bg-white/10 transition-colors">
+                                     Pick Color
+                                 </button>
+                             </div>
+                         </div>
+                         <p className="text-xs text-zinc-500 mb-2">
+                             Tip: For Glass themes, use a high-resolution image URL.
+                         </p>
+
+                         {/* Gradient Presets */}
+                         <div className="mt-2 p-3 bg-black/20 border border-white/5 rounded-xl">
+                             <span className="text-xs text-zinc-500 block mb-3 font-medium tracking-wide uppercase">Pre-built Gradient Templates</span>
+                             <div className="flex gap-3 flex-wrap">
+                                 {[
+                                     { label: 'Ketivee Deep', value: 'linear-gradient(to bottom right, #0f172a, #1e3a8a)' },
+                                     { label: 'Cyber Punk', value: 'linear-gradient(135deg, #4c1d95, #c026d3)' },
+                                     { label: 'Neon Sunset', value: 'linear-gradient(to right, #ff416c, #ff4b2b)' },
+                                     { label: 'Midnight Glass', value: 'linear-gradient(to bottom, #050505, #111111, #1e1b4b)' },
+                                     { label: 'Emerald Dream', value: 'linear-gradient(135deg, #064e3b, #059669)' },
+                                     { label: 'Crimson Night', value: 'linear-gradient(to bottom right, #450a0a, #991b1b)' },
+                                 ].map((grad, i) => (
+                                     <button
+                                         key={i}
+                                         onClick={() => updateConfig('backgroundColor', grad.value)}
+                                         className={`w-10 h-10 rounded-full border-2 transition-transform hover:scale-110 shadow-lg ${customConfig.backgroundColor === grad.value ? 'scale-110 border-white' : 'border-white/10'}`}
+                                         style={{ background: grad.value }}
+                                         title={grad.label}
+                                     />
+                                 ))}
+                             </div>
+                         </div>
+                     </div>
+
+                     {/* Background Effects */}
+                     <div className="space-y-3 md:col-span-2">
+                         <label className="flex items-center justify-between p-4 bg-black/40 border border-white/10 rounded-xl cursor-pointer hover:bg-white/5 transition-colors">
+                            <div>
+                                <h3 className="text-sm font-medium text-white mb-1">Animated Glass Background</h3>
+                                <p className="text-xs text-zinc-500">Enable or disable the 3D liquid animated effect in glass themes.</p>
+                            </div>
+                            <div className={`relative w-12 h-6 rounded-full transition-colors ${customConfig.enableAnimatedBg !== false ? 'bg-blue-500' : 'bg-zinc-700'}`}>
+                                <div className={`absolute top-1 bg-white h-4 w-4 rounded-full transition-transform ${customConfig.enableAnimatedBg !== false ? 'translate-x-7' : 'translate-x-1'}`} />
+                            </div>
+                            <input 
+                                type="checkbox" 
+                                className="sr-only" 
+                                checked={customConfig.enableAnimatedBg !== false} 
+                                onChange={(e) => updateConfig('enableAnimatedBg', e.target.checked)} 
+                            />
+                         </label>
+                     </div>
+
+                     {/* Styles: Radius & Cursor */}
+                     <div className="space-y-3">
+                         <label className="flex items-center gap-2 text-sm font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">
+                             <LayoutTemplate className="w-4 h-4" /> Border Radius
+                         </label>
+                         <div className="flex gap-2">
+                             {['0px', '8px', '12px', '24px'].map((r) => (
+                                 <button
+                                     key={r}
+                                     onClick={() => updateConfig('borderRadius', r)}
+                                     className={`flex-1 py-2 text-sm rounded-lg border transition-all ${customConfig.borderRadius === r
+                                         ? 'border-blue-500 bg-blue-500 text-white'
+                                         : 'border-white/10 hover:bg-white/5 text-zinc-300'
+                                         }`}
+                                 >
+                                     {r === '0px' ? 'Square' : r === '24px' ? 'Round' : r}
+                                 </button>
+                             ))}
+                         </div>
+                     </div>
+
+                     <div className="space-y-3">
+                         <label className="flex items-center gap-2 text-sm font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">
+                             <MousePointer2 className="w-4 h-4" /> Cursor Style
+                         </label>
+                         <div className="flex gap-2">
+                             {[
+                                 { id: 'default', label: 'Default' },
+                                 { id: 'custom-1', label: 'Neon Blue' },
+                                 { id: 'custom-2', label: 'Neon Green' }
+                             ].map((c) => (
+                                 <button
+                                     key={c.id}
+                                     onClick={() => updateConfig('cursorStyle', c.id as any)}
+                                     className={`flex-1 py-2 text-sm rounded-lg border transition-all ${customConfig.cursorStyle === c.id
+                                         ? 'border-blue-500 bg-blue-500 text-white'
+                                         : 'border-white/10 hover:bg-white/5 text-zinc-300'
+                                         }`}
+                                 >
+                                     {c.label}
+                                 </button>
+                             ))}
+                         </div>
+                     </div>
+                 </div>
                </div>
              </div>
            )}

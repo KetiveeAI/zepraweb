@@ -87,6 +87,18 @@ export async function initializeDB() {
       ADD COLUMN IF NOT EXISTS use_custom_avatar BOOLEAN DEFAULT FALSE;
     `);
 
+    await query(`
+      CREATE TABLE IF NOT EXISTS project_images (
+        id SERIAL PRIMARY KEY,
+        filename VARCHAR(255) NOT NULL,
+        uploader_email VARCHAR(255) NOT NULL,
+        original_name VARCHAR(255) NOT NULL,
+        mime_type VARCHAR(255) NOT NULL,
+        size INTEGER NOT NULL,
+        created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
+      );
+    `);
+
     // Add updated_at columns to existing community tables
     await query(`
       ALTER TABLE project_discussions ADD COLUMN IF NOT EXISTS updated_at TIMESTAMP WITH TIME ZONE;

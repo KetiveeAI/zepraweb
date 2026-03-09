@@ -5,13 +5,30 @@
   --color-foreground: #ffffff;
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+
+  /* Dynamic Border Radius scale mapping for Tailwind */
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+}
+
+:root {
+  --radius: 12px; /* Default */
 }
 
 body {
-  background: var(--color-background);
+  background-color: var(--color-background);
+  background-image: var(--bg-image);
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
   color: var(--color-foreground);
   font-family: var(--font-sans), sans-serif;
   overflow-x: hidden;
+  transition: background-color 0.5s ease, background-image 0.5s ease;
 }
 
 html {
@@ -21,4 +38,24 @@ html {
 ::selection {
   background: #2563eb;
   color: white;
+}
+
+/* Custom Cursors logic applied from Theme Config */
+[data-cursor="custom-1"] body,
+[data-cursor="custom-1"] a,
+[data-cursor="custom-1"] button,
+[data-cursor="custom-1"] input,
+[data-cursor="custom-1"] textarea {
+  cursor:
+    url("https://cdn.custom-cursor.com/db/cursor/32/Blue_Neon_Cursor.png"), auto;
+}
+
+[data-cursor="custom-2"] body,
+[data-cursor="custom-2"] a,
+[data-cursor="custom-2"] button,
+[data-cursor="custom-2"] input,
+[data-cursor="custom-2"] textarea {
+  cursor:
+    url("https://cdn.custom-cursor.com/db/cursor/32/Neon_Green_Cursor.png"),
+    auto;
 }

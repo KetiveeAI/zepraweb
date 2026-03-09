@@ -1,12 +1,13 @@
 "use client";
 
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { HeroScene } from '../components/3d/HeroScene';
 import { SubscribeForm } from '../components/community/SubscribeForm';
+import { ChevronLeft, ChevronRight, RotateCw, Puzzle, MoreVertical, Settings, User as UserIcon } from 'lucide-react';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -14,8 +15,19 @@ export default function Home() {
   const heroRef = useRef<HTMLDivElement>(null);
   const donationRef = useRef<HTMLDivElement>(null);
   const featureRef = useRef<HTMLDivElement>(null);
+  const [user, setUser] = useState<any>(null);
 
   useEffect(() => {
+    async function fetchSession() {
+      try {
+        const res = await fetch('/api/auth/me');
+        const data = await res.json();
+        setUser(data.user || null);
+      } catch (err) {
+        // gracefully fail
+      }
+    }
+    fetchSession();
     // Hero Animations
     const ctx = gsap.context(() => {
       gsap.fromTo(".hero-element", 
@@ -98,34 +110,65 @@ export default function Home() {
           </div>
 
           {/* Screenshot Preview with Animated Ketivee Search integration */}
-          <div className="screenshot-element mt-16 relative w-full max-w-5xl mx-auto rounded-xl border border-white/10 shadow-[0_0_80px_rgba(37,99,235,0.2)] bg-[#1a1b1e] [perspective:1000px] flex flex-col">
+          <div className="screenshot-element mt-16 relative w-full max-w-5xl mx-auto rounded-xl border border-white/10 shadow-[0_0_80px_rgba(37,99,235,0.2)] aspect-[16/10] overflow-hidden bg-gradient-to-br from-[#1e1b2e] via-[#2d223c] to-[#452844] flex flex-col group transition-transform duration-1000 origin-top hover:scale-[1.02]">
             
-            {/* Fake Mac / Browser Native Titlebar */}
-            <div className="h-10 border-b border-white/10 bg-[#1e2024] flex items-center px-4 gap-4 z-20">
-              <div className="flex items-center gap-2">
-                <div className="w-3 h-3 rounded-full bg-red-500/80"></div>
-                <div className="w-3 h-3 rounded-full bg-yellow-500/80"></div>
-                <div className="w-3 h-3 rounded-full bg-green-500/80"></div>
-              </div>
+            {/* Internal Browser Toolbar Mock */}
+            <div className="flex items-center gap-4 px-4 py-3 bg-black/20 backdrop-blur-md border-b border-white/5 z-20">
               
-              {/* Animated Ketivee Search Overlay */}
-              <div className="search-bar-mock flex-1 max-w-lg mx-auto bg-black/40 border border-white/5 rounded-md h-7 flex items-center justify-center text-xs text-zinc-500">
-                <span className="flex items-center gap-2">
-                   Powered by Ketivee Search
-                </span>
+              {/* Back/Forward/Reload */}
+              <div className="flex items-center gap-1 text-zinc-400">
+                <div className="w-8 h-8 rounded-full hover:bg-white/10 flex items-center justify-center cursor-pointer transition-colors"><ChevronLeft size={16} /></div>
+                <div className="w-8 h-8 rounded-full hover:bg-white/10 flex items-center justify-center cursor-pointer transition-colors opacity-50"><ChevronRight size={16} /></div>
+                <div className="w-8 h-8 rounded-full hover:bg-white/10 flex items-center justify-center cursor-pointer transition-colors"><RotateCw size={14} /></div>
+              </div>
+
+              {/* Address Bar */}
+              <div className="flex-1 max-w-2xl mx-auto flex items-center gap-3 px-4 py-1.5 bg-black/30 rounded-full border border-white/5 group-hover:bg-black/40 transition-colors shadow-inner cursor-text group/url">
+                <span className="text-zinc-500 text-xs text-center w-full group-hover/url:text-zinc-300 transition-colors">Search with Zepra or enter your web destination</span>
+              </div>
+
+              {/* Extensions / Menu / Profile */}
+              <div className="flex items-center gap-1 text-zinc-400">
+                <div className="w-8 h-8 rounded-full hover:bg-white/10 flex items-center justify-center cursor-pointer transition-colors"><Puzzle size={16} /></div>
+                <Link href="/settings" className="w-8 h-8 rounded-full hover:bg-white/10 flex items-center justify-center cursor-pointer transition-colors text-zinc-400 hover:text-white">
+                  <Settings size={16} />
+                </Link>
+                {user && (
+                  <Link href="/community" className="w-8 h-8 rounded-full hover:bg-white/10 flex items-center justify-center cursor-pointer transition-colors text-zinc-400 hover:text-white">
+                    <div className="w-6 h-6 rounded-full bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center text-[10px] text-white font-bold shadow-inner">
+                      {user.avatar}
+                    </div>
+                  </Link>
+                )}
+                <div className="w-8 h-8 rounded-full hover:bg-white/10 flex items-center justify-center cursor-pointer transition-colors"><MoreVertical size={16} /></div>
               </div>
             </div>
 
-            <div className="relative w-full overflow-hidden rounded-b-xl">
-              <div className="absolute inset-0 bg-gradient-to-b from-transparent to-black/80 z-10 pointer-events-none"></div>
-              <Image 
-                src="/resources/mainwindow default.png" 
-                alt="ZepraBrowser Interface" 
-                width={1400} 
-                height={900} 
-                className="w-full h-auto object-cover opacity-90 transition-transform duration-1000 origin-top hover:scale-[1.02]"
-              />
-            </div>
+              {/* Main Canvas Area */}
+              <div className="flex-1 relative flex flex-col items-center justify-center pointer-events-none">
+                {/* Background Noise/Glow */}
+                <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(255,255,255,0.02)_1px,transparent_1px)] bg-[length:16px_16px]"></div>
+                <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-[#120a1c] to-transparent pointer-events-none"></div>
+
+                <div className="z-20 flex flex-col items-center gap-8 -mt-20 transform transition-transform duration-700 group-hover:-translate-y-2">
+                  <Image 
+                    src="/resources/icons/zepra.svg" 
+                    alt="Zepra Logo" 
+                    width={96} 
+                    height={96} 
+                    className="opacity-90 drop-shadow-[0_0_30px_rgba(255,255,255,0.3)] animate-[bounce_4s_infinite]"
+                  />
+                  
+                  {/* Fake Central Search Bar */}
+                  <div className="w-[500px] h-12 rounded-full bg-white/5 border border-white/10 backdrop-blur-xl flex items-center px-6 shadow-2xl relative overflow-hidden pointer-events-auto cursor-text hover:bg-white/10 transition-colors group/input">
+                    <span className="text-sm text-zinc-400">Let's build your dream life. What will you create today?</span>
+                    <div className="absolute inset-0 border border-transparent group-hover/input:border-white/20 rounded-full transition-colors" />
+                  </div>
+                </div>
+
+                {/* Bottom Blur Overlay for the fake screenshot look */}
+                <div className="absolute inset-0 bg-gradient-to-b from-transparent to-black/80 z-30 pointer-events-none"></div>
+              </div>
           </div>
         </div>
       </section>
