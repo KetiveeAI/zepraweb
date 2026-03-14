@@ -93,9 +93,22 @@ export default function Home() {
           <h1 className="hero-element text-5xl md:text-8xl font-bold tracking-tighter mb-6 bg-clip-text text-transparent bg-gradient-to-b from-white to-white/60">
             The Engine for <br /> Next-Gen AI
           </h1>
-          <p className="hero-element text-lg md:text-xl text-zinc-400 max-w-2xl mx-auto mb-10 leading-relaxed font-light">
+          <p className="hero-element text-lg md:text-xl text-zinc-400 max-w-2xl mx-auto mb-8 leading-relaxed font-light">
             ZepraBrowser is a from-scratch rendering and Javascript engine prioritizing security, raw performance, and uncompromised graphical power via NXRender.
           </p>
+
+          <Link href="/blog" className="hero-element group relative inline-flex items-center gap-3 px-6 py-3 rounded-2xl bg-gradient-to-r from-blue-900/40 to-purple-900/40 border border-white/10 mb-10 overflow-hidden transition-all hover:scale-[1.02] hover:shadow-[0_0_30px_rgba(37,99,235,0.2)]">
+            <div className="absolute inset-0 bg-white/5 group-hover:bg-transparent transition-colors" />
+            <div className="relative flex items-center gap-3">
+              <span className="flex h-8 w-8 items-center justify-center rounded-full bg-blue-500/20 text-blue-400">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" x2="12" y1="3" y2="15"></line></svg>
+              </span>
+              <div className="text-left">
+                <p className="text-sm font-semibold text-white">Zepra is now Open Source</p>
+                <p className="text-xs text-zinc-400">Read the launch story →</p>
+              </div>
+            </div>
+          </Link>
           
           <div className="hero-element flex flex-col sm:flex-row gap-4 items-center">
             <Link href="/docs" className="px-8 py-4 bg-white text-black font-semibold rounded-full hover:bg-zinc-200 transition-colors">
