@@ -62,6 +62,7 @@ export function Navbar() {
           <Link href="/dev" className="hover:text-white transition-colors">Architecture</Link>
           <Link href="/docs" className="hover:text-white transition-colors">Documentation</Link>
           <Link href="/community" className="hover:text-white transition-colors">Community</Link>
+          <Link href="/blog" className="hover:text-white transition-colors">Blog</Link>
           <div className="w-[1px] h-4 bg-white/20 self-center mx-2"></div>
           <a href="https://github.com/KetiveeAI/zepra" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 hover:text-white transition-colors">
             <Github size={16} /> GitHub

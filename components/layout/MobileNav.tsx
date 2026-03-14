@@ -35,6 +35,7 @@ export function MobileNav() {
     { label: 'Home', icon: Home, href: '/' },
     { label: 'Docs', icon: FileText, href: '/docs' },
     { label: 'Community', icon: MessageSquare, href: '/community' },
+    { label: 'Blog', icon: FileText, href: '/blog' },
   ];
 
   return (

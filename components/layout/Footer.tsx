@@ -29,7 +29,7 @@ export function Footer() {
             <div className="flex gap-3 text-sm">
                 <a href="https://ketivee.com" className="px-3 py-1.5 bg-white/5 hover:bg-white/10 border border-white/10 rounded-lg text-white transition-colors">Ketivee.com</a>
                 <a href="https://about.ketivee.com" className="px-3 py-1.5 bg-white/5 hover:bg-white/10 border border-white/10 rounded-lg text-white transition-colors">About</a>
-                <a href="https://blog.ketivee.com" className="px-3 py-1.5 bg-white/5 hover:bg-white/10 border border-white/10 rounded-lg text-white transition-colors">Blog</a>
+                <Link href="/blog" className="px-3 py-1.5 bg-white/5 hover:bg-white/10 border border-white/10 rounded-lg text-white transition-colors">Blog</Link>
             </div>
           </div>
         </div>
