@@ -31,7 +31,7 @@ export default function NotFound() {
       randomness: 0.2,
       randomnessPower: 3,
       insideColor: '#ff2020',
-      outsideColor: '#600000'
+      outsideColor: '#b29bddff'
     };
 
     let geometry: THREE.BufferGeometry | null = null;
