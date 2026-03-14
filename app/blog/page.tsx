@@ -49,7 +49,7 @@ export default function BlogPage() {
               </div>
 
               <p className="text-lg text-zinc-300 leading-relaxed mb-6">
-                The journey of Zepra started back in 2023. At the time, development had to be paused due to financial issues and my own personal health struggles. But the vision never faded. We picked the project back up in 2024, focusing initially on laying down the architectural structure. We realized that our operating system needed a dedicated JavaScript engine, and we didn't want to rely on V8—it's notoriously resource-hungry. We needed to control our own ecosystem to ensure our OS runs smoothly and, most importantly, to guarantee that user data remains completely secure without any privacy compromises.
+                The journey of Zepra started back in 2023. At the time, development had to be paused due to financial issues and my own personal health struggles. But the vision never faded. We picked the project back up in 2024, focusing initially on laying down the architectural structure. We realized that our operating system needed a dedicated JavaScript engine, and we didn't want to rely on V8—it's notoriously resource-hungry. We needed to control our own ecosystem to ensure our OS runs smoothly and, most importantly, to guarantee that user data remains completely secure without any privacy compromises. 
               </p>
               
               <p className="text-lg text-zinc-300 leading-relaxed mb-6">
