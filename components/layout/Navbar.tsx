@@ -57,16 +57,12 @@ export function Navbar() {
           </span>
         </Link>
         
-        <div className="hidden lg:flex gap-6 text-sm font-medium text-zinc-300">
+        <div className="hidden lg:flex gap-5 text-sm font-medium text-zinc-300">
           <Link href="/" className="hover:text-white transition-colors">Home</Link>
           <Link href="/dev" className="hover:text-white transition-colors">Architecture</Link>
           <Link href="/docs" className="hover:text-white transition-colors">Documentation</Link>
           <Link href="/community" className="hover:text-white transition-colors">Community</Link>
           <Link href="/blog" className="hover:text-white transition-colors">Blog</Link>
-          <div className="w-[1px] h-4 bg-white/20 self-center mx-2"></div>
-          <a href="https://github.com/KetiveeAI/zepra" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 hover:text-white transition-colors">
-            <Github size={16} /> GitHub
-          </a>
         </div>
       </div>
       
@@ -77,6 +73,11 @@ export function Navbar() {
 
       {/* Auth / Profile Area */}
       <div className="hidden md:flex items-center gap-4 min-w-[100px] justify-end relative" ref={dropdownRef}>
+        <a href="https://github.com/KetiveeAI/zepra" target="_blank" rel="noopener noreferrer" className="hidden lg:flex items-center gap-2 text-sm font-medium text-zinc-300 hover:text-white transition-colors mr-2">
+          <Github size={16} /> GitHub
+        </a>
+        <div className="w-[1px] h-4 bg-white/20 hidden lg:block mr-2"></div>
+        
         {!loading && (
           user ? (
             <div>
