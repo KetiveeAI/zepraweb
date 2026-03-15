@@ -153,9 +153,8 @@ export default function SettingsPage() {
   }, []);
 
   const handleLogin = () => {
-    const returnTo = encodeURIComponent(`${window.location.origin}/settings`);
-    const authUrl = process.env.NEXT_PUBLIC_AUTH_URL || 'http://localhost:7951';
-    window.location.href = `${authUrl}/login?returnTo=${returnTo}`;
+    const returnTo = encodeURIComponent(`${window.location.pathname}`);
+    window.location.href = `/api/auth/login?returnTo=${returnTo}`;
   };
 
   const handleSaveProfileConfig = async () => {

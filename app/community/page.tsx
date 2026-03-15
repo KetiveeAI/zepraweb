@@ -259,9 +259,8 @@ export default function CommunityPage() {
   };
 
   const handleLoginRedirect = () => {
-    const authUrl = process.env.NEXT_PUBLIC_AUTH_URL || 'http://localhost:7951/login';
-    const redirectParams = typeof window !== 'undefined' ? `?redirect_uri=${encodeURIComponent(window.location.href)}` : '';
-    window.location.href = `${authUrl}${redirectParams}`;
+    const returnTo = typeof window !== 'undefined' ? encodeURIComponent(window.location.pathname) : '';
+    window.location.href = `/api/auth/login?returnTo=${returnTo}`;
   };
 
   const handleGuestInteraction = (e: React.MouseEvent | React.FocusEvent) => {

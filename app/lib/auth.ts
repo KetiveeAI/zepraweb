@@ -9,6 +9,28 @@ const SSO_SECRET_KEY = new TextEncoder().encode(
   process.env.SSO_JWT_SECRET || '4aDg9$Lf3!cPzP@Xr7Kb2^NjUeWqZ1tV'
 );
 
+export async function exchangeCodeForToken(code: string) {
+  const res = await fetch("http://localhost:26801/oauth/token", {
+    method: "POST",
+    headers: { "Content-Type": "application/x-www-form-urlencoded" },
+    body: new URLSearchParams({
+      grant_type: "authorization_code",
+      code,
+      client_id: process.env.KETIVEE_CLIENT_ID!,
+      client_secret: process.env.KETIVEE_CLIENT_SECRET!,
+      redirect_uri: process.env.KETIVEE_REDIRECT_URI!,
+    }),
+  });
+  return res.json();
+}
+
+export async function getUserProfile(accessToken: string) {
+  const res = await fetch("http://localhost:26801/oauth/userinfo", {
+    headers: { Authorization: `Bearer ${accessToken}` },
+  });
+  return res.json();
+}
+
 export async function signToken(payload: any) {
   return await new SignJWT(payload)
     .setProtectedHeader({ alg: 'HS256' })

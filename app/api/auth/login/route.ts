@@ -1,38 +1,39 @@
 import { NextResponse } from 'next/server';
-import { query, initializeDB } from '@/app/lib/db';
-import bcrypt from 'bcryptjs';
-import { setSession } from '@/app/lib/auth';
+import crypto from 'crypto';
 
-export async function POST(request: Request) {
-  try {
-    await initializeDB();
-    const { email, password } = await request.json();
+export async function GET(request: Request) {
+  // Try to redirect back where the user came from or default to /settings
+  const url = new URL(request.url);
+  const returnTo = url.searchParams.get('returnTo') || '/settings';
+  
+  // Need to be careful. The returnTo shouldn't be the callback itself. Instead the OAuth
+  // callback redirect_uri is fixed. We could pass returnTo in the state param.
+  const state = encodeURIComponent(JSON.stringify({ returnTo }));
 
-    if (!email || !password) {
-      return NextResponse.json({ error: 'Missing email or password' }, { status: 400 });
-    }
-
-    const result = await query('SELECT id, email, password, name, avatar, role FROM users WHERE email = $1', [email]);
-    
-    if (result.rows.length === 0) {
-      return NextResponse.json({ error: 'Invalid credentials' }, { status: 401 });
-    }
-
-    const user = result.rows[0];
-
-    const isMatch = await bcrypt.compare(password, user.password);
-    if (!isMatch) {
-      return NextResponse.json({ error: 'Invalid credentials' }, { status: 401 });
-    }
-
-    // Remove password from object before making session payload
-    delete user.password;
-
-    await setSession(user);
-
-    return NextResponse.json({ success: true, user }, { status: 200 });
-  } catch (error: any) {
-    console.error('Login error:', error);
-    return NextResponse.json({ error: 'Internal server error processing login' }, { status: 500 });
+  const clientId = process.env.KETIVEE_CLIENT_ID;
+  const redirectUri = process.env.KETIVEE_REDIRECT_URI;
+  
+  if (!clientId || !redirectUri) {
+    return NextResponse.json({ error: 'Missing OAuth configuration' }, { status: 500 });
   }
+
+  const authUrl = `http://localhost:26801/oauth/authorize?client_id=${clientId}&redirect_uri=${encodeURIComponent(redirectUri)}&response_type=code&scope=profile%20email&state=${state}`;
+
+  return NextResponse.redirect(authUrl);
+}
+
+// Support POST just in case there are form submissions
+export async function POST(request: Request) {
+  const state = encodeURIComponent(JSON.stringify({ returnTo: '/settings' }));
+
+  const clientId = process.env.KETIVEE_CLIENT_ID;
+  const redirectUri = process.env.KETIVEE_REDIRECT_URI;
+  
+  if (!clientId || !redirectUri) {
+    return NextResponse.json({ error: 'Missing OAuth configuration' }, { status: 500 });
+  }
+
+  const authUrl = `http://localhost:26801/oauth/authorize?client_id=${clientId}&redirect_uri=${encodeURIComponent(redirectUri)}&response_type=code&scope=profile%20email&state=${state}`;
+
+  return NextResponse.redirect(authUrl);
 }
