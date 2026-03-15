@@ -1,92 +1,170 @@
 import React from 'react';
 import Link from 'next/link';
-import { Book, Code, Terminal, FileText, Settings, ShieldAlert, Cpu } from 'lucide-react';
+import { 
+  Book, Code, Terminal, FileText, Settings, ShieldAlert, Cpu, 
+  MonitorPlay, Layers, Blocks, Wrench, Search, ExternalLink 
+} from 'lucide-react';
 
 export default function DocsPage() {
   const docCategories = [
     {
-      title: "Engine Subsystems",
+      title: "Developers & Debuggers",
+      icon: <Wrench className="text-emerald-500" />,
+      colorClass: "hover:border-emerald-500/50 hover:shadow-[0_0_30px_rgba(16,185,129,0.1)]",
+      links: [
+        { label: "Developer Tools", href: "/docs/devtools" },
+        { label: "Developer Guide", href: "/docs/guide" },
+        { label: "Development Status", href: "/docs/development-status" },
+        { label: "Admin Tasks", href: "/docs/admin-task" },
+        { label: "File Hierarchy", href: "/docs/filetree" },
+        { label: "Global TODOs", href: "/docs/todo" },
+      ]
+    },
+    {
+      title: "Core & Architecture",
       icon: <Cpu className="text-blue-500" />,
+      colorClass: "hover:border-blue-500/50 hover:shadow-[0_0_30px_rgba(59,130,246,0.1)]",
       links: [
-        { label: "ZepraScript Engine Overview", href: "#", active: true },
-        { label: "NXRender GPU Arch", href: "#", active: true },
-        { label: "Memory Model & GC", href: "#" },
+        { label: "System Architecture", href: "/docs/architecture" },
+        { label: "OS Interlayers", href: "/docs/system" },
+        { label: "Core README", href: "/docs/zepra-core-readme" },
+        { label: "ZepraScript Engine Docs", href: "/docs/zeprascript" },
       ]
     },
     {
-      title: "Developer Tools",
-      icon: <Terminal className="text-purple-500" />,
+      title: "Rendering & WebGL",
+      icon: <MonitorPlay className="text-pink-500" />,
+      colorClass: "hover:border-pink-500/50 hover:shadow-[0_0_30px_rgba(236,72,153,0.1)]",
       links: [
-        { label: "Remote Inspection Protocol", href: "#", active: true },
-        { label: "Performance Profiling", href: "#" },
-        { label: "Debugging WebGL", href: "#" },
+        { label: "NXRender Docs", href: "/docs/nxrender" },
+        { label: "NXRender Dev", href: "/docs/nxrender-dev" },
+        { label: "WebGL Implementation", href: "/docs/webgl" },
       ]
     },
     {
-      title: "System & Internal",
-      icon: <Settings className="text-zinc-400" />,
+      title: "Engine Subsystems",
+      icon: <Layers className="text-fuchsia-500" />,
+      colorClass: "hover:border-fuchsia-500/50 hover:shadow-[0_0_30px_rgba(217,70,239,0.1)]",
       links: [
-        { label: "Configuration System", href: "#" },
-        { label: "Capability Handlers", href: "#" },
-        { label: "System Policies", href: "#" },
+        { label: "Networking Stack", href: "/docs/networking" },
+        { label: "Media Support", href: "/docs/media" },
+        { label: "AI Engine", href: "/docs/ai-engine" },
+        { label: "nxaudio Engine", href: "/docs/nxaudio" },
+        { label: "webCore Subsystem", href: "/docs/webcore" },
+        { label: "webGpu Accelerator", href: "/docs/webgpu" },
+        { label: "zepraEngine Layout", href: "/docs/zepraengine" },
+        { label: "Storage Handlers", href: "/docs/storage" },
+        { label: "Sandbox & IPC tunnels", href: "/docs/sandbox" },
+        { label: "Extensions Runtime", href: "/docs/extensions" },
+        { label: "Platform OS Bridges", href: "/docs/platform" },
       ]
     },
     {
-      title: "Security",
-      icon: <ShieldAlert className="text-red-500" />,
+      title: "API & Integrations",
+      icon: <Blocks className="text-purple-500" />,
+      colorClass: "hover:border-purple-500/50 hover:shadow-[0_0_30px_rgba(168,85,247,0.1)]",
       links: [
-        { label: "Site Isolation Model", href: "#" },
-        { label: "TLS/SSL Implementation", href: "#" },
-        { label: "Blocked APIs by Design", href: "#", active: true },
+        { label: "Web API Support", href: "/docs/api-support" },
+        { label: "Blocked APIs (Design)", href: "/docs/api-blocked-by-design" },
+        { label: "Configuration Specs", href: "/docs/configuration-system" },
+        { label: "ZepraWeb App Layer", href: "/docs/zepra-web" },
+        { label: "WebView API", href: "/docs/zepra-web-view" },
+        { label: "Search Integrations", href: "/docs/search-engine-integration" },
+        { label: "AI Processing Bridges", href: "/docs/ai" },
+      ]
+    },
+    {
+      title: "Security & Policy",
+      icon: <ShieldAlert className="text-amber-500" />,
+      colorClass: "hover:border-amber-500/50 hover:shadow-[0_0_30px_rgba(245,158,11,0.1)]",
+      links: [
+        { label: "Security Model", href: "/docs/security" },
+        { label: "TLS/SSL Encryption", href: "/docs/tls-ssl-documentation" },
+        { label: "Web API Privacy Policy", href: "/docs/zepra-web-api-policy" },
+        { label: "Ketivee OSS License", href: "/docs/ketivee-public-license" },
       ]
     }
   ];
 
   return (
-    <div className="min-h-screen pt-12 pb-24 px-8 max-w-6xl mx-auto">
-      <header className="mb-16">
-        <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-blue-500/10 border border-blue-500/20 text-sm font-medium text-blue-400 mb-6">
-          <Book size={16} /> Developer Hub
+    <div className="min-h-screen pt-12 pb-32 px-6 lg:px-8 max-w-7xl mx-auto relative">
+      <div className="absolute top-0 right-0 w-[800px] h-[800px] bg-blue-500/5 rounded-full blur-[150px] pointer-events-none" />
+      <div className="absolute bottom-0 left-0 w-[600px] h-[600px] bg-emerald-500/5 rounded-full blur-[150px] pointer-events-none" />
+
+      <header className="mb-20 text-center relative z-10 pt-10">
+        <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-8">
+          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10 text-sm font-medium text-blue-400 backdrop-blur-md">
+            <Book size={16} /> Welcome to the Developer Hub
+          </div>
+          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-sm font-medium text-emerald-400 backdrop-blur-md">
+            <span className="relative flex h-2 w-2">
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+              <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+            </span>
+            v0.01 Alpha
+          </div>
         </div>
-        <h1 className="text-4xl md:text-6xl font-bold tracking-tight mb-6">Documentation</h1>
-        <p className="text-xl text-zinc-400 max-w-2xl">
-          Complete API references, building guides, and architecture specifications for the Zepra ecosystem.
+        <h1 className="text-5xl md:text-7xl font-extrabold tracking-tight mb-8 bg-clip-text text-transparent bg-gradient-to-br from-white via-white to-white/40">
+          Zepra Ecosystem
+        </h1>
+        <p className="text-xl text-zinc-400 max-w-3xl mx-auto leading-relaxed font-light">
+          Comprehensive documentation for the ZepraBrowser architecture, rendering engine, JavaScript core, and NeolyxOS integration.
         </p>
+
+        <div className="mt-10 flex flex-col sm:flex-row justify-center gap-4">
+           <Link 
+             href="/docs/guide" 
+             className="px-8 py-4 bg-gradient-to-r from-emerald-500 to-blue-500 text-white font-semibold rounded-2xl hover:opacity-90 transition-opacity shadow-[0_0_40px_rgba(16,185,129,0.3)] flex items-center justify-center gap-2"
+           >
+             Get Started <ExternalLink size={18} />
+           </Link>
+        </div>
       </header>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 relative z-10">
         {docCategories.map((cat, idx) => (
-          <div key={idx} className="p-8 rounded-2xl bg-white/5 border border-white/10 hover:border-white/20 transition-colors">
-            <h2 className="text-2xl font-semibold mb-6 flex items-center gap-3">
+          <div key={idx} className={`p-8 rounded-3xl bg-white/[0.02] border border-white/10 backdrop-blur-xl transition-all duration-300 flex flex-col h-full ${cat.colorClass}`}>
+            <h2 className="text-2xl font-bold mb-6 flex items-center gap-3 text-white">
               {cat.icon}
               {cat.title}
             </h2>
-            <ul className="space-y-4">
-              {cat.links.map((link, j) => (
-                <li key={j}>
+            <div className="space-y-3 flex-grow">
+              {cat.links.map((link, j) => {
+                return (
                   <Link 
+                    key={j}
                     href={link.href} 
-                    className={`flex items-center gap-2 transition-colors ${link.active ? 'text-white hover:text-blue-400' : 'text-zinc-500 hover:text-zinc-300'}`}
+                    className="group flex flex-col py-2 transition-all hover:translate-x-1"
                   >
-                    <FileText size={16} className={link.active ? 'text-blue-400' : 'text-zinc-600'} />
-                    {link.label}
+                    <div className="flex items-center gap-3">
+                      <div className="w-1.5 h-1.5 rounded-full bg-zinc-700 group-hover:bg-white/50 transition-colors" />
+                      <span className="text-sm font-medium text-zinc-400 group-hover:text-white transition-colors">
+                        {link.label}
+                      </span>
+                    </div>
                   </Link>
-                </li>
-              ))}
-            </ul>
+                );
+              })}
+            </div>
           </div>
         ))}
       </div>
 
-      <div className="mt-16 p-8 rounded-2xl bg-blue-900/10 border border-blue-500/20 text-center">
-        <Code size={48} className="mx-auto text-blue-400 mb-4" />
-        <h3 className="text-2xl font-semibold text-white mb-2">Want to Contribute?</h3>
-        <p className="text-zinc-400 max-w-lg mx-auto mb-6">
-          We welcome contributions to both code and documentation. Read the contributing guide to learn about our CLA and coding standards.
-        </p>
-        <Link href="https://github.com" className="inline-flex items-center gap-2 px-6 py-3 bg-white text-black font-semibold rounded-lg hover:bg-zinc-200 transition-colors">
-          View Repository
-        </Link>
+      <div className="mt-24 p-10 rounded-3xl border border-blue-500/20 glass-panel bg-gradient-to-br from-blue-900/20 to-transparent text-center relative overflow-hidden">
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(59,130,246,0.1),transparent)]" />
+        <div className="relative z-10">
+          <Terminal size={48} className="mx-auto text-blue-400 mb-6" />
+          <h3 className="text-3xl font-bold text-white mb-4">Core Principles and Setup</h3>
+          <p className="text-lg text-zinc-400 max-w-2xl mx-auto mb-8 font-light leading-relaxed">
+            Ensure you have read the architecture specifications before submitting patches via GitHub. We strictly follow a capability-driven memory model.
+          </p>
+          <Link 
+            href="/docs/guide" 
+            className="inline-flex items-center gap-2 px-8 py-3 bg-white/10 hover:bg-white/20 border border-white/10 text-white font-semibold rounded-xl transition-all hover:scale-105"
+          >
+            Read the Developer Setup Guide
+          </Link>
+        </div>
       </div>
     </div>
   );

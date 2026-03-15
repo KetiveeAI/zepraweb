@@ -40,18 +40,18 @@ export default function BlogPage() {
               </p>
 
               <div className="my-10 rounded-xl overflow-hidden border border-white/10 shadow-2xl relative aspect-[16/10] bg-black">
-                <Image 
-                  src="/Ui/Screenshot from 2026-03-14 17-18-36.png" 
-                  alt="Zepra Browser UI Preview" 
+                <Image
+                  src="/Ui/Screenshot from 2026-03-14 17-18-36.png"
+                  alt="Zepra Browser UI Preview"
                   fill
                   className="object-contain"
                 />
               </div>
 
               <p className="text-lg text-zinc-300 leading-relaxed mb-6">
-                The journey of Zepra started back in 2023. At the time, development had to be paused due to financial issues and my own personal health struggles. But the vision never faded. We picked the project back up in 2024, focusing initially on laying down the architectural structure. We realized that our operating system needed a dedicated JavaScript engine, and we didn't want to rely on V8—it's notoriously resource-hungry. We needed to control our own ecosystem to ensure our OS runs smoothly and, most importantly, to guarantee that user data remains completely secure without any privacy compromises. 
+                The journey of Zepra started back in 2023. At the time, development had to be paused due to financial issues and my own personal health struggles. But the vision never faded. We picked the project back up in 2024, focusing initially on laying down the architectural structure. We realized that our operating system needed a dedicated JavaScript engine, and we didn't want to rely on V8—it's notoriously resource-hungry. We needed to control our own ecosystem to ensure our OS runs smoothly and, most importantly, to guarantee that user data remains completely secure without any privacy compromises.
               </p>
-              
+
               <p className="text-lg text-zinc-300 leading-relaxed mb-6">
                 In December 2025, I fully reopened the project. During a highly productive 15-day sprint, we wrote a massive amount of code, building out the foundational structures for ZepraScript and the basic UI that you see in the screenshots today. Unfortunately, development had to pause once again as I dealt with severe back pain and spinal cord issues.
               </p>
@@ -69,21 +69,21 @@ export default function BlogPage() {
               </p>
 
               <div className="flex flex-col sm:flex-row gap-4 mt-8">
-                <a 
-                  href="https://github.com/KetiveeAI/zepra" 
-                  target="_blank" 
+                <a
+                  href="https://github.com/KetiveeAI/zepra"
+                  target="_blank"
                   rel="noopener noreferrer"
                   className="flex items-center justify-center gap-2 px-6 py-3 bg-white text-black font-semibold rounded-xl hover:bg-zinc-200 transition-colors"
                 >
                   <Github size={18} /> View Source Code
                 </a>
-                <a 
-                  href="https://zepra.ketivee.com" 
-                  target="_blank" 
+                <a
+                  href="https://zepra.ketivee.com"
+                  target="_blank"
                   rel="noopener noreferrer"
                   className="flex items-center justify-center gap-2 px-6 py-3 bg-white/10 hover:bg-white/20 border border-white/10 text-white font-semibold rounded-xl transition-colors"
                 >
-                   Visit zepra.ketivee.com <ExternalLink size={18} />
+                  Visit zepra.ketivee.com <ExternalLink size={18} />
                 </a>
               </div>
             </div>
