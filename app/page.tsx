@@ -90,11 +90,11 @@ export default function Home() {
             </span>
             Open Source Pre-Release
           </div>
-          <h1 className="hero-element text-5xl md:text-8xl font-bold tracking-tighter mb-6 bg-clip-text text-transparent bg-gradient-to-b from-white to-white/60">
-            The Engine for <br /> Next-Gen AI
+          <h1 className="hero-element text-5xl md:text-8xl font-bold tracking-tighter mb-6 text-white drop-shadow-lg">
+            The Next-Gen <br /> Web Browser
           </h1>
-          <p className="hero-element text-lg md:text-xl text-zinc-400 max-w-2xl mx-auto mb-8 leading-relaxed font-light">
-            ZepraBrowser is a from-scratch rendering and Javascript engine prioritizing security, raw performance, and uncompromised graphical power via NXRender.
+          <p className="hero-element text-lg md:text-xl text-zinc-200 max-w-3xl mx-auto mb-8 leading-relaxed font-medium drop-shadow-md">
+            ZepraBrowser is an independent, from-scratch web browser and rendering engine. Powered by the incredibly fast ZepraScript engine for JavaScript, it prioritizes security, raw performance, and uncompromised graphical power via NXRender.
           </p>
 
           <Link href="/blog" className="hero-element group relative inline-flex items-center gap-3 px-6 py-3 rounded-2xl bg-gradient-to-r from-blue-900/40 to-purple-900/40 border border-white/10 mb-10 overflow-hidden transition-all hover:scale-[1.02] hover:shadow-[0_0_30px_rgba(37,99,235,0.2)]">
@@ -174,7 +174,7 @@ export default function Home() {
                   
                   {/* Fake Central Search Bar */}
                   <div className="w-[500px] h-12 rounded-full bg-white/5 border border-white/10 backdrop-blur-xl flex items-center px-6 shadow-2xl relative overflow-hidden pointer-events-auto cursor-text hover:bg-white/10 transition-colors group/input">
-                    <span className="text-sm text-zinc-400">Let's build your dream life. What will you create today?</span>
+                    <span className="text-sm text-zinc-300">Search the web or enter a URL...</span>
                     <div className="absolute inset-0 border border-transparent group-hover/input:border-white/20 rounded-full transition-colors" />
                   </div>
                 </div>
@@ -264,15 +264,18 @@ export default function Home() {
         <h2 className="text-3xl md:text-5xl font-bold tracking-tight text-center mb-16 text-white">
           Architectural Purity
         </h2>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
           {[
-            { title: "ZepraScript Engine", desc: "Multi-tier JIT compiler with advanced hidden class optimization and sweeping garbage collection." },
-            { title: "NXRender Pipeline", desc: "Hardware-accelerated rendering bypassing OS composition. Direct GPU damage tracking." },
-            { title: "Capability Sandboxing", desc: "Site isolation at the process level. Completely restrictive capability-based security model." }
+            { title: "ZepraScript Engine", desc: "A lightning-fast, standards-compliant JavaScript engine built exclusively for the web. Features a multi-tier JIT compiler with advanced hidden class optimization and sweeping garbage collection." },
+            { title: "NXRender Pipeline", desc: "Hardware-accelerated rendering bypassing OS composition. Direct GPU damage tracking for unmatched frame rates and minimal latency." },
+            { title: "Capability Sandboxing", desc: "Site isolation at the process level. Completely restrictive capability-based security model ensuring modern web safety." },
+            { title: "Independent Stack", desc: "Zero reliance on Chromium, WebKit, or Gecko. A completely independent implementation of web standards for a truly diverse web." },
+            { title: "Native Performance", desc: "Written in C/C++ with deep kernel integration on NeolyxOS, extracting the absolute maximum performance from your hardware." },
+            { title: "Privacy First", desc: "No telemetry, no tracking. ZepraBrowser respects user privacy at the architectural level, preventing fingerprinting by design." }
           ].map((feature, i) => (
-            <div key={i} className="feature-card p-8 rounded-2xl bg-white/5 border border-white/10 hover:bg-white/10 transition-colors">
-              <h3 className="text-xl font-semibold mb-3 text-white">{feature.title}</h3>
-              <p className="text-zinc-400">{feature.desc}</p>
+            <div key={i} className="feature-card p-8 rounded-2xl bg-white/5 border border-white/10 hover:bg-white/10 hover:-translate-y-1 transition-all">
+              <h3 className="text-xl font-bold mb-3 text-white">{feature.title}</h3>
+              <p className="text-zinc-300 leading-relaxed">{feature.desc}</p>
             </div>
           ))}
         </div>
