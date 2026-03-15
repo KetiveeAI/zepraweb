@@ -434,7 +434,11 @@ cmake --build build --target zepra-browser`} />
                     <td>✅ Complete</td>
                   </tr>
                   <tr>
-                    <td><strong>Tests</strong></td>
+                    <td>
+                      <Link href="/docs/test" className="text-emerald-400 hover:text-emerald-300 font-bold inline-flex items-center gap-1 transition-colors">
+                        Tests <ChevronRight className="w-3 h-3" />
+                      </Link>
+                    </td>
                     <td><code>test/zeprascript/</code></td>
                     <td>72</td>
                     <td>✅ Complete</td>
