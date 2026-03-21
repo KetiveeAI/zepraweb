@@ -1,4 +1,4 @@
-import { SignJWT, jwtVerify } from 'jose';
+import { SignJWT, jwtVerify, decodeJwt } from 'jose';
 import { cookies } from 'next/headers';
 
 const SECRET_KEY = new TextEncoder().encode(
@@ -68,7 +68,11 @@ export async function getSession() {
   const ssoToken = cookieStore.get('authToken')?.value;
   if (ssoToken) {
     try {
-      const { payload } = await jwtVerify(ssoToken, SSO_SECRET_KEY);
+      const payload: any = decodeJwt(ssoToken);
+      const isExpired = payload.exp && payload.exp * 1000 < Date.now();
+      if (isExpired) {
+        throw new Error("SSO Token Expired");
+      }
       
       const userInfoStr = cookieStore.get('userInfo')?.value;
       if (userInfoStr) {
