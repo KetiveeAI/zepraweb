@@ -15,6 +15,69 @@ export default function BlogPage() {
           </Link>
         </div>
 
+        <article className="glass-panel rounded-3xl border border-white/10 bg-white/5 p-8 md:p-12 relative overflow-hidden mb-12">
+          {/* Subtle background glow */}
+          <div className="absolute top-0 right-0 -mr-32 -mt-32 w-96 h-96 bg-blue-500/10 rounded-full blur-[100px] pointer-events-none" />
+          <div className="absolute bottom-0 left-0 -ml-32 -mb-32 w-96 h-96 bg-purple-500/10 rounded-full blur-[100px] pointer-events-none" />
+
+          <div className="relative z-10">
+            <div className="flex items-center gap-4 text-sm text-zinc-400 mb-6">
+              <span className="flex items-center gap-2">
+                <Calendar size={16} /> March 21, 2026
+              </span>
+              <span className="px-2.5 py-1 rounded-full bg-blue-500/10 text-blue-400 border border-blue-500/20 text-xs font-medium">
+                Update
+              </span>
+            </div>
+
+            <h1 className="text-4xl md:text-5xl font-bold tracking-tight text-white mb-8">
+              Previewing the New Zepra UI
+            </h1>
+
+            <div className="prose prose-invert prose-zinc max-w-none">
+              <p className="text-lg text-zinc-300 leading-relaxed mb-6">
+                Today, we spent time building and refining the new user interface for Zepra. We focused on a sleek, minimalist aesthetic with glassmorphism touches and subtle glows that reflect our modern design principles.
+              </p>
+
+              <div className="my-10 rounded-xl overflow-hidden border border-white/10 shadow-2xl relative aspect-[16/10] bg-black">
+                <Image
+                  src="/Ui/21/03/2026.png"
+                  alt="Zepra Browser UI Preview - March 21"
+                  fill
+                  className="object-contain"
+                />
+              </div>
+
+              <p className="text-lg text-zinc-300 leading-relaxed mb-6">
+                We are actively iterating on this design, ensuring it feels highly responsive, fast, and secure—true to the engineering ethos of NeolyxOS and the Zepra Engine stack. Stay tuned for more visual updates as the engine stabilizes.
+              </p>
+
+              <p className="text-lg text-zinc-300 leading-relaxed mb-10">
+                Building a custom browser engine from scratch is a massive undertaking. We need the community's support to help make this vision a reality. If you want to contribute to the next generation of the web, please consider submitting code, reporting issues, or simply starring our repository!
+              </p>
+
+              <div className="flex flex-col sm:flex-row gap-4 mt-8">
+                <a
+                  href="https://github.com/KetiveeAI/zepra"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center justify-center gap-2 px-6 py-3 bg-white text-black font-semibold rounded-xl hover:bg-zinc-200 transition-colors"
+                >
+                  <Github size={18} /> Support on GitHub
+                </a>
+                <a
+                  href="https://zepra.ketivee.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center justify-center gap-2 px-6 py-3 bg-white/10 hover:bg-white/20 border border-white/10 text-white font-semibold rounded-xl transition-colors"
+                >
+                  Visit Website <ExternalLink size={18} />
+                </a>
+              </div>
+            </div>
+          </div>
+        </article>
+
         <article className="glass-panel rounded-3xl border border-white/10 bg-white/5 p-8 md:p-12 relative overflow-hidden">
           {/* Subtle background glow */}
           <div className="absolute top-0 right-0 -mr-32 -mt-32 w-96 h-96 bg-blue-500/10 rounded-full blur-[100px] pointer-events-none" />

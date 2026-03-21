@@ -3,7 +3,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { Github, LogIn, LogOut, Settings, User as UserIcon } from 'lucide-react';
+import { Github, LogIn, LogOut, Settings, User as UserIcon, ShieldAlert } from 'lucide-react';
 import { useClickAway } from 'react-use';
 import { SearchSimulation } from '../ui/SearchSimulation';
 
@@ -113,6 +113,16 @@ export function Navbar() {
                   >
                     <div className="flex items-center gap-2"><Settings size={16} /> Account Settings</div>
                   </Link>
+
+                  {user.email?.endsWith('@ketivee.com') && (
+                    <Link 
+                      href="/admin"
+                      onClick={() => setDropdownOpen(false)}
+                      className="flex flex-col text-left w-full px-3 py-2 text-sm text-emerald-400 hover:bg-emerald-500/10 rounded-xl transition-colors mb-1 font-medium"
+                    >
+                      <div className="flex items-center gap-2"><ShieldAlert size={16} /> Admin Dashboard</div>
+                    </Link>
+                  )}
 
                   <button 
                     onClick={handleLogout}

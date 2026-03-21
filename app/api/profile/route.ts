@@ -79,14 +79,28 @@ export async function PUT(req: Request) {
     const body = await req.json();
     const { pseudonym, newsletter_enabled } = body;
 
-    const res = await query(
-      `INSERT INTO zepra_profiles (email, pseudonym, newsletter_enabled, updated_at) 
-       VALUES ($1, $2, $3, CURRENT_TIMESTAMP)
-       ON CONFLICT (email) 
-       DO UPDATE SET pseudonym = EXCLUDED.pseudonym, newsletter_enabled = EXCLUDED.newsletter_enabled, updated_at = CURRENT_TIMESTAMP
-       RETURNING *`,
-      [session.email, pseudonym || '', newsletter_enabled !== false]
+    const oldProfileRes = await query('SELECT pseudonym FROM zepra_profiles WHERE email = $1', [session.email]);
+    const oldName = (oldProfileRes.rows[0]?.pseudonym) || session.name;
+
+    let res = await query(
+      `UPDATE zepra_profiles SET pseudonym = $1, newsletter_enabled = $2, updated_at = CURRENT_TIMESTAMP WHERE email = $3 RETURNING *`,
+      [pseudonym || '', newsletter_enabled !== false, session.email]
     );
+
+    if (res.rowCount === 0) {
+      res = await query(
+        `INSERT INTO zepra_profiles (email, pseudonym, newsletter_enabled, updated_at) VALUES ($1, $2, $3, CURRENT_TIMESTAMP) RETURNING *`,
+        [session.email, pseudonym || '', newsletter_enabled !== false]
+      );
+    }
+
+    const newName = pseudonym || session.name;
+
+    // Update old author references to ensure they keep past posts and badges
+    if (oldName && newName && oldName !== newName) {
+      await query('UPDATE project_discussions SET author = $1 WHERE author = $2', [newName, oldName]);
+      await query('UPDATE project_replies SET author = $1 WHERE author = $2', [newName, oldName]);
+    }
 
     return NextResponse.json({ success: true, profile: res.rows[0] });
   } catch (error) {

@@ -166,7 +166,10 @@ export default function SettingsPage() {
         body: JSON.stringify({ pseudonym, newsletter_enabled: newsletter })
       });
       if (res.ok) {
-        showAlert('Community settings updated successfully!', 'success');
+        showAlert('Community settings updated successfully! Reloading to apply changes...', 'success');
+        setTimeout(() => window.location.reload(), 1200);
+      } else {
+        showAlert('Failed to save settings.', 'error');
       }
     } catch(err) {
       console.error(err);
