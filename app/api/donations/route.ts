@@ -1,12 +1,5 @@
 import { NextResponse } from 'next/server';
-import { Pool } from 'pg';
-
-const pool = new Pool({
-  connectionString: process.env.DATABASE_URL?.replace('?sslmode=require', ''),
-  ssl: {
-    rejectUnauthorized: false
-  }
-});
+import pool from '@/app/lib/db';
 
 // Initialize DB schema for donations if it doesn't exist
 async function initializeDB() {

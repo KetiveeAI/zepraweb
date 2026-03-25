@@ -1,13 +1,5 @@
 import { NextResponse } from 'next/server';
-import { Pool } from 'pg';
-
-// Initialize PostgreSQL connection pool using environment variable
-const pool = new Pool({
-  connectionString: process.env.DATABASE_URL,
-  ssl: {
-    rejectUnauthorized: false // Required for many external Postgres providers over SSL
-  }
-});
+import pool from '@/app/lib/db';
 
 export async function POST(request: Request) {
   try {

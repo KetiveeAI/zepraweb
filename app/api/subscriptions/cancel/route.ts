@@ -1,13 +1,6 @@
 import { NextResponse } from 'next/server';
 import Razorpay from 'razorpay';
-import { Pool } from 'pg';
-
-const pool = new Pool({
-  connectionString: process.env.DATABASE_URL?.replace('?sslmode=require', ''),
-  ssl: {
-    rejectUnauthorized: false
-  }
-});
+import pool from '@/app/lib/db';
 
 const razorpay = new Razorpay({
   key_id: process.env.RAZORPAY_KEY_ID || '',
