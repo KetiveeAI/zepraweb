@@ -49,3 +49,16 @@ const SubscriptionSchema = new mongoose.Schema({
 });
 
 export const Subscription = mongoose.models.Subscription || mongoose.model("Subscription", SubscriptionSchema, "community_subscriptions");
+
+const DonationSchema = new mongoose.Schema({
+  name: { type: String },
+  email: { type: String },
+  amount: { type: Number, required: true },
+  currency: { type: String, required: true },
+  type: { type: String, required: true },
+  status: { type: String, required: true },
+  order_id: { type: String },
+  createdAt: { type: Date, default: Date.now }
+});
+
+export const Donation = mongoose.models.Donation || mongoose.model("Donation", DonationSchema, "project_donations");
