@@ -1,12 +1,12 @@
 import React from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { Mail, Github, Globe } from 'lucide-react';
+import { Mail, Github, Globe, Twitter, Youtube, Linkedin } from 'lucide-react';
 
 export function Footer() {
   return (
     <footer className="border-t border-white/10 bg-black pt-16 pb-8 px-8 mt-24">
-      <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-5 gap-12">
+      <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-6 gap-12">
         
         <div className="col-span-1 md:col-span-2">
           <div className="flex items-center gap-3 mb-4">
@@ -76,6 +76,27 @@ export function Footer() {
              <li>
                  <a href="mailto:business@ketivee.com" className="flex items-center gap-2 hover:text-white transition-colors">
                      <Mail size={16} /> business@ketivee.com
+                 </a>
+             </li>
+           </ul>
+        </div>
+
+        <div>
+           <h4 className="text-white font-semibold mb-6">Social Links</h4>
+           <ul className="space-y-4 text-zinc-400 text-sm">
+             <li>
+                 <a href="https://x.com/ZepraBrowser" target="_blank" rel="noopener noreferrer" className="hover:text-blue-400 transition-colors flex items-center gap-2">
+                     <Twitter size={14} /> X (Twitter)
+                 </a>
+             </li>
+             <li>
+                 <a href="https://www.youtube.com/@ketivee" target="_blank" rel="noopener noreferrer" className="hover:text-blue-400 transition-colors flex items-center gap-2">
+                     <Youtube size={14} /> YouTube
+                 </a>
+             </li>
+             <li>
+                 <a href="https://www.linkedin.com/company/ketiveeai" target="_blank" rel="noopener noreferrer" className="hover:text-blue-400 transition-colors flex items-center gap-2">
+                     <Linkedin size={14} /> LinkedIn
                  </a>
              </li>
            </ul>
