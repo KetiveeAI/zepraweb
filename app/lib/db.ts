@@ -29,6 +29,7 @@ export async function query(text: string, params?: unknown[]) {
       }
     }
   }
+  throw new Error("Query execution failed after maximum retries");
 }
 
 export async function initializeDB() {
