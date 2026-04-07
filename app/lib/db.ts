@@ -6,8 +6,9 @@ const pool = new Pool({
     rejectUnauthorized: false
   },
   max: 20,
-  idleTimeoutMillis: 30000,
-  connectionTimeoutMillis: 5000,
+  idleTimeoutMillis: 5000, 
+  connectionTimeoutMillis: 10000,
+  allowExitOnIdle: true,
 });
 
 pool.on('error', (err, client) => {
@@ -32,7 +33,10 @@ export async function query(text: string, params?: unknown[]) {
   throw new Error("Query execution failed after maximum retries");
 }
 
+let isInitialized = false;
+
 export async function initializeDB() {
+  if (isInitialized) return;
   try {
     await query(`
       CREATE TABLE IF NOT EXISTS users (
@@ -122,9 +126,11 @@ export async function initializeDB() {
       ALTER TABLE project_discussions ALTER COLUMN updated_at DROP DEFAULT;
       ALTER TABLE project_replies ALTER COLUMN updated_at DROP DEFAULT;
     `);
+    
+    isInitialized = true;
   } catch (dbError) {
     console.error("FATAL DB ERROR INIT:", dbError);
-    throw dbError;
+    // Don't throw, let the downstream query attempt fail if DB is truly offline
   }
 }
 
