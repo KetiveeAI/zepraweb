@@ -114,6 +114,9 @@ export default function Home() {
             <Link href="/docs" className="px-8 py-4 bg-white text-black font-semibold rounded-full hover:bg-zinc-200 transition-colors">
               Read Documentation
             </Link>
+            <Link href="/understand" className="px-8 py-4 bg-blue-600 hover:bg-blue-500 text-white font-semibold rounded-full transition-colors shadow-lg">
+              Understand Zepra
+            </Link>
             <Link 
                href="/donate"
                className="px-8 py-4 bg-white/10 hover:bg-white/20 border border-white/10 text-white font-semibold rounded-full backdrop-blur-md transition-colors"
@@ -169,11 +172,11 @@ export default function Home() {
                     alt="Zepra Logo" 
                     width={96} 
                     height={96} 
-                    className="opacity-90 drop-shadow-[0_0_30px_rgba(255,255,255,0.3)] animate-[bounce_4s_infinite]"
+                    className="w-24 h-auto opacity-90 drop-shadow-[0_0_30px_rgba(255,255,255,0.3)] animate-[bounce_4s_infinite]"
                   />
                   
                   {/* Fake Central Search Bar */}
-                  <div className="w-[500px] h-12 rounded-full bg-white/5 border border-white/10 backdrop-blur-xl flex items-center px-6 shadow-2xl relative overflow-hidden pointer-events-auto cursor-text hover:bg-white/10 transition-colors group/input">
+                  <div className="search-bar-mock w-[500px] h-12 rounded-full bg-white/5 border border-white/10 backdrop-blur-xl flex items-center px-6 shadow-2xl relative overflow-hidden pointer-events-auto cursor-text hover:bg-white/10 transition-colors group/input">
                     <span className="text-sm text-zinc-300">Search the web or enter a URL...</span>
                     <div className="absolute inset-0 border border-transparent group-hover/input:border-white/20 rounded-full transition-colors" />
                   </div>
