@@ -14,14 +14,18 @@ export async function sendEmail({
   to,
   subject,
   html,
+  fromName = 'Zepra Community',
+  fromAddress = process.env.EMAIL_FROM || process.env.SMTP_USER,
 }: {
   to: string;
   subject: string;
   html: string;
+  fromName?: string;
+  fromAddress?: string;
 }) {
   try {
     const info = await transporter.sendMail({
-      from: `Zepra Community <${process.env.EMAIL_FROM || process.env.SMTP_USER}>`,
+      from: `"${fromName}" <${fromAddress}>`,
       to,
       subject,
       html,

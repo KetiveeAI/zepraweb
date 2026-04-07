@@ -15,11 +15,19 @@ pool.on('error', (err, client) => {
 });
 
 export async function query(text: string, params?: unknown[]) {
-  const client = await pool.connect();
-  try {
-    return await client.query(text, params);
-  } finally {
-    client.release();
+  let retries = 3;
+  while (retries > 0) {
+    try {
+      return await pool.query(text, params);
+    } catch (error: any) {
+      if (error.message && error.message.includes('Connection terminated unexpectedly') && retries > 1) {
+        console.warn('DB Connection terminated. Retrying query...');
+        retries--;
+        await new Promise(resolve => setTimeout(resolve, 500));
+      } else {
+        throw error;
+      }
+    }
   }
 }
 

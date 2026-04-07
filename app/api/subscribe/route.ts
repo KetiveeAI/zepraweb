@@ -1,41 +1,36 @@
-import { NextResponse } from 'next/server';
-import pool from '@/app/lib/db';
+import { NextResponse } from "next/server";
+import dbConnect, { Subscription } from "@/app/lib/mongodb";
 
 export async function POST(request: Request) {
   try {
     const { email } = await request.json();
 
-    if (!email || !email.includes('@')) {
+    if (!email || !email.includes("@")) {
       return NextResponse.json(
-        { error: 'Invalid email address provided.' },
+        { error: "Invalid email address provided." },
         { status: 400 }
       );
     }
 
-    // Ensure table exists (in a real app, use migrations, but this ensures functionality)
-    await pool.query(`
-      CREATE TABLE IF NOT EXISTS community_subscriptions (
-        id SERIAL PRIMARY KEY,
-        email VARCHAR(255) UNIQUE NOT NULL,
-        subscribed_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
-      );
-    `);
+    // Connect to MongoDB
+    await dbConnect();
 
-    // Insert the email
-    await pool.query(
-      'INSERT INTO community_subscriptions (email) VALUES ($1) ON CONFLICT (email) DO NOTHING',
-      [email]
-    );
+    // Check if email already exists
+    const existingSub = await Subscription.findOne({ email });
+
+    if (!existingSub) {
+      // Insert the email via Mongoose model
+      await Subscription.create({ email });
+    }
 
     return NextResponse.json(
-      { message: 'Successfully subscribed to the Zepra community.' },
+      { message: "Successfully subscribed to the Zepra community." },
       { status: 200 }
     );
-
   } catch (error) {
-    console.error('Subscription error:', error);
+    console.error("Subscription error:", error);
     return NextResponse.json(
-      { error: 'Internal server error processing subscription.' },
+      { error: "Internal server error processing subscription." },
       { status: 500 }
     );
   }
