@@ -58,7 +58,6 @@ export function Navbar() {
         </Link>
         
         <div className="hidden lg:flex gap-5 text-sm font-medium text-zinc-300">
-          <Link href="/" className="hover:text-white transition-colors">Home</Link>
           <Link href="/dev" className="hover:text-white transition-colors">Architecture</Link>
           <Link href="/docs" className="hover:text-white transition-colors">Documentation</Link>
           <Link href="/community" className="hover:text-white transition-colors">Community</Link>

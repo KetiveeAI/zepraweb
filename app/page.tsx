@@ -32,12 +32,17 @@ export default function Home() {
     const ctx = gsap.context(() => {
       gsap.fromTo(".hero-element", 
         { y: 50, opacity: 0 }, 
-        { y: 0, opacity: 1, duration: 1, stagger: 0.15, ease: "power3.out" }
+        { y: 0, opacity: 1, duration: 1.2, stagger: 0.1, ease: "expo.out" }
+      );
+
+      gsap.fromTo(".hero-desc",
+        { opacity: 0, filter: "blur(10px)" },
+        { opacity: 1, filter: "blur(0px)", duration: 2, delay: 0.4, ease: "power2.out" }
       );
 
       gsap.fromTo(".screenshot-element",
         { y: 100, opacity: 0, scale: 0.95, rotationX: 10 },
-        { y: 0, opacity: 1, scale: 1, rotationX: 0, duration: 1.5, delay: 0.5, ease: "power4.out" }
+        { y: 0, opacity: 1, scale: 1, rotationX: 0, duration: 1.5, delay: 0.5, ease: "expo.out" }
       );
       
       gsap.fromTo(".search-bar-mock",
@@ -49,7 +54,7 @@ export default function Home() {
       gsap.fromTo(donationRef.current,
         { y: 50, opacity: 0 },
         {
-          y: 0, opacity: 1, duration: 1, ease: "power3.out",
+          y: 0, opacity: 1, duration: 1.2, ease: "expo.out",
           scrollTrigger: {
             trigger: donationRef.current,
             start: "top 80%",
@@ -60,7 +65,7 @@ export default function Home() {
       gsap.fromTo(".feature-card",
         { y: 50, opacity: 0 },
         {
-          y: 0, opacity: 1, duration: 0.8, stagger: 0.2, ease: "power3.out",
+          y: 0, opacity: 1, duration: 1, stagger: 0.15, ease: "expo.out",
           scrollTrigger: {
             trigger: featureRef.current,
             start: "top 80%",
@@ -76,7 +81,7 @@ export default function Home() {
   return (
     <div className="flex flex-col min-h-screen" ref={heroRef}>
       {/* Hero Section */}
-      <section className="relative w-full min-h-[95vh] flex items-center justify-center overflow-hidden py-24">
+      <section className="relative w-full min-h-[95vh] flex items-center justify-center overflow-hidden py-16 md:py-24">
         <div className="absolute inset-0 bg-gradient-to-br from-blue-900/10 via-black to-purple-900/10" />
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(255,255,255,0.03)_1px,transparent_1px)] bg-[length:24px_24px]" />
         
@@ -93,8 +98,8 @@ export default function Home() {
           <h1 className="hero-element text-5xl md:text-8xl font-bold tracking-tighter mb-6 text-white drop-shadow-lg">
             The Next-Gen <br /> Web Browser
           </h1>
-          <p className="hero-element text-lg md:text-xl text-zinc-200 max-w-3xl mx-auto mb-8 leading-relaxed font-medium drop-shadow-md">
-            ZepraBrowser is an independent, from-scratch web browser and rendering engine. Powered by the incredibly fast ZepraScript engine for JavaScript, it prioritizes security, raw performance, and uncompromised graphical power via NXRender.
+          <p className="hero-desc text-lg md:text-xl text-zinc-300 max-w-2xl mx-auto mb-8 leading-relaxed font-medium drop-shadow-md">
+            A from-scratch web engine. Built for raw performance, complete capability-based security, and uncompromised graphics via NXRender.
           </p>
 
           <Link href="/blog" className="hero-element group relative inline-flex items-center gap-3 px-6 py-3 rounded-2xl bg-gradient-to-r from-blue-900/40 to-purple-900/40 border border-white/10 mb-10 overflow-hidden transition-all hover:scale-[1.02] hover:shadow-[0_0_30px_rgba(37,99,235,0.2)]">
@@ -110,26 +115,24 @@ export default function Home() {
             </div>
           </Link>
           
-          <div className="hero-element flex flex-col sm:flex-row gap-4 items-center">
-            <Link href="/docs" className="px-8 py-4 bg-white text-black font-semibold rounded-full hover:bg-zinc-200 transition-colors">
-              Read Documentation
-            </Link>
-            <Link href="/understand" className="px-8 py-4 bg-blue-600 hover:bg-blue-500 text-white font-semibold rounded-full transition-colors shadow-lg">
-              Understand Zepra
+          <div className="hero-element flex flex-col sm:flex-row gap-4 items-center mt-2">
+            <Link href="/docs" className="px-8 py-3.5 bg-white text-black font-semibold rounded-full hover:bg-zinc-200 transition-all hover:scale-105 shadow-[0_0_20px_rgba(255,255,255,0.2)]">
+              Get Started
             </Link>
             <Link 
-               href="/donate"
-               className="px-8 py-4 bg-white/10 hover:bg-white/20 border border-white/10 text-white font-semibold rounded-full backdrop-blur-md transition-colors"
+               href="https://github.com/KetiveeAI/zepra"
+               target="_blank"
+               className="px-8 py-3.5 bg-white/5 hover:bg-white/10 border border-white/10 text-white font-semibold rounded-full backdrop-blur-md transition-all hover:scale-105"
             >
-              Support the Project
+              View Source
             </Link>
           </div>
 
           {/* Screenshot Preview with Animated Ketivee Search integration */}
-          <div className="screenshot-element mt-16 relative w-full max-w-5xl mx-auto rounded-xl border border-white/10 shadow-[0_0_80px_rgba(37,99,235,0.2)] aspect-[16/10] overflow-hidden bg-gradient-to-br from-[#1e1b2e] via-[#2d223c] to-[#452844] flex flex-col group transition-transform duration-1000 origin-top hover:scale-[1.02]">
+          <div className="screenshot-element mt-16 relative w-full max-w-5xl mx-auto rounded-xl border border-white/10 shadow-[0_0_80px_rgba(37,99,235,0.2)] aspect-[4/3] md:aspect-[16/10] overflow-hidden bg-gradient-to-br from-[#1e1b2e] via-[#2d223c] to-[#452844] flex flex-col group transition-transform duration-1000 origin-top hover:scale-[1.02]">
             
             {/* Internal Browser Toolbar Mock */}
-            <div className="flex items-center gap-4 px-4 py-3 bg-black/20 backdrop-blur-md border-b border-white/5 z-20">
+            <div className="flex items-center gap-2 md:gap-4 px-2 md:px-4 py-2 md:py-3 bg-black/20 backdrop-blur-md border-b border-white/5 z-20 overflow-hidden">
               
               {/* Back/Forward/Reload */}
               <div className="flex items-center gap-1 text-zinc-400">
@@ -176,8 +179,8 @@ export default function Home() {
                   />
                   
                   {/* Fake Central Search Bar */}
-                  <div className="search-bar-mock w-[500px] h-12 rounded-full bg-white/5 border border-white/10 backdrop-blur-xl flex items-center px-6 shadow-2xl relative overflow-hidden pointer-events-auto cursor-text hover:bg-white/10 transition-colors group/input">
-                    <span className="text-sm text-zinc-300">Search the web or enter a URL...</span>
+                  <div className="search-bar-mock w-[90%] max-w-[500px] h-12 rounded-full bg-white/5 border border-white/10 backdrop-blur-xl flex items-center px-4 sm:px-6 shadow-2xl relative overflow-hidden pointer-events-auto cursor-text hover:bg-white/10 transition-colors group/input mx-auto">
+                    <span className="text-sm text-zinc-300 truncate">Search the web or enter a URL...</span>
                     <div className="absolute inset-0 border border-transparent group-hover/input:border-white/20 rounded-full transition-colors" />
                   </div>
                 </div>
@@ -263,7 +266,7 @@ export default function Home() {
       </section>
 
       {/* Feature Section */}
-      <section className="py-24 px-8 max-w-7xl mx-auto" ref={featureRef}>
+      <section className="py-16 md:py-24 px-4 md:px-8 max-w-7xl mx-auto" ref={featureRef}>
         <h2 className="text-3xl md:text-5xl font-bold tracking-tight text-center mb-16 text-white">
           Architectural Purity
         </h2>

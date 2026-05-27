@@ -6,9 +6,9 @@ import { Mail, Github, Globe, Twitter, Youtube, Linkedin } from 'lucide-react';
 export function Footer() {
   return (
     <footer className="border-t border-white/10 bg-black pt-16 pb-8 px-8 mt-24">
-      <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-6 gap-12">
+      <div className="max-w-7xl mx-auto grid grid-cols-2 md:grid-cols-6 gap-8 md:gap-12">
         
-        <div className="col-span-1 md:col-span-2">
+        <div className="col-span-2 md:col-span-2 mb-4 md:mb-0">
           <div className="flex items-center gap-3 mb-4">
             <Image src="/resources/icons/zepra.svg" alt="Zepra Logo" width={32} height={32} />
             <h3 className="text-2xl font-bold tracking-tighter text-white">
@@ -26,7 +26,7 @@ export function Footer() {
             <p className="text-sm text-zinc-400 mb-4">
               ZepraBrowser is proudly incubated by Ketivee AI. Discover our other projects and join our growing open-source ecosystem.
             </p>
-            <div className="flex gap-3 text-sm">
+            <div className="flex flex-wrap gap-2 md:gap-3 text-sm">
                 <a href="https://ketivee.com" className="px-3 py-1.5 bg-white/5 hover:bg-white/10 border border-white/10 rounded-lg text-white transition-colors">Ketivee.com</a>
                 <a href="https://about.ketivee.com" className="px-3 py-1.5 bg-white/5 hover:bg-white/10 border border-white/10 rounded-lg text-white transition-colors">About</a>
                 <Link href="/blog" className="px-3 py-1.5 bg-white/5 hover:bg-white/10 border border-white/10 rounded-lg text-white transition-colors">Blog</Link>

@@ -39,7 +39,7 @@ export function MobileNav() {
   ];
 
   return (
-    <div className="md:hidden fixed bottom-0 left-0 right-0 z-50 bg-[#09090b]/90 backdrop-blur-xl border-t border-white/10 px-2 py-2 pb-safe">
+    <div className="md:hidden fixed bottom-6 left-4 right-4 z-50 bg-[#09090b]/80 backdrop-blur-2xl border border-white/10 rounded-3xl px-2 py-2 shadow-[0_10px_50px_rgba(0,0,0,0.8)] pb-safe-offset">
       <div className="flex items-center justify-around w-full">
         {navItems.map((item) => {
           const isActive = pathname === item.href || (item.href !== '/' && pathname?.startsWith(item.href));
