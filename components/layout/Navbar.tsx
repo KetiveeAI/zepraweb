@@ -1,147 +1,106 @@
 "use client";
 
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { Github, LogIn, LogOut, Settings, User as UserIcon, ShieldAlert } from 'lucide-react';
-import { useClickAway } from 'react-use';
-import { SearchSimulation } from '../ui/SearchSimulation';
+import { Star, Download, ExternalLink, Menu, X } from 'lucide-react';
+import clsx from 'clsx';
 
 export function Navbar() {
-  const [user, setUser] = useState<any>(null);
-  const [dropdownOpen, setDropdownOpen] = useState(false);
-  const [loading, setLoading] = useState(true);
-  const dropdownRef = useRef<HTMLDivElement>(null);
-
-  useClickAway(dropdownRef, () => setDropdownOpen(false));
+  const [scrolled, setScrolled] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   useEffect(() => {
-    async function fetchSession() {
-      try {
-        const res = await fetch('/api/auth/me');
-        const data = await res.json();
-        setUser(data.user || null);
-      } catch (err) {
-        console.error('Failed to get session:', err);
-      } finally {
-        setLoading(false);
-      }
-    }
-    fetchSession();
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 20);
+    };
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const handleLogin = () => {
-    const authUrl = process.env.NEXT_PUBLIC_AUTH_URL || 'http://localhost:7951/login';
-    const redirectParams = typeof window !== 'undefined' ? `?redirect_uri=${encodeURIComponent(window.location.href)}` : '';
-    window.location.href = `${authUrl}${redirectParams}`;
-  };
-
-  const handleLogout = async () => {
-    try {
-      await fetch('/api/auth/logout', { method: 'POST' });
-      setUser(null);
-      setDropdownOpen(false);
-      window.location.reload();
-    } catch (err) {
-      console.error(err);
-    }
-  };
-
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-6 lg:px-8 py-4 backdrop-blur-xl bg-black/50 border-b border-white/5">
-      <div className="flex items-center gap-10">
-        <Link href="/" className="flex items-center gap-3">
-          <Image src="/resources/icons/zepra.svg" alt="Zepra Logo" width={32} height={32} />
-          <span className="text-xl md:text-2xl font-bold tracking-tighter text-white">
-            Zepra<span className="text-blue-500">Browser</span>
-          </span>
-        </Link>
+    <nav className={clsx(
+      "fixed top-0 left-0 right-0 z-50 transition-all duration-300 border-b",
+      scrolled 
+        ? "bg-[#09090b]/80 backdrop-blur-xl border-white/10 py-3" 
+        : "bg-transparent border-transparent py-5"
+    )}>
+      <div className="max-w-[1400px] mx-auto px-6 lg:px-8 flex items-center justify-between">
         
-        <div className="hidden lg:flex gap-5 text-sm font-medium text-zinc-300">
-          <Link href="/dev" className="hover:text-white transition-colors">Architecture</Link>
-          <Link href="/docs" className="hover:text-white transition-colors">Documentation</Link>
-          <Link href="/community" className="hover:text-white transition-colors">Community</Link>
-          <Link href="/blog" className="hover:text-white transition-colors">Blog</Link>
+        {/* Logo */}
+        <div className="flex items-center gap-12">
+          <Link href="/" className="flex items-center gap-3 group">
+            <Image 
+              src="/resources/icons/zepra.svg" 
+              alt="Zepra Logo" 
+              width={28} 
+              height={28} 
+              className="group-hover:scale-110 transition-transform duration-300"
+            />
+            <span className="text-xl font-bold tracking-tight text-white">
+              Zepra<span className="text-blue-500">Browser</span>
+            </span>
+          </Link>
+          
+          {/* Desktop Links */}
+          <div className="hidden lg:flex items-center gap-8 text-sm font-medium text-zinc-400">
+            <Link href="#architecture" className="hover:text-white transition-colors">Architecture</Link>
+            <Link href="#engine" className="hover:text-white transition-colors">Engine</Link>
+            <Link href="/docs" className="hover:text-white transition-colors">Docs</Link>
+            <Link href="/blog" className="hover:text-white transition-colors">Blog</Link>
+            <Link href="/roadmap" className="hover:text-white transition-colors">Roadmap</Link>
+            <a href="https://github.com/KetiveeAI/zepra" target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 hover:text-white transition-colors">
+              GitHub <ExternalLink size={14} />
+            </a>
+          </div>
         </div>
-      </div>
-      
-      {/* Animated Ketivee Search inside Navbar */}
-      <div className="absolute left-1/2 -translate-x-1/2 top-1/2 -translate-y-1/2 hidden xl:block">
-        <SearchSimulation />
+
+        {/* Desktop Buttons */}
+        <div className="hidden lg:flex items-center gap-4">
+          <a 
+            href="https://github.com/KetiveeAI/zepra"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 text-white text-sm font-medium transition-all"
+          >
+            <Star size={16} />
+            Star
+            <span className="text-zinc-400 ml-1">2</span>
+          </a>
+          
+          <button className="flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-500 hover:to-blue-500 text-white text-sm font-semibold shadow-[0_0_20px_rgba(147,51,234,0.3)] transition-all hover:scale-105 hover:shadow-[0_0_30px_rgba(147,51,234,0.5)]">
+            <Download size={16} />
+            Download Pre-Release
+          </button>
+        </div>
+
+        {/* Mobile Menu Toggle */}
+        <button 
+          className="lg:hidden text-white p-2"
+          onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+        >
+          {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
+        </button>
       </div>
 
-      {/* Auth / Profile Area */}
-      <div className="hidden md:flex items-center gap-4 min-w-[100px] justify-end relative" ref={dropdownRef}>
-        <a href="https://github.com/KetiveeAI/zepra" target="_blank" rel="noopener noreferrer" className="hidden lg:flex items-center gap-2 text-sm font-medium text-zinc-300 hover:text-white transition-colors mr-2">
-          <Github size={16} /> GitHub
-        </a>
-        <div className="w-[1px] h-4 bg-white/20 hidden lg:block mr-2"></div>
-        
-        {!loading && (
-          user ? (
-            <div>
-              <button 
-                onClick={() => setDropdownOpen(!dropdownOpen)}
-                className="flex items-center gap-2 bg-white/5 hover:bg-white/10 text-white pl-2 pr-4 py-1.5 rounded-full transition-colors font-medium text-sm border border-white/5"
-              >
-                <div className="w-8 h-8 rounded-full bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center text-xs font-bold shadow-inner flex-shrink-0">
-                  {user.avatar}
-                </div>
-                <span className="truncate max-w-[100px]">{user.name}</span>
-              </button>
-              
-              {dropdownOpen && (
-                <div className="absolute right-0 top-full mt-2 w-56 bg-[#121214] border border-white/10 rounded-2xl shadow-2xl p-2 animate-in fade-in slide-in-from-top-2 z-50">
-                  <div className="px-3 py-2 border-b border-white/5 mb-2">
-                    <p className="text-sm font-medium text-white line-clamp-1">{user.name}</p>
-                    <p className="text-xs text-zinc-400 line-clamp-1">{user.email}</p>
-                  </div>
-                  
-                  <Link 
-                    href="/community" 
-                    onClick={() => setDropdownOpen(false)}
-                    className="flex flex-col text-left w-full px-3 py-2 text-sm text-zinc-300 hover:bg-white/5 hover:text-white rounded-xl transition-colors mb-1"
-                  >
-                    <div className="flex items-center gap-2"><UserIcon size={16} /> Community Profile</div>
-                  </Link>
-                  
-                  <Link 
-                    href="/settings"
-                    onClick={() => setDropdownOpen(false)}
-                    className="flex flex-col text-left w-full px-3 py-2 text-sm text-zinc-300 hover:bg-white/5 hover:text-white rounded-xl transition-colors mb-1"
-                  >
-                    <div className="flex items-center gap-2"><Settings size={16} /> Account Settings</div>
-                  </Link>
-
-                  {user.email?.endsWith('@ketivee.com') && (
-                    <Link 
-                      href="/admin"
-                      onClick={() => setDropdownOpen(false)}
-                      className="flex flex-col text-left w-full px-3 py-2 text-sm text-emerald-400 hover:bg-emerald-500/10 rounded-xl transition-colors mb-1 font-medium"
-                    >
-                      <div className="flex items-center gap-2"><ShieldAlert size={16} /> Admin Dashboard</div>
-                    </Link>
-                  )}
-
-                  <button 
-                    onClick={handleLogout}
-                    className="flex items-center gap-2 w-full px-3 py-2 text-sm text-red-400 hover:bg-red-500/10 hover:text-red-300 rounded-xl transition-colors mt-1"
-                  >
-                    <LogOut size={16} /> Log Out
-                  </button>
-                </div>
-              )}
-            </div>
-          ) : (
-            <button 
-              onClick={handleLogin}
-              className="flex items-center gap-2 bg-blue-600 hover:bg-blue-500 text-white px-5 py-2.5 rounded-xl transition-all font-semibold text-sm shadow-[0_0_15px_rgba(37,99,235,0.4)]"
-            >
-              <LogIn size={16} /> Log In
-            </button>
-          )
-        )}
-      </div>
+      {/* Mobile Menu */}
+      {mobileMenuOpen && (
+        <div className="lg:hidden absolute top-full left-0 right-0 bg-[#09090b] border-b border-white/10 py-4 px-6 flex flex-col gap-4 shadow-2xl">
+          <Link href="#architecture" className="text-zinc-300 hover:text-white py-2 text-sm font-medium" onClick={() => setMobileMenuOpen(false)}>Architecture</Link>
+          <Link href="#engine" className="text-zinc-300 hover:text-white py-2 text-sm font-medium" onClick={() => setMobileMenuOpen(false)}>Engine</Link>
+          <Link href="/docs" className="text-zinc-300 hover:text-white py-2 text-sm font-medium" onClick={() => setMobileMenuOpen(false)}>Docs</Link>
+          <Link href="/blog" className="text-zinc-300 hover:text-white py-2 text-sm font-medium" onClick={() => setMobileMenuOpen(false)}>Blog</Link>
+          <Link href="/roadmap" className="text-zinc-300 hover:text-white py-2 text-sm font-medium" onClick={() => setMobileMenuOpen(false)}>Roadmap</Link>
+          <a href="https://github.com/KetiveeAI/zepra" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-zinc-300 hover:text-white py-2 text-sm font-medium">
+            GitHub <ExternalLink size={16} />
+          </a>
+          <div className="h-[1px] bg-white/10 my-2"></div>
+          <button className="flex items-center justify-center gap-2 w-full px-5 py-3 rounded-xl bg-gradient-to-r from-purple-600 to-blue-600 text-white text-sm font-semibold">
+            <Download size={16} />
+            Download Pre-Release
+          </button>
+        </div>
+      )}
     </nav>
   );
 }
