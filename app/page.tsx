@@ -65,9 +65,9 @@ export default function Home() {
           </p>
           
           <div className="flex flex-col sm:flex-row gap-4 w-full sm:w-auto mb-16">
-            <button className="flex items-center justify-center gap-2 px-8 py-4 rounded-xl bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-500 hover:to-blue-500 text-white font-semibold transition-all hover:scale-105 shadow-[0_0_30px_rgba(147,51,234,0.3)]">
+            <Link href="/download" className="flex items-center justify-center gap-2 px-8 py-4 rounded-xl bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-500 hover:to-blue-500 text-white font-semibold transition-all hover:scale-105 shadow-[0_0_30px_rgba(147,51,234,0.3)]">
               Download Pre-Release <Download size={18} />
-            </button>
+            </Link>
             <Link href="#architecture" className="flex items-center justify-center gap-2 px-8 py-4 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-white font-semibold transition-all">
               Explore Architecture <ChevronRight size={18} />
             </Link>

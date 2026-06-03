@@ -25,6 +25,48 @@ export default function BlogPage() {
           <div className="relative z-10">
             <div className="flex items-center gap-4 text-sm text-zinc-400 mb-6">
               <span className="flex items-center gap-2">
+                <Calendar size={16} /> June 1, 2026
+              </span>
+              <span className="px-2.5 py-1 rounded-full bg-purple-500/10 text-purple-400 border border-purple-500/20 text-xs font-medium">
+                Milestone
+              </span>
+            </div>
+
+            <h1 className="text-4xl md:text-5xl font-bold tracking-tight text-white mb-8">
+              Zepra Now Supports Windows and macOS!
+            </h1>
+
+            <div className="prose prose-invert prose-zinc max-w-none">
+              <p className="text-lg text-zinc-300 leading-relaxed mb-6">
+                We successfully added support for Windows and macOS in Zepra! We have been working incredibly hard behind the scenes to expand OS compatibility, and soon the browser will be available for everyone to experience on desktop platforms.
+              </p>
+              
+              <p className="text-lg text-zinc-300 leading-relaxed mb-10">
+                Talking about Android and iOS, bringing a full custom browser engine to mobile takes quite a bit of time due to platform restrictions and different rendering paradigms. However, it remains on our long-term vision. For now, we are fully focused on stabilizing the desktop experience.
+              </p>
+
+              <div className="flex flex-col sm:flex-row gap-4 mt-8">
+                <a
+                  href="https://github.com/KetiveeAI/zepra"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center justify-center gap-2 px-6 py-3 bg-white text-black font-semibold rounded-xl hover:bg-zinc-200 transition-colors"
+                >
+                  <Github size={18} /> Review the Source
+                </a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article className="glass-panel rounded-3xl border border-white/10 bg-white/5 p-8 md:p-12 relative overflow-hidden mb-12">
+          {/* Subtle background glow */}
+          <div className="absolute top-0 right-0 -mr-32 -mt-32 w-96 h-96 bg-blue-500/10 rounded-full blur-[100px] pointer-events-none" />
+          <div className="absolute bottom-0 left-0 -ml-32 -mb-32 w-96 h-96 bg-purple-500/10 rounded-full blur-[100px] pointer-events-none" />
+
+          <div className="relative z-10">
+            <div className="flex items-center gap-4 text-sm text-zinc-400 mb-6">
+              <span className="flex items-center gap-2">
                 <Calendar size={16} /> April 8, 2026
               </span>
               <span className="px-2.5 py-1 rounded-full bg-blue-500/10 text-blue-400 border border-blue-500/20 text-xs font-medium">

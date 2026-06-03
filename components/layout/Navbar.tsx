@@ -48,7 +48,6 @@ export function Navbar() {
             <Link href="#engine" className="hover:text-white transition-colors">Engine</Link>
             <Link href="/docs" className="hover:text-white transition-colors">Docs</Link>
             <Link href="/blog" className="hover:text-white transition-colors">Blog</Link>
-            <Link href="/roadmap" className="hover:text-white transition-colors">Roadmap</Link>
             <a href="https://github.com/KetiveeAI/zepra" target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 hover:text-white transition-colors">
               GitHub <ExternalLink size={14} />
             </a>
@@ -68,10 +67,10 @@ export function Navbar() {
             <span className="text-zinc-400 ml-1">2</span>
           </a>
           
-          <button className="flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-500 hover:to-blue-500 text-white text-sm font-semibold shadow-[0_0_20px_rgba(147,51,234,0.3)] transition-all hover:scale-105 hover:shadow-[0_0_30px_rgba(147,51,234,0.5)]">
+          <Link href="/download" className="flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-500 hover:to-blue-500 text-white text-sm font-semibold shadow-[0_0_20px_rgba(147,51,234,0.3)] transition-all hover:scale-105 hover:shadow-[0_0_30px_rgba(147,51,234,0.5)]">
             <Download size={16} />
             Download Pre-Release
-          </button>
+          </Link>
         </div>
 
         {/* Mobile Menu Toggle */}
@@ -90,15 +89,14 @@ export function Navbar() {
           <Link href="#engine" className="text-zinc-300 hover:text-white py-2 text-sm font-medium" onClick={() => setMobileMenuOpen(false)}>Engine</Link>
           <Link href="/docs" className="text-zinc-300 hover:text-white py-2 text-sm font-medium" onClick={() => setMobileMenuOpen(false)}>Docs</Link>
           <Link href="/blog" className="text-zinc-300 hover:text-white py-2 text-sm font-medium" onClick={() => setMobileMenuOpen(false)}>Blog</Link>
-          <Link href="/roadmap" className="text-zinc-300 hover:text-white py-2 text-sm font-medium" onClick={() => setMobileMenuOpen(false)}>Roadmap</Link>
           <a href="https://github.com/KetiveeAI/zepra" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-zinc-300 hover:text-white py-2 text-sm font-medium">
             GitHub <ExternalLink size={16} />
           </a>
           <div className="h-[1px] bg-white/10 my-2"></div>
-          <button className="flex items-center justify-center gap-2 w-full px-5 py-3 rounded-xl bg-gradient-to-r from-purple-600 to-blue-600 text-white text-sm font-semibold">
+          <Link href="/download" onClick={() => setMobileMenuOpen(false)} className="flex items-center justify-center gap-2 w-full px-5 py-3 rounded-xl bg-gradient-to-r from-purple-600 to-blue-600 text-white text-sm font-semibold">
             <Download size={16} />
             Download Pre-Release
-          </button>
+          </Link>
         </div>
       )}
     </nav>
