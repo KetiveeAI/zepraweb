@@ -2,13 +2,12 @@ import { NextResponse } from 'next/server';
 import Razorpay from 'razorpay';
 import pool from '@/app/lib/db';
 
-const razorpay = new Razorpay({
-  key_id: process.env.RAZORPAY_KEY_ID || '',
-  key_secret: process.env.RAZORPAY_KEY_SECRET || '',
-});
-
 export async function POST(request: Request) {
   try {
+    const razorpay = new Razorpay({
+      key_id: process.env.RAZORPAY_KEY_ID || '',
+      key_secret: process.env.RAZORPAY_KEY_SECRET || '',
+    });
     const { subscription_id } = await request.json();
 
     if (!subscription_id) {

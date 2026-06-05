@@ -2,6 +2,7 @@ import React from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { Home, Blocks, BookOpen, Map, Cpu, BookText, Network, Folder } from 'lucide-react';
+import PastVersionsButton from '@/components/docs/PastVersionsButton';
 
 export default function ZepraScriptDoc() {
   return (
@@ -53,6 +54,10 @@ export default function ZepraScriptDoc() {
                 <a href="#architecture" className="flex items-center gap-3 px-3 py-2 text-sm text-gray-400 hover:text-white rounded-lg hover:bg-white/5 transition-all pl-6">Architecture</a>
                 <a href="#modules" className="flex items-center gap-3 px-3 py-2 text-sm text-gray-400 hover:text-white rounded-lg hover:bg-white/5 transition-all pl-6">Modules</a>
               </div>
+            </div>
+            
+            <div className="pt-4 border-t border-white/5">
+              <PastVersionsButton slug="zeprascript" />
             </div>
           </nav>
         </aside>

@@ -2,12 +2,6 @@ import mongoose from "mongoose";
 
 const MONGODB_URI = process.env.MONGODB_URI;
 
-if (!MONGODB_URI) {
-  throw new Error(
-    "Please define the MONGODB_URI environment variable inside .env"
-  );
-}
-
 let cached = (global as any).mongoose;
 
 if (!cached) {
@@ -15,6 +9,10 @@ if (!cached) {
 }
 
 async function dbConnect() {
+  if (!MONGODB_URI) {
+    console.warn("Please define the MONGODB_URI environment variable inside .env");
+  }
+
   if (cached.conn) {
     return cached.conn;
   }
@@ -62,3 +60,15 @@ const DonationSchema = new mongoose.Schema({
 });
 
 export const Donation = mongoose.models.Donation || mongoose.model("Donation", DonationSchema, "project_donations");
+
+const DocVersionSchema = new mongoose.Schema({
+  slug: { type: String, required: true },
+  version: { type: String, required: true },
+  content: { type: String, required: true },
+  createdAt: { type: Date, default: Date.now }
+});
+
+// Compound index to ensure a slug can only have one of each version
+DocVersionSchema.index({ slug: 1, version: 1 }, { unique: true });
+
+export const DocVersion = mongoose.models.DocVersion || mongoose.model("DocVersion", DocVersionSchema, "doc_versions");
