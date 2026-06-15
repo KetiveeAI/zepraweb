@@ -21,19 +21,21 @@ export default function DonatePage() {
   const [error, setError] = useState('');
   const [paymentMethod, setPaymentMethod] = useState<'online' | 'paypal' | 'bank'>('online');
   
+  const [payPalClientId, setPayPalClientId] = useState<string | null>(null);
   const [raisedINR, setRaisedINR] = useState<number>(0);
   const [isStatsLoading, setIsStatsLoading] = useState(true);
 
-  const presetsBaseINR = [51, 101, 501];
-  const presetsBaseUSD = [5, 15, 50];
-  
-  const presetsSubINR = [251, 501, 1001];
-  const presetsSubUSD = [10, 25, 50];
-
-  const presetsSponsorINR = [5000, 10000, 25000];
-  const presetsSponsorUSD = [100, 250, 500];
-
   useEffect(() => {
+    // Fetch PayPal Config
+    fetch('/api/paypal/config')
+      .then(res => res.json())
+      .then(data => {
+        if (data.clientId) {
+          setPayPalClientId(data.clientId);
+        }
+      })
+      .catch(err => console.error('Failed to load PayPal config:', err));
+
     async function fetchStats() {
       try {
         const res = await fetch('/api/donations');
@@ -49,6 +51,15 @@ export default function DonatePage() {
     }
     fetchStats();
   }, []);
+
+  const presetsBaseINR = [51, 101, 501];
+  const presetsBaseUSD = [5, 15, 50];
+  
+  const presetsSubINR = [251, 501, 1001];
+  const presetsSubUSD = [10, 25, 50];
+
+  const presetsSponsorINR = [5000, 10000, 25000];
+  const presetsSponsorUSD = [100, 250, 500];
 
   const getPresets = () => {
      if (supportType === 'one-time') return currency === 'USD' ? presetsBaseUSD : presetsBaseINR;
@@ -412,11 +423,12 @@ export default function DonatePage() {
                      </div>
                   ) : paymentMethod === 'paypal' ? (
                      <div className="pt-4 z-50 relative">
-                        <PayPalScriptProvider options={{ 
-                           clientId: process.env.NEXT_PUBLIC_PAYPAL_CLIENT_ID || "test", 
-                           currency: currency === 'INR' ? 'USD' : currency, 
-                           intent: "capture" 
-                        }}>
+                        {payPalClientId ? (
+                           <PayPalScriptProvider options={{ 
+                              clientId: payPalClientId, 
+                              currency: currency === 'INR' ? 'USD' : currency, 
+                              intent: "capture" 
+                           }}>
                            <PayPalButtons 
                                style={{ layout: "vertical", shape: "rect", color: "blue", label: "pay" }}
                                createOrder={async (data, actions) => {
@@ -455,16 +467,25 @@ export default function DonatePage() {
                                        if (orderData.status === "COMPLETED") {
                                            setStep(3);
                                        } else {
-                                           setError("Payment not completed. Please try again.");
+                                           setError("Payment capture failed. Please contact support.");
                                        }
                                    } catch (err) {
-                                       setError("Failed to capture payment. If money was deducted, please contact support.");
+                                       setError("PayPal capture failed. Please try again.");
                                    } finally {
                                        setIsLoading(false);
                                    }
                                }}
+                               onError={(err) => {
+                                   console.error("PayPal Error:", err);
+                                   setError("PayPal button failed to load or process payment. Please check your connection.");
+                               }}
                            />
                         </PayPalScriptProvider>
+                        ) : (
+                           <div className="flex justify-center items-center py-10">
+                              <Loader2 className="animate-spin text-zinc-500 w-8 h-8" />
+                           </div>
+                        )}
                         <p className="text-xs text-center text-zinc-600 font-semibold tracking-widest uppercase pt-6 flex items-center justify-center gap-2">
                           <ShieldCheck size={16} className="text-[#0070ba]/70" /> Secured globally via PayPal
                         </p>
