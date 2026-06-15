@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 
-const PAYPAL_CLIENT_ID = process.env.NEXT_PUBLIC_PAYPAL_CLIENT_ID;
+const PAYPAL_CLIENT_ID = process.env.CLIENT_ID || process.env.NEXT_PUBLIC_PAYPAL_CLIENT_ID;
 const PAYPAL_SECRET_KEY = process.env.PAYPAL_SECRET_KEY;
 const base = "https://api-m.paypal.com";
 

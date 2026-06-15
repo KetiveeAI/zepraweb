@@ -413,7 +413,7 @@ export default function DonatePage() {
                   ) : paymentMethod === 'paypal' ? (
                      <div className="pt-4 z-50 relative">
                         <PayPalScriptProvider options={{ 
-                           clientId: process.env.NEXT_PUBLIC_PAYPAL_CLIENT_ID || "AW6Q43ntiaCJI28RDLd9Ivd0e-ioMICqNLmMBAuGBv4d1_DlxtPxBsSe0qCMt3_DkVu1OBMFD88zjsh9", 
+                           clientId: process.env.NEXT_PUBLIC_PAYPAL_CLIENT_ID || "test", 
                            currency: currency === 'INR' ? 'USD' : currency, 
                            intent: "capture" 
                         }}>
