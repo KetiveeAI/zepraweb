@@ -3,12 +3,26 @@
 import React, { useState, useEffect } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { Star, Download, ExternalLink, Menu, X } from 'lucide-react';
 import clsx from 'clsx';
 
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const pathname = usePathname();
+
+  const handleScrollTo = (e: React.MouseEvent<HTMLAnchorElement>, id: string) => {
+    if (pathname === '/') {
+      e.preventDefault();
+      const element = document.getElementById(id);
+      if (element) {
+        const y = element.getBoundingClientRect().top + window.scrollY - 80; // 80px offset for navbar
+        window.scrollTo({ top: y, behavior: 'smooth' });
+      }
+      setMobileMenuOpen(false);
+    }
+  };
 
   useEffect(() => {
     const handleScroll = () => {
@@ -44,10 +58,11 @@ export function Navbar() {
           
           {/* Desktop Links */}
           <div className="hidden lg:flex items-center gap-8 text-sm font-medium text-zinc-400">
-            <Link href="/#architecture" className="hover:text-white transition-colors">Architecture</Link>
-            <Link href="/#engine" className="hover:text-white transition-colors">Engine</Link>
+            <Link href="/#architecture" onClick={(e) => handleScrollTo(e, 'architecture')} className="hover:text-white transition-colors">Architecture</Link>
+            <Link href="/#engine" onClick={(e) => handleScrollTo(e, 'engine')} className="hover:text-white transition-colors">Engine</Link>
             <Link href="/docs" className="hover:text-white transition-colors">Docs</Link>
             <Link href="/blog" className="hover:text-white transition-colors">Blog</Link>
+            <Link href="/sponsor" className="hover:text-white transition-colors text-blue-400 font-semibold flex items-center gap-1">Sponsors</Link>
             <a href="https://github.com/KetiveeAI/zepra" target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 hover:text-white transition-colors">
               GitHub <ExternalLink size={14} />
             </a>
@@ -85,10 +100,11 @@ export function Navbar() {
       {/* Mobile Menu */}
       {mobileMenuOpen && (
         <div className="lg:hidden absolute top-full left-0 right-0 bg-[#09090b] border-b border-white/10 py-4 px-6 flex flex-col gap-4 shadow-2xl">
-          <Link href="/#architecture" className="text-zinc-300 hover:text-white py-2 text-sm font-medium" onClick={() => setMobileMenuOpen(false)}>Architecture</Link>
-          <Link href="/#engine" className="text-zinc-300 hover:text-white py-2 text-sm font-medium" onClick={() => setMobileMenuOpen(false)}>Engine</Link>
+          <Link href="/#architecture" className="text-zinc-300 hover:text-white py-2 text-sm font-medium" onClick={(e) => handleScrollTo(e, 'architecture')}>Architecture</Link>
+          <Link href="/#engine" className="text-zinc-300 hover:text-white py-2 text-sm font-medium" onClick={(e) => handleScrollTo(e, 'engine')}>Engine</Link>
           <Link href="/docs" className="text-zinc-300 hover:text-white py-2 text-sm font-medium" onClick={() => setMobileMenuOpen(false)}>Docs</Link>
           <Link href="/blog" className="text-zinc-300 hover:text-white py-2 text-sm font-medium" onClick={() => setMobileMenuOpen(false)}>Blog</Link>
+          <Link href="/sponsor" className="text-blue-400 font-semibold hover:text-blue-300 py-2 text-sm" onClick={() => setMobileMenuOpen(false)}>Sponsors</Link>
           <a href="https://github.com/KetiveeAI/zepra" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-zinc-300 hover:text-white py-2 text-sm font-medium">
             GitHub <ExternalLink size={16} />
           </a>

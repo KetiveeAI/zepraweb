@@ -3,7 +3,7 @@
 import React, { useEffect, useRef } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { Download, ChevronRight, ShieldCheck, Lock, Cpu, Brain, Code2, CheckCircle2, XCircle, Star, Github, Search, RefreshCw, X, Maximize, Minus, Play, Settings, Activity } from 'lucide-react';
+import { Download, ChevronRight, ShieldCheck, Lock, Cpu, Brain, Code2, CheckCircle2, XCircle, Star, Github, Search, RefreshCw, X, Maximize, Minus, Play, Settings, Activity, Shield, Award, Medal, Crown, Gem } from 'lucide-react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { HeroScene } from '../components/3d/HeroScene';
@@ -33,7 +33,7 @@ export default function Home() {
   }, []);
 
   return (
-    <div className="bg-[#09090b] min-h-screen text-white font-sans selection:bg-purple-500/30 overflow-x-hidden pt-24" ref={containerRef}>
+    <div className="bg-[#09090b] min-h-screen text-white font-sans selection:bg-purple-500/30 pt-24" ref={containerRef}>
       
       {/* Hero Section */}
       <section className="relative w-full max-w-[1400px] mx-auto px-6 lg:px-8 py-16 md:py-24 flex flex-col lg:flex-row items-center gap-12 lg:gap-8">
@@ -218,7 +218,7 @@ export default function Home() {
       </section>
 
       {/* Performance Section */}
-      <section className="max-w-[1400px] mx-auto px-6 lg:px-8 py-24 border-t border-white/5 fade-up">
+      <section id="engine" className="max-w-[1400px] mx-auto px-6 lg:px-8 py-24 border-t border-white/5 fade-up">
         <div className="flex flex-col lg:flex-row gap-12 items-end">
           <div className="lg:w-1/4">
             <span className="text-purple-500 font-bold text-xs uppercase tracking-widest mb-3 block">Performance By Design</span>
@@ -395,6 +395,38 @@ export default function Home() {
                </div>
              </div>
           </div>
+        </div>
+      </section>
+
+      {/* Sponsorship Tiers Section */}
+      <section className="max-w-[1400px] mx-auto px-6 lg:px-8 py-24 border-t border-white/5 fade-up">
+        <div className="text-center mb-16 relative">
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[400px] h-[100px] bg-gradient-to-r from-blue-500/10 to-purple-500/10 blur-3xl rounded-full pointer-events-none" />
+          <h2 className="text-3xl md:text-4xl font-bold mb-4 relative z-10">Support Zepra Browser</h2>
+          <p className="text-zinc-400 text-lg relative z-10">Every contribution keeps an independent browser alive.</p>
+        </div>
+
+        <div className="flex flex-col lg:flex-row justify-center gap-6">
+          {[
+            { name: 'Platinum', icon: <Gem size={32} />, min: '100', color: '#E5E4E2', glow: true },
+            { name: 'Gold', icon: <Crown size={32} />, min: '50', color: '#FFD700', glow: false },
+            { name: 'Silver', icon: <Medal size={32} />, min: '10', color: '#C0C0C0', glow: false },
+            { name: 'Bronze', icon: <Award size={32} />, min: '5', color: '#CD7F32', glow: false },
+            { name: 'Copper', icon: <Shield size={32} />, min: '1', color: '#B87333', glow: false },
+          ].map((tier, i) => (
+            <div key={i} className={`flex flex-col bg-white/[0.02] border border-white/5 p-6 rounded-2xl w-full lg:w-[calc(20%-19.2px)] relative overflow-hidden group hover:-translate-y-1 transition-transform ${tier.glow ? 'shadow-[0_0_20px_rgba(229,228,226,0.15)] border-white/20 scale-105 lg:scale-110 z-10' : ''}`}>
+              {tier.glow && <div className="absolute inset-0 bg-gradient-to-b from-transparent to-white/5 pointer-events-none" />}
+              <div className="mb-4 drop-shadow-md flex items-center" style={{ color: tier.color }}>{tier.icon}</div>
+              <h3 className="text-xl font-bold mb-2" style={{ color: tier.color }}>{tier.name}</h3>
+              <p className="text-sm font-bold text-white mb-6 flex-grow">From ${tier.min},000</p>
+              <Link href="/sponsor" className="text-xs font-bold py-2 px-4 rounded-lg bg-white/5 hover:bg-white/10 transition-colors border border-white/10 text-center w-full mt-auto" style={{ color: tier.color }}>
+                Become a {tier.name} Sponsor →
+              </Link>
+            </div>
+          ))}
+        </div>
+        <div className="text-center mt-12">
+          <p className="text-sm text-zinc-500">Already a sponsor? <a href="mailto:contact@zeprabrowser.com" className="text-zinc-300 hover:text-white underline underline-offset-4">Contact us to get listed.</a></p>
         </div>
       </section>
 

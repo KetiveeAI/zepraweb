@@ -41,8 +41,8 @@ export default function DownloadPage() {
             <a href="https://github.com/KetiveeAI/zepra" target="_blank" rel="noopener noreferrer" className="flex items-center justify-center gap-3 px-8 py-4 rounded-xl bg-white/5 border border-white/10 hover:bg-white/10 text-white font-semibold transition-all hover:scale-105 w-full sm:w-auto">
               <Github size={20} /> Contribute on GitHub
             </a>
-            <Link href="/donate" className="flex items-center justify-center gap-3 px-8 py-4 rounded-xl bg-gradient-to-r from-pink-600 to-purple-600 hover:from-pink-500 hover:to-purple-500 text-white font-semibold transition-all hover:scale-105 shadow-[0_0_20px_rgba(236,72,153,0.3)] w-full sm:w-auto">
-              <Heart size={20} /> Donate to Project
+            <Link href="/sponsor" className="flex items-center justify-center gap-3 px-8 py-4 rounded-xl bg-gradient-to-r from-pink-600 to-purple-600 hover:from-pink-500 hover:to-purple-500 text-white font-semibold transition-all hover:scale-105 shadow-[0_0_20px_rgba(236,72,153,0.3)] w-full sm:w-auto">
+              <Heart size={20} /> Sponsor Project
             </Link>
           </div>
         </div>

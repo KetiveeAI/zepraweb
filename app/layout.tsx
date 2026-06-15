@@ -7,6 +7,7 @@ import { MobileNav } from "../components/layout/MobileNav";
 import NextTopLoader from 'nextjs-toploader';
 import { ThemeProvider } from "./contexts/ThemeContext";
 import ThemeBackground from "../components/ThemeBackground";
+import { SmoothScrollProvider } from "../components/providers/SmoothScrollProvider";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -32,14 +33,16 @@ export default function RootLayout({
     <html lang="en" className="dark" data-scroll-behavior="smooth" suppressHydrationWarning>
       <body suppressHydrationWarning className={`${geistSans.variable} ${geistMono.variable} antialiased min-h-screen flex flex-col bg-black text-white`}>
         <ThemeProvider>
-          <ThemeBackground />
-          <NextTopLoader color="#3b82f6" showSpinner={false} />
-          <Navbar />
-          <main className="flex-grow pt-[72px] pb-[80px] md:pb-0">
-            {children}
-          </main>
-          <MobileNav />
-          <Footer />
+          <SmoothScrollProvider>
+            <ThemeBackground />
+            <NextTopLoader color="#3b82f6" showSpinner={false} />
+            <Navbar />
+            <main className="flex-grow pt-[72px] pb-[80px] md:pb-0">
+              {children}
+            </main>
+            <MobileNav />
+            <Footer />
+          </SmoothScrollProvider>
         </ThemeProvider>
       </body>
     </html>
