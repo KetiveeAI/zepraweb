@@ -13,14 +13,31 @@ export async function POST(req: Request) {
       );
     }
 
+    const escapeHtml = (unsafe: string) => {
+      return (unsafe || '').toString().replace(/[&<"'>]/g, function (m) {
+          return {
+              '&': '&amp;',
+              '<': '&lt;',
+              '>': '&gt;',
+              '"': '&quot;',
+              "'": '&#039;'
+          }[m as string] || m;
+      });
+    };
+
+    const safeName = escapeHtml(name);
+    const safeEmail = escapeHtml(email);
+    const safeType = escapeHtml(type || 'General');
+    const safeMessage = escapeHtml(message);
+
     const htmlContent = `
       <h2>New Contact Request</h2>
-      <p><strong>Name:</strong> ${name}</p>
-      <p><strong>Email:</strong> ${email}</p>
-      <p><strong>Type:</strong> ${type || 'General'}</p>
+      <p><strong>Name:</strong> ${safeName}</p>
+      <p><strong>Email:</strong> ${safeEmail}</p>
+      <p><strong>Type:</strong> ${safeType}</p>
       <br/>
       <p><strong>Message:</strong></p>
-      <p style="white-space: pre-wrap;">${message}</p>
+      <p style="white-space: pre-wrap;">${safeMessage}</p>
     `;
 
     // Ensure we have a destination email or a sensible fallback
@@ -28,7 +45,7 @@ export async function POST(req: Request) {
 
     await sendEmail({
       to: targetEmail,
-      subject: `New Zepra Contact: ${type || 'General'} from ${name}`,
+      subject: `New Zepra Contact: ${safeType} from ${safeName}`,
       html: htmlContent,
       fromName: 'Zepra Web Contact',
     });

@@ -38,26 +38,5 @@ export async function GET() {
 }
 
 export async function POST(request: Request) {
-  try {
-    await dbConnect();
-    const { name, email, amount, currency, type, order_id, status } = await request.json();
-
-    if (!amount || !currency || !type || !status) {
-       return NextResponse.json({ error: 'Missing required fields' }, { status: 400 });
-    }
-
-    const donation = new Donation({
-      name, email, amount, currency, type, order_id, status
-    });
-    
-    await donation.save();
-
-    return NextResponse.json({ success: true, donation }, { status: 201 });
-  } catch (error: any) {
-    console.error('Donation insertion error:', error);
-    return NextResponse.json(
-      { error: 'Internal server error processing donation' },
-      { status: 500 }
-    );
-  }
+  return NextResponse.json({ error: 'Direct POST to donations is disabled for security reasons. Please use secure checkout gateways.' }, { status: 405 });
 }

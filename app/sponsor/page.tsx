@@ -82,25 +82,7 @@ export default function DonatePage() {
     }
   };
 
-  const saveToDatabase = async (orderId: string, finalStatus: string) => {
-      try {
-        await fetch('/api/donations', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ 
-                name, 
-                email, 
-                amount: Number(amount), 
-                currency, 
-                type: supportType,
-                status: finalStatus,
-                order_id: orderId
-            })
-        });
-      } catch (e) {
-        console.error("Failed to save donation to database", e);
-      }
-  };
+  // saveToDatabase removed for security. Backend now handles DB insertion securely.
 
   const handleCheckout = async () => {
     setIsLoading(true);
@@ -154,9 +136,34 @@ export default function DonatePage() {
         order_id: id,
         handler: async function (response: any) {
              console.log("Payment successful", response);
-             await saveToDatabase(isSubscription ? `sub_demo_${response.razorpay_payment_id}` : response.razorpay_order_id, 'completed');
-             setStep(3); // Move to success step
-             setIsLoading(false);
+             
+             try {
+                const verifyRes = await fetch('/api/verify-razorpay', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        razorpay_order_id: response.razorpay_order_id,
+                        razorpay_payment_id: response.razorpay_payment_id,
+                        razorpay_signature: response.razorpay_signature,
+                        name,
+                        email,
+                        amount: Number(amount),
+                        currency: rzpCurrency,
+                        type: supportType,
+                        isSubscription
+                    })
+                });
+                
+                if (verifyRes.ok) {
+                    setStep(3); // Move to success step
+                } else {
+                    setError("Payment verification failed securely. Contact support.");
+                }
+             } catch (e) {
+                setError("Payment verification encountered an error.");
+             } finally {
+                setIsLoading(false);
+             }
         },
         prefill: {
             name: name,
@@ -429,11 +436,17 @@ export default function DonatePage() {
                                        const res = await fetch("/api/paypal/capture-order", {
                                            method: "POST",
                                            headers: { "Content-Type": "application/json" },
-                                           body: JSON.stringify({ orderID: data.orderID })
+                                           body: JSON.stringify({ 
+                                              orderID: data.orderID,
+                                              name,
+                                              email,
+                                              amount: Number(amount),
+                                              currency,
+                                              type: supportType
+                                           })
                                        });
                                        const orderData = await res.json();
                                        if (orderData.status === "COMPLETED") {
-                                           await saveToDatabase(orderData.id, 'completed');
                                            setStep(3);
                                        } else {
                                            setError("Payment not completed. Please try again.");

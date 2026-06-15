@@ -1,4 +1,6 @@
 import { NextResponse } from 'next/server';
+import dbConnect, { Donation } from '@/app/lib/mongodb';
+import { query } from '@/app/lib/db';
 
 const PAYPAL_CLIENT_ID = process.env.NEXT_PUBLIC_PAYPAL_CLIENT_ID;
 const PAYPAL_SECRET_KEY = process.env.PAYPAL_SECRET_KEY;
@@ -29,7 +31,7 @@ async function generateAccessToken() {
 
 export async function POST(req: Request) {
     try {
-        const { orderID } = await req.json();
+        const { orderID, name, email, amount, currency, type } = await req.json();
 
         const accessToken = await generateAccessToken();
         const url = `${base}/v2/checkout/orders/${orderID}/capture`;
@@ -43,6 +45,32 @@ export async function POST(req: Request) {
         });
 
         const data = await response.json();
+        
+        // Securely save to DB upon successful capture
+        if (data.status === "COMPLETED") {
+            await dbConnect();
+            const donation = new Donation({
+                name,
+                email,
+                amount,
+                currency,
+                type,
+                order_id: data.id,
+                status: 'completed'
+            });
+            await donation.save();
+            
+            try {
+                await query(
+                    `INSERT INTO project_donations (name, email, amount, currency, type, status, order_id) 
+                     VALUES ($1, $2, $3, $4, $5, $6, $7)`,
+                    [name, email, amount, currency, type, 'completed', data.id]
+                );
+            } catch (pgError) {
+                console.error("Postgres insertion error (non-fatal):", pgError);
+            }
+        }
+
         return NextResponse.json(data);
     } catch (error) {
         console.error(error);
