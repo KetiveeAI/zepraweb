@@ -5,6 +5,7 @@ import Script from 'next/script';
 import { Heart, Loader2, CheckCircle2, ArrowRight, Activity, CalendarDays, Star, Coffee, Shield, Award, Medal, Crown, Gem, ShieldCheck, XCircle } from 'lucide-react';
 import Link from 'next/link';
 import Image from 'next/image';
+import { PayPalScriptProvider, PayPalButtons } from "@paypal/react-paypal-js";
 
 type Currency = 'USD' | 'INR';
 type SupportType = 'one-time' | 'subscription' | 'sponsor';
@@ -18,7 +19,7 @@ export default function DonatePage() {
   const [name, setName] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState('');
-  const [paymentMethod, setPaymentMethod] = useState<'online' | 'bank'>('online');
+  const [paymentMethod, setPaymentMethod] = useState<'online' | 'paypal' | 'bank'>('online');
   
   const [raisedINR, setRaisedINR] = useState<number>(0);
   const [isStatsLoading, setIsStatsLoading] = useState(true);
@@ -339,18 +340,24 @@ export default function DonatePage() {
 
                   <div className="pt-2">
                     <label className="block text-sm font-semibold text-zinc-400 mb-3 ml-1">Payment Method</label>
-                    <div className="grid grid-cols-2 p-1.5 bg-black/60 border border-white/5 rounded-2xl mb-2">
+                    <div className="grid grid-cols-3 p-1.5 bg-black/60 border border-white/5 rounded-2xl mb-2">
                       <button 
                         onClick={() => setPaymentMethod('online')} 
-                        className={`py-3 rounded-xl text-sm font-bold transition-all ${paymentMethod === 'online' ? 'bg-white/10 text-white shadow-sm' : 'text-zinc-500 hover:text-zinc-300 hover:bg-white/5'}`}
+                        className={`py-3 rounded-xl text-xs md:text-sm font-bold transition-all ${paymentMethod === 'online' ? 'bg-white/10 text-white shadow-sm' : 'text-zinc-500 hover:text-zinc-300 hover:bg-white/5'}`}
                       >
-                        Card / UPI / Online
+                        Card / UPI
+                      </button>
+                      <button 
+                        onClick={() => setPaymentMethod('paypal')} 
+                        className={`py-3 rounded-xl text-xs md:text-sm font-bold transition-all flex items-center justify-center gap-1 ${paymentMethod === 'paypal' ? 'bg-[#0070ba]/20 text-[#0070ba] shadow-sm border border-[#0070ba]/30' : 'text-zinc-500 hover:text-zinc-300 hover:bg-white/5'}`}
+                      >
+                        PayPal
                       </button>
                       <button 
                         onClick={() => setPaymentMethod('bank')} 
-                        className={`py-3 rounded-xl text-sm font-bold transition-all ${paymentMethod === 'bank' ? 'bg-white/10 text-white shadow-sm' : 'text-zinc-500 hover:text-zinc-300 hover:bg-white/5'}`}
+                        className={`py-3 rounded-xl text-xs md:text-sm font-bold transition-all ${paymentMethod === 'bank' ? 'bg-white/10 text-white shadow-sm' : 'text-zinc-500 hover:text-zinc-300 hover:bg-white/5'}`}
                       >
-                        Direct Bank Transfer
+                        Bank Transfer
                       </button>
                     </div>
                   </div>
@@ -395,6 +402,53 @@ export default function DonatePage() {
                         >
                           I Have Completed the Transfer
                         </button>
+                     </div>
+                  ) : paymentMethod === 'paypal' ? (
+                     <div className="pt-4 z-50 relative">
+                        <PayPalScriptProvider options={{ clientId: process.env.NEXT_PUBLIC_PAYPAL_CLIENT_ID || "", currency: currency, intent: "capture" }}>
+                           <PayPalButtons 
+                               style={{ layout: "vertical", shape: "rect", color: "blue", label: "pay" }}
+                               createOrder={async (data, actions) => {
+                                   try {
+                                       const res = await fetch("/api/paypal/create-order", {
+                                           method: "POST",
+                                           headers: { "Content-Type": "application/json" },
+                                           body: JSON.stringify({ amount: Number(amount), currency })
+                                       });
+                                       const order = await res.json();
+                                       if (order.id) return order.id;
+                                       else throw new Error("Failed to create order");
+                                   } catch (err) {
+                                       setError("PayPal checkout failed. Please try another method.");
+                                       return "";
+                                   }
+                               }}
+                               onApprove={async (data, actions) => {
+                                   try {
+                                       setIsLoading(true);
+                                       const res = await fetch("/api/paypal/capture-order", {
+                                           method: "POST",
+                                           headers: { "Content-Type": "application/json" },
+                                           body: JSON.stringify({ orderID: data.orderID })
+                                       });
+                                       const orderData = await res.json();
+                                       if (orderData.status === "COMPLETED") {
+                                           await saveToDatabase(orderData.id, 'completed');
+                                           setStep(3);
+                                       } else {
+                                           setError("Payment not completed. Please try again.");
+                                       }
+                                   } catch (err) {
+                                       setError("Failed to capture payment. If money was deducted, please contact support.");
+                                   } finally {
+                                       setIsLoading(false);
+                                   }
+                               }}
+                           />
+                        </PayPalScriptProvider>
+                        <p className="text-xs text-center text-zinc-600 font-semibold tracking-widest uppercase pt-6 flex items-center justify-center gap-2">
+                          <ShieldCheck size={16} className="text-[#0070ba]/70" /> Secured globally via PayPal
+                        </p>
                      </div>
                   ) : (
                     <div className="pt-4">
