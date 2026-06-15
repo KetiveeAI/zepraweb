@@ -1,36 +1,89 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# ZepraWeb
+
+ZepraWeb is the official web platform and community hub for **ZepraBrowser**, an open-source, privacy-focused browser built by [Ketivee AI](https://ketivee.com).
+
+This platform serves as the central hub for:
+- **ZepraBrowser Documentation** (AI Engine, Multi-Search Engine integrations, Privacy architecture)
+- **Open Source Community** discussions and feature requests
+- **Sponsorship & Support** (Razorpay, PayPal, Direct Bank Transfer)
+
+## Technology Stack
+
+- **Framework**: [Next.js](https://nextjs.org/) (App Router)
+- **Styling**: Tailwind CSS, Framer Motion, Glassmorphism UI
+- **Database**: Dual-database architecture
+  - **PostgreSQL**: User profiles, community discussions, and relational records.
+  - **MongoDB**: Secure sponsorship and donation tracking.
+- **Payment Gateways**: Razorpay, PayPal (Server-side capture and verification)
+
+## Prerequisites
+
+Before running the project, ensure you have the following installed:
+- Node.js 18+
+- PostgreSQL
+- MongoDB
+- Git
+
+## Environment Variables
+
+Copy the `.env.local.example` or set the following variables in a `.env` file at the root of the project:
+
+```env
+# Database Connections
+DATABASE_URL=postgres://user:pass@host:5432/db_name?sslmode=require
+MONGODB_URI=mongodb+srv://...
+
+# Authentication & SSO
+NEXT_PUBLIC_AUTH_URL=http://localhost:7951/login
+NEXT_PUBLIC_ACCOUNT_URL=http://localhost:8956
+
+# Razorpay Integration
+NEXT_PUBLIC_RAZORPAY_KEY_ID=your_razorpay_key
+RAZORPAY_KEY_SECRET=your_razorpay_secret
+
+# PayPal Integration
+NEXT_PUBLIC_PAYPAL_CLIENT_ID=your_paypal_client_id
+PAYPAL_SECRET_KEY=your_paypal_secret
+
+# Email Configuration (Contact Form)
+CONTACT_EMAIL=info@ketivee.com
+```
 
 ## Getting Started
 
-First, run the development server:
+1. **Clone the repository:**
+   ```bash
+   git clone https://github.com/ketivee/zepraweb.git
+   cd zepraweb
+   ```
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+2. **Install dependencies:**
+   ```bash
+   npm install
+   ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+3. **Run the development server:**
+   ```bash
+   npm run dev
+   ```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+4. **Access the application:**
+   Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Security Overview
 
-## Learn More
+This application implements rigorous security standards:
+- **Zero-Trust Payments**: Frontend payment signals are ignored. All transactions are cryptographically verified via HMAC SHA256 (Razorpay) or direct backend capture (PayPal) before being recorded.
+- **SQL / NoSQL Injection Protection**: Strict parameterized queries (`pg`) and Object-Document Mapping (`mongoose`).
+- **Cross-Site Scripting (XSS) Prevention**: All user input routed through email or rendered via HTML is strictly sanitized using custom HTML encoding.
 
-To learn more about Next.js, take a look at the following resources:
+## Architecture
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+ZepraWeb follows a strict minimalist and performance-first architecture:
+- Server Actions and Route Handlers are used for all database mutations.
+- The UI leverages native CSS variables and Tailwind utility classes to achieve premium aesthetics without heavy component libraries.
+- The application interfaces closely with Ketivee AI's single-sign-on (SSO) architecture.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## License
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+ZepraBrowser and ZepraWeb are Open Source. Refer to the root `LICENSE` file for details.

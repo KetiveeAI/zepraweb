@@ -412,15 +412,20 @@ export default function DonatePage() {
                      </div>
                   ) : paymentMethod === 'paypal' ? (
                      <div className="pt-4 z-50 relative">
-                        <PayPalScriptProvider options={{ clientId: process.env.NEXT_PUBLIC_PAYPAL_CLIENT_ID || "", currency: currency, intent: "capture" }}>
+                        <PayPalScriptProvider options={{ 
+                           clientId: process.env.NEXT_PUBLIC_PAYPAL_CLIENT_ID || "AW6Q43ntiaCJI28RDLd9Ivd0e-ioMICqNLmMBAuGBv4d1_DlxtPxBsSe0qCMt3_DkVu1OBMFD88zjsh9", 
+                           currency: currency === 'INR' ? 'USD' : currency, 
+                           intent: "capture" 
+                        }}>
                            <PayPalButtons 
                                style={{ layout: "vertical", shape: "rect", color: "blue", label: "pay" }}
                                createOrder={async (data, actions) => {
                                    try {
+                                       const payPalAmount = currency === 'INR' ? (Number(amount) / 83).toFixed(2) : amount;
                                        const res = await fetch("/api/paypal/create-order", {
                                            method: "POST",
                                            headers: { "Content-Type": "application/json" },
-                                           body: JSON.stringify({ amount: Number(amount), currency })
+                                           body: JSON.stringify({ amount: payPalAmount, currency: currency === 'INR' ? 'USD' : currency })
                                        });
                                        const order = await res.json();
                                        if (order.id) return order.id;
@@ -433,6 +438,7 @@ export default function DonatePage() {
                                onApprove={async (data, actions) => {
                                    try {
                                        setIsLoading(true);
+                                       const payPalAmount = currency === 'INR' ? (Number(amount) / 83).toFixed(2) : amount;
                                        const res = await fetch("/api/paypal/capture-order", {
                                            method: "POST",
                                            headers: { "Content-Type": "application/json" },
@@ -440,8 +446,8 @@ export default function DonatePage() {
                                               orderID: data.orderID,
                                               name,
                                               email,
-                                              amount: Number(amount),
-                                              currency,
+                                              amount: payPalAmount,
+                                              currency: currency === 'INR' ? 'USD' : currency,
                                               type: supportType
                                            })
                                        });
