@@ -33,7 +33,7 @@ export default function Home() {
   }, []);
 
   return (
-    <div className="bg-[#09090b] min-h-screen text-white font-sans selection:bg-purple-500/30 pt-24" ref={containerRef}>
+    <div className="bg-[#09090b] min-h-screen text-white font-sans selection:bg-purple-500/30 pt-24 overflow-x-hidden" ref={containerRef}>
       
       {/* Hero Section */}
       <section className="relative w-full max-w-[1400px] mx-auto px-6 lg:px-8 py-16 md:py-24 flex flex-col lg:flex-row items-center gap-12 lg:gap-8">
@@ -47,7 +47,7 @@ export default function Home() {
 
         {/* Left Content */}
         <div className="flex-1 z-10 flex flex-col items-start fade-up">
-          <div className="flex items-center gap-3 mb-6">
+          <div className="flex flex-wrap items-center gap-3 mb-6">
             <span className="px-3 py-1 rounded-full bg-purple-900/40 text-purple-300 text-xs font-bold uppercase tracking-wider border border-purple-500/20">Pre-Release v0.1.0</span>
             <span className="text-sm text-zinc-400 font-medium flex items-center gap-2">
               <div className="w-1.5 h-1.5 rounded-full bg-green-500"></div>
@@ -55,7 +55,7 @@ export default function Home() {
             </span>
           </div>
           
-          <h1 className="text-5xl md:text-7xl font-bold tracking-tighter mb-6 leading-[1.1]">
+          <h1 className="text-4xl sm:text-5xl md:text-7xl font-bold tracking-tighter mb-6 leading-[1.1]">
             A Browser.<br />Rebuilt from <br />
             <span className="bg-clip-text text-transparent bg-gradient-to-r from-purple-400 to-blue-500">Zero.</span>
           </h1>
@@ -73,7 +73,7 @@ export default function Home() {
             </Link>
           </div>
 
-          <div className="flex items-center gap-8 text-sm font-medium text-zinc-300 border-t border-white/10 pt-8 w-full">
+          <div className="flex flex-col sm:flex-row items-start sm:items-center gap-6 sm:gap-8 text-sm font-medium text-zinc-300 border-t border-white/10 pt-8 w-full">
             <div className="flex items-center gap-2"><CheckCircle2 size={16} className="text-purple-400" /> 100% Independent<br/><span className="text-xs text-zinc-500 font-normal">No Chromium. No Legacy.</span></div>
             <div className="flex items-center gap-2"><ShieldCheck size={16} className="text-green-400" /> Open Source<br/><span className="text-xs text-zinc-500 font-normal">Built in the open.</span></div>
             <div className="flex items-center gap-2"><Brain size={16} className="text-blue-400" /> Community First<br/><span className="text-xs text-zinc-500 font-normal">By developers, for developers.</span></div>
