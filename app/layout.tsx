@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { Navbar } from "../components/layout/Navbar";
 import { Footer } from "../components/layout/Footer";
@@ -8,16 +7,6 @@ import NextTopLoader from 'nextjs-toploader';
 import { ThemeProvider } from "./contexts/ThemeContext";
 import ThemeBackground from "../components/ThemeBackground";
 import { SmoothScrollProvider } from "../components/providers/SmoothScrollProvider";
-
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
 
 export const metadata: Metadata = {
   title: "ZepraBrowser | The Next-Gen Engine",
@@ -31,7 +20,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className="dark" data-scroll-behavior="smooth" suppressHydrationWarning>
-      <body suppressHydrationWarning className={`${geistSans.variable} ${geistMono.variable} antialiased min-h-screen flex flex-col bg-black text-white overflow-x-hidden`}>
+      <body suppressHydrationWarning className="antialiased min-h-screen flex flex-col bg-black text-white overflow-x-hidden">
         <ThemeProvider>
           <SmoothScrollProvider>
             <ThemeBackground />
