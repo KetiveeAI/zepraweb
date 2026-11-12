@@ -50,6 +50,7 @@ export default function ZepraScriptDoc() {
             <div>
               <span className="text-[10px] font-semibold uppercase tracking-wider text-gray-500 px-3">This Page</span>
               <div className="mt-2 space-y-1">
+                <a href="#whats-new" className="flex items-center gap-3 px-3 py-2 text-sm text-gray-400 hover:text-white rounded-lg hover:bg-white/5 transition-all pl-6">What&apos;s New</a>
                 <a href="#features" className="flex items-center gap-3 px-3 py-2 text-sm text-gray-400 hover:text-white rounded-lg hover:bg-white/5 transition-all pl-6">Features</a>
                 <a href="#architecture" className="flex items-center gap-3 px-3 py-2 text-sm text-gray-400 hover:text-white rounded-lg hover:bg-white/5 transition-all pl-6">Architecture</a>
                 <a href="#modules" className="flex items-center gap-3 px-3 py-2 text-sm text-gray-400 hover:text-white rounded-lg hover:bg-white/5 transition-all pl-6">Modules</a>
@@ -97,7 +98,7 @@ export default function ZepraScriptDoc() {
                   <div className="text-sm text-gray-500">Modules</div>
                 </div>
                 <div className="bg-[#1a1a24]/80 backdrop-blur-xl border border-indigo-500/10 rounded-2xl p-6 text-center hover:-translate-y-2 transition-transform duration-300">
-                  <div className="text-4xl font-bold text-pink-400 mb-2">266+</div>
+                  <div className="text-4xl font-bold text-pink-400 mb-2">950+</div>
                   <div className="text-sm text-gray-500">Tests</div>
                 </div>
                 <div className="bg-[#1a1a24]/80 backdrop-blur-xl border border-indigo-500/10 rounded-2xl p-6 text-center hover:-translate-y-2 transition-transform duration-300">
@@ -139,6 +140,38 @@ export default function ZepraScriptDoc() {
             </section>
 
             {/* Architecture ASCII */}
+            {/* What's new */}
+            <section id="whats-new" className="mb-24">
+              <h2 className="text-3xl font-bold text-center mb-4 text-white">What&apos;s New</h2>
+              <p className="text-center text-gray-400 mb-12">November 2026: the work that lets ZepraScript run Next.js sites and the YouTube app.</p>
+              <div className="grid md:grid-cols-2 gap-6">
+                <div className="bg-[#1a1a24]/80 backdrop-blur-xl border border-indigo-500/10 rounded-2xl p-6">
+                  <h3 className="text-lg font-semibold mb-2 text-white">Language</h3>
+                  <p className="text-gray-400 text-sm">Class private fields, methods and accessors (#x), static blocks, numeric separators (1_000), Unicode and <code>{'\\u'}</code>-escaped identifiers, and correct automatic semicolon insertion.</p>
+                </div>
+                <div className="bg-[#1a1a24]/80 backdrop-blur-xl border border-indigo-500/10 rounded-2xl p-6">
+                  <h3 className="text-lg font-semibold mb-2 text-white">Strings</h3>
+                  <p className="text-gray-400 text-sm">Full UTF-16 semantics for length, indexing, slicing and surrogate pairs, with an ASCII fast path. A charCodeAt loop over 200 KB went from 624 ms to 41 ms.</p>
+                </div>
+                <div className="bg-[#1a1a24]/80 backdrop-blur-xl border border-indigo-500/10 rounded-2xl p-6">
+                  <h3 className="text-lg font-semibold mb-2 text-white">Regular Expressions</h3>
+                  <p className="text-gray-400 text-sm">Alternation, counted repeats, lookahead and lookbehind, Unicode text, <code>{'\\p{…}'}</code> classes, named groups, the d flag and the source/flags accessors.</p>
+                </div>
+                <div className="bg-[#1a1a24]/80 backdrop-blur-xl border border-indigo-500/10 rounded-2xl p-6">
+                  <h3 className="text-lg font-semibold mb-2 text-white">Built-ins</h3>
+                  <p className="text-gray-400 text-sm">Rewritten Date (ISO and RFC parsing) and JSON, Intl (NumberFormat, DateTimeFormat, PluralRules and more), DataView, working Proxy traps, Reflect.construct with newTarget.</p>
+                </div>
+                <div className="bg-[#1a1a24]/80 backdrop-blur-xl border border-indigo-500/10 rounded-2xl p-6">
+                  <h3 className="text-lg font-semibold mb-2 text-white">Very Large Scripts</h3>
+                  <p className="text-gray-400 text-sm">32-bit jumps and wide constant indices remove the old 64 KB and 65,536-constant limits, so YouTube&apos;s 10.7 MB main module compiles and runs.</p>
+                </div>
+                <div className="bg-[#1a1a24]/80 backdrop-blur-xl border border-indigo-500/10 rounded-2xl p-6">
+                  <h3 className="text-lg font-semibold mb-2 text-white">Memory</h3>
+                  <p className="text-gray-400 text-sm">Faster string building, freeing code compiled by eval and a fixed Object.create cut YouTube&apos;s peak memory from 4.1 GB to about 1.3 GB.</p>
+                </div>
+              </div>
+            </section>
+
             <section id="architecture" className="mb-24">
               <h2 className="text-3xl font-bold text-center mb-8 text-white">Architecture Outline</h2>
               <div className="bg-[#1a1a24]/80 backdrop-blur-xl border border-indigo-500/30 rounded-2xl p-8 shadow-[0_0_80px_rgba(99,102,241,0.1)] overflow-x-auto">

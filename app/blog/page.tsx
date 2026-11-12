@@ -25,6 +25,240 @@ export default function BlogPage() {
           <div className="relative z-10">
             <div className="flex items-center gap-4 text-sm text-zinc-400 mb-6">
               <span className="flex items-center gap-2">
+                <Calendar size={16} /> November 12, 2026
+              </span>
+              <span className="px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 text-xs font-medium">
+                Performance
+              </span>
+            </div>
+
+            <h1 className="text-4xl md:text-5xl font-bold tracking-tight text-white mb-8">
+              Pages Now Load Without Freezing the Browser
+            </h1>
+
+            <div className="prose prose-invert prose-zinc max-w-none">
+              <p className="text-lg text-zinc-300 leading-relaxed mb-6">
+                Getting real sites to work exposed a problem we could no longer ignore: while a page loaded, Zepra stopped responding. Every stylesheet and script was downloaded one after another on the same thread that draws the window. On YouTube the window could stay frozen for half a minute.
+              </p>
+
+              <p className="text-lg text-zinc-300 leading-relaxed mb-6">
+                The biggest culprit was hiding in the HTML parser. It copied a whole text node every time it added a single character to it. That is harmless on a small page, but YouTube&apos;s home page carries a 760 KB inline script, so parsing alone took 11 to 13 seconds. It now takes <strong>32 milliseconds</strong>.
+              </p>
+
+              <p className="text-lg text-zinc-300 leading-relaxed mb-6">
+                Page loading is now a small state machine that advances once per frame, so the window keeps painting and responding throughout:
+              </p>
+
+              <ul className="text-lg text-zinc-300 leading-relaxed mb-6 list-disc pl-6 space-y-2">
+                <li>Every stylesheet and script on the page is requested at once, up to six at a time per server.</li>
+                <li>The first paint happens as soon as the CSS arrives, before any script runs.</li>
+                <li>Scripts run in document order, about 8 ms at a time, with painting and input handled in between.</li>
+                <li>Web fonts download in the background and swap in when they arrive.</li>
+              </ul>
+
+              <div className="bg-black/50 border border-white/10 rounded-xl p-8 font-mono text-sm shadow-inner my-10 max-w-2xl">
+                <p className="mb-4 text-white font-semibold">Time to first paint:</p>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div className="bg-white/5 p-4 rounded-lg flex flex-col gap-1 border border-white/5">
+                    <span className="text-emerald-400 font-bold text-lg">YouTube</span>
+                    <span className="text-zinc-400">Before: 28&ndash;34 s &middot; Now: <span className="text-white">~2.5 s</span></span>
+                  </div>
+                  <div className="bg-white/5 p-4 rounded-lg flex flex-col gap-1 border border-white/5">
+                    <span className="text-emerald-400 font-bold text-lg">ketivee.com</span>
+                    <span className="text-zinc-400">Before: 10&ndash;16 s &middot; Now: <span className="text-white">~2 s</span></span>
+                  </div>
+                  <div className="bg-white/5 p-4 rounded-lg flex flex-col gap-1 border border-white/5">
+                    <span className="text-emerald-400 font-bold text-lg">Longest freeze, YouTube</span>
+                    <span className="text-zinc-400">Before: ~30 s &middot; Now: <span className="text-white">under 1 s</span></span>
+                  </div>
+                  <div className="bg-white/5 p-4 rounded-lg flex flex-col gap-1 border border-white/5">
+                    <span className="text-emerald-400 font-bold text-lg">Longest freeze, ketivee.com</span>
+                    <span className="text-zinc-400">Before: 5&ndash;13 s &middot; Now: <span className="text-white">0.2 s</span></span>
+                  </div>
+                </div>
+              </div>
+
+              <p className="text-lg text-zinc-300 leading-relaxed mb-6">
+                Scripts that a page inserts while it runs now execute too, with their <code>load</code> and <code>error</code> events and <code>document.currentScript</code>. This is how almost every modern site loads its code in pieces, and before this change those pieces never ran at all. Stylesheets added after the page loads are now applied as well.
+              </p>
+
+              <p className="text-lg text-zinc-300 leading-relaxed mb-10">
+                Next up, already in review: the HTML parser will hand over to scripts as it goes, so a script sees only the part of the page above it, just like in other browsers. That brings <code>document.write</code>, stylesheets that apply only to matching media, and restyling only the elements a change actually affects instead of the whole page.
+              </p>
+
+              <div className="flex flex-col sm:flex-row gap-4 mt-8">
+                <a
+                  href="https://github.com/KetiveeAI/zepra"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center justify-center gap-2 px-6 py-3 bg-white text-black font-semibold rounded-xl hover:bg-zinc-200 transition-colors"
+                >
+                  <Github size={18} /> Review the Source
+                </a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article className="glass-panel rounded-3xl border border-white/10 bg-white/5 p-8 md:p-12 relative overflow-hidden mb-12">
+          {/* Subtle background glow */}
+          <div className="absolute top-0 right-0 -mr-32 -mt-32 w-96 h-96 bg-blue-500/10 rounded-full blur-[100px] pointer-events-none" />
+          <div className="absolute bottom-0 left-0 -ml-32 -mb-32 w-96 h-96 bg-purple-500/10 rounded-full blur-[100px] pointer-events-none" />
+
+          <div className="relative z-10">
+            <div className="flex items-center gap-4 text-sm text-zinc-400 mb-6">
+              <span className="flex items-center gap-2">
+                <Calendar size={16} /> November 11, 2026
+              </span>
+              <span className="px-2.5 py-1 rounded-full bg-purple-500/10 text-purple-400 border border-purple-500/20 text-xs font-medium">
+                Milestone
+              </span>
+            </div>
+
+            <h1 className="text-4xl md:text-5xl font-bold tracking-tight text-white mb-8">
+              YouTube Boots in Zepra
+            </h1>
+
+            <div className="prose prose-invert prose-zinc max-w-none">
+              <p className="text-lg text-zinc-300 leading-relaxed mb-6">
+                YouTube is one of the hardest tests a JavaScript engine can face. Its home page runs a single 10.7 MB script, builds its whole interface out of web components, and runs an anti-abuse virtual machine written in JavaScript. A few weeks ago Zepra showed nothing but YouTube&apos;s grey loading skeleton. Today, ZepraScript runs the full YouTube app and draws its home page.
+              </p>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6 my-10">
+                <div
+                  className="rounded-xl overflow-hidden border border-white/10 shadow-2xl relative aspect-[16/10] bg-black cursor-pointer group"
+                  onClick={() => setSelectedImage("/blogs/youtube-in-zepra.png")}
+                >
+                  <div className="absolute inset-0 bg-white/0 group-hover:bg-white/10 transition-colors z-10 pointer-events-none" />
+                  <Image
+                    src="/blogs/youtube-in-zepra.png"
+                    alt="YouTube home page rendered by Zepra Browser"
+                    fill
+                    sizes="(max-width: 768px) 100vw, 400px"
+                    className="object-cover object-left-top"
+                  />
+                </div>
+                <div
+                  className="rounded-xl overflow-hidden border border-white/10 shadow-2xl relative aspect-[16/10] bg-black cursor-pointer group"
+                  onClick={() => setSelectedImage("/blogs/youtube-in-chrome.png")}
+                >
+                  <div className="absolute inset-0 bg-white/0 group-hover:bg-white/10 transition-colors z-10 pointer-events-none" />
+                  <Image
+                    src="/blogs/youtube-in-chrome.png"
+                    alt="The same YouTube page in Chrome, for comparison"
+                    fill
+                    sizes="(max-width: 768px) 100vw, 400px"
+                    className="object-cover object-left-top"
+                  />
+                </div>
+              </div>
+              <p className="text-sm text-zinc-500 -mt-6 mb-10">Left: Zepra. Right: Chrome, signed out with no watch history, which shows the same &ldquo;Try searching&rdquo; card instead of a video grid.</p>
+
+              <p className="text-lg text-zinc-300 leading-relaxed mb-6">
+                Getting here meant fixing the engine at every level:
+              </p>
+
+              <ul className="text-lg text-zinc-300 leading-relaxed mb-6 list-disc pl-6 space-y-2">
+                <li><strong>Parsing a 10.7 MB script.</strong> The bytecode had a 64 KB limit on jumps and 65,536 constants per function. YouTube&apos;s main module is a single function far larger than both. Both limits are gone, and identifiers written with <code>\u</code> escapes now parse.</li>
+                <li><strong>Web components.</strong> We built custom elements, shadow DOM with slots, real <code>&lt;template&gt;</code> contents and the SVG element interfaces, which YouTube&apos;s Polymer framework is built on.</li>
+                <li><strong>A one-line bug that blocked the whole app.</strong> Number keys were not found through an object&apos;s prototype chain. Polymer uses exactly that to remember which features it already added to a component, so the component that draws YouTube&apos;s interface never ran its setup step.</li>
+                <li><strong>Memory.</strong> <code>Object.create</code> ignored its second argument. YouTube&apos;s anti-abuse VM depends on it, so it threw and retried <strong>30,000 times</strong> in a loop. Fixing that, plus faster string building and freeing code compiled by <code>eval</code>, brought peak memory from <strong>4.1 GB to about 1.3 GB</strong>, and compiling and running the main module from 3 seconds to under 0.8.</li>
+                <li><strong>Fetching data.</strong> YouTube builds every request with <code>new Request(...)</code>, which did not exist yet. With <code>Request</code> and <code>Response</code> in place, the sidebar guide loads its data and renders.</li>
+              </ul>
+
+              <p className="text-lg text-zinc-300 leading-relaxed mb-10">
+                To be clear about where we are: this is the signed-out home page. Watching videos needs media playback work that is still ahead of us, and some styling still differs from Chrome, like the search box. But the app itself now starts the same way it does in other browsers, with no errors, on an engine written entirely from scratch.
+              </p>
+
+              <div className="flex flex-col sm:flex-row gap-4 mt-8">
+                <a
+                  href="https://github.com/KetiveeAI/zepra"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center justify-center gap-2 px-6 py-3 bg-white text-black font-semibold rounded-xl hover:bg-zinc-200 transition-colors"
+                >
+                  <Github size={18} /> Review the Source
+                </a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article className="glass-panel rounded-3xl border border-white/10 bg-white/5 p-8 md:p-12 relative overflow-hidden mb-12">
+          {/* Subtle background glow */}
+          <div className="absolute top-0 right-0 -mr-32 -mt-32 w-96 h-96 bg-blue-500/10 rounded-full blur-[100px] pointer-events-none" />
+          <div className="absolute bottom-0 left-0 -ml-32 -mb-32 w-96 h-96 bg-purple-500/10 rounded-full blur-[100px] pointer-events-none" />
+
+          <div className="relative z-10">
+            <div className="flex items-center gap-4 text-sm text-zinc-400 mb-6">
+              <span className="flex items-center gap-2">
+                <Calendar size={16} /> November 10, 2026
+              </span>
+              <span className="px-2.5 py-1 rounded-full bg-blue-500/10 text-blue-400 border border-blue-500/20 text-xs font-medium">
+                Rendering
+              </span>
+            </div>
+
+            <h1 className="text-4xl md:text-5xl font-bold tracking-tight text-white mb-8">
+              Zepra Renders a Modern Next.js Site Like Chrome
+            </h1>
+
+            <div className="prose prose-invert prose-zinc max-w-none">
+              <p className="text-lg text-zinc-300 leading-relaxed mb-6">
+                We picked a real target to measure the engine against: <a href="https://www.ketivee.com" target="_blank" rel="noopener noreferrer" className="text-blue-400 hover:underline">ketivee.com</a>, built with Next.js and Tailwind CSS 4, with animations driven by GSAP. When we started, Zepra drew a white ring around every element on the page, squashed the navigation bar, and never showed the main headline. Here is the page now, Chrome on top and Zepra below:
+              </p>
+
+              <div
+                className="my-10 rounded-xl overflow-hidden border border-white/10 shadow-2xl relative aspect-[891/936] bg-black cursor-pointer group"
+                onClick={() => setSelectedImage("/blogs/ketivee-chrome-vs-zepra.png")}
+              >
+                <div className="absolute inset-0 bg-white/0 group-hover:bg-white/10 transition-colors z-10 pointer-events-none" />
+                <Image
+                  src="/blogs/ketivee-chrome-vs-zepra.png"
+                  alt="ketivee.com in Chrome (top) and in Zepra Browser (bottom)"
+                  fill
+                  sizes="(max-width: 768px) 100vw, 800px"
+                  className="object-contain"
+                />
+              </div>
+
+              <p className="text-lg text-zinc-300 leading-relaxed mb-6">
+                Most of the differences came down to a handful of root causes, each found by comparing Zepra with Chrome on small test pages:
+              </p>
+
+              <ul className="text-lg text-zinc-300 leading-relaxed mb-6 list-disc pl-6 space-y-2">
+                <li><strong>The rings.</strong> Tailwind&apos;s base styles target a Firefox-only selector, <code>:-moz-focusring</code>. Zepra treated selectors it did not recognise as matching everything, so every element got an outline. Unknown selectors now match nothing, as the CSS specification requires.</li>
+                <li><strong>Missing spacing.</strong> When a rule listed several selectors, Zepra added up their weights instead of taking the strongest one. That let Tailwind&apos;s reset beat every spacing class on the page. We also added CSS cascade layers (<code>@layer</code>), which Tailwind 4 is built on.</li>
+                <li><strong>The invisible headline.</strong> The headline appears when JavaScript animates it in, but the site&apos;s JavaScript never started: Next.js could not attach to the page because <code>ReadableStream</code> was missing and two internal objects behaved differently from other browsers. Once that worked, GSAP&apos;s animations ran.</li>
+                <li><strong>Motion.</strong> CSS transforms are now painted, so the sliding headline and the scrolling ticker move just as they do in Chrome, at the same speed. CSS animations and transitions now play over time instead of jumping to the end, and changing only opacity or position repaints without recomputing the whole page.</li>
+              </ul>
+
+              <p className="text-lg text-zinc-300 leading-relaxed mb-10">
+                The navigation bar, logo, About button and headline now line up with Chrome to within a pixel. Along the way Zepra also gained <code>line-height</code> in layout, <code>color-mix()</code>, <code>backdrop-filter</code> blur and correct column flex sizing. Each fix comes with automated tests, so these pages keep rendering correctly as the engine grows.
+              </p>
+
+              <div className="flex flex-col sm:flex-row gap-4 mt-8">
+                <a
+                  href="https://github.com/KetiveeAI/zepra"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center justify-center gap-2 px-6 py-3 bg-white text-black font-semibold rounded-xl hover:bg-zinc-200 transition-colors"
+                >
+                  <Github size={18} /> Review the Source
+                </a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article className="glass-panel rounded-3xl border border-white/10 bg-white/5 p-8 md:p-12 relative overflow-hidden mb-12">
+          {/* Subtle background glow */}
+          <div className="absolute top-0 right-0 -mr-32 -mt-32 w-96 h-96 bg-blue-500/10 rounded-full blur-[100px] pointer-events-none" />
+          <div className="absolute bottom-0 left-0 -ml-32 -mb-32 w-96 h-96 bg-purple-500/10 rounded-full blur-[100px] pointer-events-none" />
+
+          <div className="relative z-10">
+            <div className="flex items-center gap-4 text-sm text-zinc-400 mb-6">
+              <span className="flex items-center gap-2">
                 <Calendar size={16} /> June 15, 2026
               </span>
               <span className="px-2.5 py-1 rounded-full bg-blue-500/10 text-blue-400 border border-blue-500/20 text-xs font-medium">
