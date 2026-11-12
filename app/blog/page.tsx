@@ -17,7 +17,7 @@ export default function BlogPage() {
           </Link>
         </div>
 
-        <article className="glass-panel rounded-3xl border border-white/10 bg-white/5 p-8 md:p-12 relative overflow-hidden mb-12">
+        <article id="pages-load-without-freezing" className="scroll-mt-28 glass-panel rounded-3xl border border-white/10 bg-white/5 p-8 md:p-12 relative overflow-hidden mb-12">
           {/* Subtle background glow */}
           <div className="absolute top-0 right-0 -mr-32 -mt-32 w-96 h-96 bg-blue-500/10 rounded-full blur-[100px] pointer-events-none" />
           <div className="absolute bottom-0 left-0 -ml-32 -mb-32 w-96 h-96 bg-purple-500/10 rounded-full blur-[100px] pointer-events-none" />
@@ -100,7 +100,7 @@ export default function BlogPage() {
           </div>
         </article>
 
-        <article className="glass-panel rounded-3xl border border-white/10 bg-white/5 p-8 md:p-12 relative overflow-hidden mb-12">
+        <article id="youtube-boots-in-zepra" className="scroll-mt-28 glass-panel rounded-3xl border border-white/10 bg-white/5 p-8 md:p-12 relative overflow-hidden mb-12">
           {/* Subtle background glow */}
           <div className="absolute top-0 right-0 -mr-32 -mt-32 w-96 h-96 bg-blue-500/10 rounded-full blur-[100px] pointer-events-none" />
           <div className="absolute bottom-0 left-0 -ml-32 -mb-32 w-96 h-96 bg-purple-500/10 rounded-full blur-[100px] pointer-events-none" />
@@ -184,7 +184,7 @@ export default function BlogPage() {
           </div>
         </article>
 
-        <article className="glass-panel rounded-3xl border border-white/10 bg-white/5 p-8 md:p-12 relative overflow-hidden mb-12">
+        <article id="nextjs-site-like-chrome" className="scroll-mt-28 glass-panel rounded-3xl border border-white/10 bg-white/5 p-8 md:p-12 relative overflow-hidden mb-12">
           {/* Subtle background glow */}
           <div className="absolute top-0 right-0 -mr-32 -mt-32 w-96 h-96 bg-blue-500/10 rounded-full blur-[100px] pointer-events-none" />
           <div className="absolute bottom-0 left-0 -ml-32 -mb-32 w-96 h-96 bg-purple-500/10 rounded-full blur-[100px] pointer-events-none" />
