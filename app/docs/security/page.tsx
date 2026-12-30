@@ -62,82 +62,86 @@ export default function SecurityModelDoc() {
                   </div>
                   <div>
                       <h1 className="text-4xl sm:text-5xl font-extrabold text-transparent bg-clip-text bg-gradient-to-br from-white to-gray-400 tracking-tight">Security Model</h1>
-                      <p className="text-emerald-400 mt-2 text-sm font-mono tracking-wide">Strict Mode Protocol</p>
+                      <p className="text-emerald-400 mt-2 text-sm font-mono tracking-wide">What Zepra 0.1.0-beta Does and Does Not Do</p>
                   </div>
               </div>
 
               <div className="prose prose-invert prose-emerald min-w-full max-w-none prose-h2:border-b prose-h2:border-white/10 prose-h2:pb-2 prose-h3:text-emerald-400 prose-a:text-emerald-400 hover:prose-a:text-emerald-300 prose-pre:bg-[#12121a] prose-pre:border prose-pre:border-white/5 prose-pre:rounded-xl">
 
-                  <h1>Zepra Browser — Strict Mode Security Policy</h1>
-                  <p>Zepra operates in <strong>Strict Mode by default</strong>, prioritizing:</p>
+                  <h1>Zepra Browser Security</h1>
+                  <div className="p-6 rounded-2xl border border-amber-500/30 mb-10 text-sm bg-amber-500/5">
+                      <p className="!mt-0"><strong>Read this first.</strong> Zepra is new. Pages are <strong>not</strong> isolated in separate processes, and there is no operating system sandbox around them. Nobody outside the project has audited Zepra.</p>
+                      <p className="!mb-0">Keep another browser for banking, health, work accounts and anything else you could not afford to lose.</p>
+                  </div>
+                  <p>This page lists the rules the beta applies, and marks the parts that are only a design.</p>
+
+                  <h2>🛡️ What the Beta Does</h2>
                   <ul>
-                      <li>User privacy</li>
-                      <li>Predictable behavior</li>
-                      <li>Performance stability</li>
-                      <li>Reduced attack surface</li>
+                      <li>Checks HTTPS certificates, and remembers sites that ask for HTTPS only (HSTS)</li>
+                      <li>Applies the CORS and mixed-content rules</li>
+                      <li>Enforces the <code>SameSite</code>, <code>HttpOnly</code> and <code>Secure</code> cookie rules</li>
+                      <li>Applies the <code>sandbox</code> attribute of frames, <code>X-Frame-Options</code> and the frame rules of a Content Security Policy</li>
+                      <li>Blocks pop-ups that you did not ask for with a click or key press</li>
+                      <li>Refuses every request for notifications and location</li>
                   </ul>
-                  <p>Strict Mode is designed to prevent abuse while preserving core web functionality.</p>
-                  
-                  <hr />
-                  
-                  <h2>🛡️ Strict Web Rules</h2>
-                  <p>Strict Mode protects users from:</p>
+
+                  <h2>⚠️ What the Beta Does Not Do</h2>
                   <ul>
-                      <li>Cross-site tracking</li>
-                      <li>Cookie theft</li>
-                      <li>Malicious redirects</li>
-                      <li>Spam prompts and overlays</li>
-                      <li>UX manipulation</li>
+                      <li>Separate processes for sites, or an operating system sandbox. See the <Link href="/docs/sandbox">sandbox design</Link></li>
+                      <li>The other rules of a Content Security Policy, such as <code>script-src</code> and <code>connect-src</code></li>
+                      <li>Private windows. A Guest account keeps its data until you erase it</li>
+                      <li>Encryption of saved cookies. On Linux, only your own user account can read the file</li>
+                      <li>General tracking protection or built-in ad blocking. A <Link href="/docs/extensions">pack</Link> can add block rules</li>
                   </ul>
 
                   <hr />
 
                   <h2>🚫 Content Policy</h2>
-                  <h3>Blocked or Restricted Content</h3>
+                  <h3>How the Beta Treats Content</h3>
                   <div className="overflow-x-auto my-6">
                       <table className="min-w-full text-sm">
                           <thead>
                               <tr className="border-b border-white/10 text-left">
                                   <th className="py-3 px-4 text-white font-semibold">Content Type</th>
                                   <th className="py-3 px-4 text-white font-semibold">Action</th>
-                                  <th className="py-3 px-4 text-white font-semibold">Reason</th>
+                                  <th className="py-3 px-4 text-white font-semibold">Note</th>
                               </tr>
                           </thead>
                           <tbody className="divide-y divide-white/5">
                               <tr>
                                   <td className="py-3 px-4">Third-party cookies</td>
-                                  <td className="py-3 px-4 text-red-400 font-bold">BLOCK</td>
-                                  <td className="py-3 px-4">Tracking prevention</td>
+                                  <td className="py-3 px-4 text-amber-400 font-semibold">Limited by SameSite</td>
+                                  <td className="py-3 px-4">Not blocked as a group</td>
                               </tr>
                               <tr>
                                   <td className="py-3 px-4">Popup windows</td>
-                                  <td className="py-3 px-4 text-amber-400 font-semibold">Require user gesture</td>
-                                  <td className="py-3 px-4">Anti-spam</td>
+                                  <td className="py-3 px-4 text-amber-400 font-semibold">Need a click or key press</td>
+                                  <td className="py-3 px-4">You can allow them for a site</td>
                               </tr>
                               <tr>
-                                  <td className="py-3 px-4">Auto-playing media</td>
-                                  <td className="py-3 px-4 text-emerald-400 font-semibold">Muted by default</td>
-                                  <td className="py-3 px-4">UX protection</td>
+                                  <td className="py-3 px-4">Muted video that starts by itself</td>
+                                  <td className="py-3 px-4 text-emerald-400 font-semibold">Allowed</td>
+                                  <td className="py-3 px-4">It makes no sound</td>
                               </tr>
                               <tr>
-                                  <td className="py-3 px-4">Audio playback</td>
-                                  <td className="py-3 px-4 text-amber-400 font-semibold">Requires user gesture</td>
-                                  <td className="py-3 px-4">Abuse prevention</td>
+                                  <td className="py-3 px-4">Sound that starts by itself</td>
+                                  <td className="py-3 px-4 text-amber-400 font-semibold">Needs a click or key press</td>
+                                  <td className="py-3 px-4">You can change this in Settings or for a site</td>
                               </tr>
                               <tr>
-                                  <td className="py-3 px-4">Notification prompts</td>
-                                  <td className="py-3 px-4 text-emerald-400 font-semibold">1 per session</td>
-                                  <td className="py-3 px-4">Anti-spam</td>
+                                  <td className="py-3 px-4">Notifications and location</td>
+                                  <td className="py-3 px-4 text-red-400 font-bold">Always refused</td>
+                                  <td className="py-3 px-4">There is no permission prompt yet</td>
                               </tr>
                               <tr>
-                                  <td className="py-3 px-4">Downloads</td>
-                                  <td className="py-3 px-4 text-amber-400 font-semibold">Require user gesture</td>
-                                  <td className="py-3 px-4">Malware prevention</td>
+                                  <td className="py-3 px-4">Downloads without a click</td>
+                                  <td className="py-3 px-4 text-amber-400 font-semibold">Zepra asks you first</td>
+                                  <td className="py-3 px-4">You can block downloads for a site</td>
                               </tr>
                               <tr>
                                   <td className="py-3 px-4">Redirect chains</td>
-                                  <td className="py-3 px-4 text-emerald-400 font-semibold">Max 3 hops</td>
-                                  <td className="py-3 px-4">Anti-phishing</td>
+                                  <td className="py-3 px-4 text-emerald-400 font-semibold">Max 10 hops</td>
+                                  <td className="py-3 px-4">Stops endless redirects</td>
                               </tr>
                           </tbody>
                       </table>
@@ -146,14 +150,14 @@ export default function SecurityModelDoc() {
                   <hr />
 
                   <h2>📢 Ad Behavior Policy</h2>
-                  <p>Zepra enforces <strong>behavior-based ad rules</strong> at the engine level, not ad blocking via lists.</p>
+                  <p><strong>This is a design. It is not in the beta.</strong> Zepra 0.1.0-beta does not look at how ads behave and blocks none of these by itself.</p>
                   
                   <div className="overflow-x-auto my-6">
                       <table className="min-w-full text-sm">
                           <thead>
                               <tr className="border-b border-white/10 text-left">
                                   <th className="py-3 px-4 text-white font-semibold">Ad Behavior</th>
-                                  <th className="py-3 px-4 text-white font-semibold">Action</th>
+                                  <th className="py-3 px-4 text-white font-semibold">Intended Action</th>
                               </tr>
                           </thead>
                           <tbody className="divide-y divide-white/5">
@@ -189,49 +193,32 @@ export default function SecurityModelDoc() {
 
                   <h2>🔒 Cookie Policy</h2>
                   <ul className="space-y-2">
-                      <li><strong>Default:</strong> First-party only</li>
-                      <li><strong>Third-party:</strong> BLOCKED</li>
-                      <li><strong>SameSite:</strong> Strict (default)</li>
-                      <li><strong>HttpOnly:</strong> Enforced for sensitive cookies</li>
-                      <li><strong>Partitioning:</strong> Per top-level origin</li>
-                  </ul>
-
-                  <h3>Cookie Theft Prevention</h3>
-                  <ul>
-                      <li>No <code>document.cookie</code> access in cross-origin contexts</li>
-                      <li>Cookie access restricted to same-site frames</li>
-                      <li>Automatic expiry heuristics for tracking behavior</li>
+                      <li><strong>SameSite:</strong> Lax when a site does not say</li>
+                      <li><strong>Requests to another site:</strong> carry only cookies marked <code>SameSite=None; Secure</code>. When you follow a link, Lax cookies are sent too</li>
+                      <li><strong>HttpOnly:</strong> scripts can neither read nor set these cookies</li>
+                      <li><strong>Kept on disk:</strong> cookies with an expiry date, for at most 400 days. Session cookies are dropped when Zepra closes</li>
+                      <li><strong>Partitioning by site:</strong> not in the beta</li>
+                      <li><strong>Per site:</strong> you can block cookies for a site in its site panel</li>
                   </ul>
 
                   <hr />
 
-                  <h2>📜 ZepraScript Restrictions</h2>
-                  <h3>Blocked or Restricted APIs (Strict Mode)</h3>
-<pre><code className="language-javascript">{`document.cookie;                 // Blocked in cross-origin
-window.open();                   // Requires user gesture
-Notification.requestPermission();// Limited calls
-navigator.geolocation;           // Coarse accuracy only`}</code></pre>
+                  <h2>📜 Limits on Page Scripts</h2>
+                  <h3>Restricted APIs</h3>
+<pre><code className="language-javascript">{`document.cookie;                 // No HttpOnly cookies
+window.open();                   // Needs a click or key press
+Notification.requestPermission();// Always "denied"
+navigator.geolocation;           // Always refused`}</code></pre>
 
-                  <h3>Rate-Limited APIs</h3>
+                  <h3>Limited APIs</h3>
                   <ul>
-                      <li><code>alert()</code>: 3 per page</li>
-                      <li><code>confirm()</code>: 3 per page</li>
-                      <li><code>prompt()</code>: 1 per page</li>
-                      <li><code>window.open()</code>: 1 per gesture</li>
+                      <li><code>alert()</code>, <code>confirm()</code>, <code>prompt()</code>: from the third dialog within 10 seconds, you can stop the page from opening more. Dialogs from background tabs are dismissed</li>
+                      <li><code>window.open()</code>: one new tab per click</li>
+                      <li>Navigation by scripts: 200 in 10 seconds</li>
                   </ul>
 
-                  <h2>⚙️ Implementation Model</h2>
-                  <h3>ContentPolicy Interface</h3>
-<pre><code className="language-cpp">{`class ContentPolicy {
-public:
-    enum class Mode { Strict, Compatible };
-
-    bool allowThirdPartyCookies() const;
-    bool allowPopups() const;
-    bool allowAutoplayMuted() const;
-    bool allowAudioPlayback() const;
-    int maxRedirects() const;
-};`}</code></pre>
+                  <h2>🐞 Report a Security Problem</h2>
+                  <p>Please do not open a public issue for a security problem. Write to <a href="mailto:support@ketivee.com">support@ketivee.com</a>, and say what you did and what happened.</p>
                   
               </div>
           </div>

@@ -57,8 +57,14 @@ export default function ZepraEngineDoc() {
               <h1 className="text-6xl md:text-7xl font-extrabold mb-6">
                 <span className="bg-gradient-to-br from-emerald-500 via-blue-500 to-purple-500 bg-clip-text text-transparent">zepraEngine Subsystem</span>
               </h1>
-              <p className="text-xl text-gray-400 max-w-2xl mx-auto mb-10">The high-level Browser Window and UI Integration layer. Manages tabs, multi-process navigation, history, and user sessions.</p>
+              <p className="text-xl text-gray-400 max-w-2xl mx-auto mb-10">The browser around the web engine: its window, tabs, navigation, history, downloads and saved sessions.</p>
             </header>
+
+            {/* Status of the beta */}
+            <div className="bg-amber-500/5 border border-amber-500/30 rounded-2xl p-6 mb-16">
+              <h2 className="text-lg font-semibold mb-2 text-amber-400">Multi-process Zepra is a design. It is not in the beta.</h2>
+              <p className="text-gray-300 text-sm">In Zepra 0.1.0-beta, all tabs of a browser window run in one process. Pages are not isolated in separate processes, and there is no GPU process. The process diagram below is the plan. The browser window and tabs of the beta are built from <code>source/integration/</code> and <code>UI/</code>; <code>source/zepraEngine/</code> adds a few older parts.</p>
+            </div>
 
             {/* Features */}
             <section id="features" className="mb-24">
@@ -67,32 +73,32 @@ export default function ZepraEngineDoc() {
                 <div className="bg-[#1a1a24]/80 backdrop-blur-xl border border-emerald-500/10 rounded-2xl p-6 hover:-translate-y-2 hover:border-emerald-500/50 hover:shadow-[0_20px_40px_rgba(0,0,0,0.4)] transition-all duration-300 group">
                   <LayoutTemplate className="w-8 h-8 text-emerald-500 mb-4 group-hover:scale-110 transition-transform" />
                   <h3 className="text-lg font-semibold mb-2 text-white">Browser Window</h3>
-                  <p className="text-gray-400 text-sm">Orchestrates the main native UI shell (tabs, omnibox, toolbar) using platform-specific GUI toolkits.</p>
+                  <p className="text-gray-400 text-sm">Draws the tabs, address bar and toolbar with NXRender, the project&apos;s own drawing library, instead of a system GUI toolkit.</p>
                 </div>
                 <div className="bg-[#1a1a24]/80 backdrop-blur-xl border border-blue-500/10 rounded-2xl p-6 hover:-translate-y-2 hover:border-blue-500/50 hover:shadow-[0_20px_40px_rgba(0,0,0,0.4)] transition-all duration-300 group">
                   <Files className="w-8 h-8 text-blue-400 mb-4 group-hover:scale-110 transition-transform" />
                   <h3 className="text-lg font-semibold mb-2 text-white">Tab Manager</h3>
-                  <p className="text-gray-400 text-sm">Handles creation, destruction, suspension, and IPC communication for isolated WebContents instances.</p>
+                  <p className="text-gray-400 text-sm">Opens and closes tabs, and unloads those idle for 10 minutes. A tab with text you typed is kept.</p>
                 </div>
                 <div className="bg-[#1a1a24]/80 backdrop-blur-xl border border-indigo-500/10 rounded-2xl p-6 hover:-translate-y-2 hover:border-indigo-500/50 hover:shadow-[0_20px_40px_rgba(0,0,0,0.4)] transition-all duration-300 group">
                   <Compass className="w-8 h-8 text-indigo-400 mb-4 group-hover:scale-110 transition-transform" />
                   <h3 className="text-lg font-semibold mb-2 text-white">Navigation Controller</h3>
-                  <p className="text-gray-400 text-sm">Manages the state machine for HTTP navigations, redirects, and document load lifecycles.</p>
+                  <p className="text-gray-400 text-sm">Follows links, redirects and page loads, and keeps the back and forward steps of each tab and its frames.</p>
                 </div>
                 <div className="bg-[#1a1a24]/80 backdrop-blur-xl border border-fuchsia-500/10 rounded-2xl p-6 hover:-translate-y-2 hover:border-fuchsia-500/50 hover:shadow-[0_20px_40px_rgba(0,0,0,0.4)] transition-all duration-300 group">
                   <History className="w-8 h-8 text-fuchsia-400 mb-4 group-hover:scale-110 transition-transform" />
                   <h3 className="text-lg font-semibold mb-2 text-white">History Manager</h3>
-                  <p className="text-gray-400 text-sm">Back/Forward cache (BFCache) handling and cross-session persistence of browsing data.</p>
+                  <p className="text-gray-400 text-sm">Keeps the pages you visited between sessions. After a crash, Zepra offers to reopen your tabs.</p>
                 </div>
                 <div className="bg-[#1a1a24]/80 backdrop-blur-xl border border-sky-500/10 rounded-2xl p-6 hover:-translate-y-2 hover:border-sky-500/50 hover:shadow-[0_20px_40px_rgba(0,0,0,0.4)] transition-all duration-300 group">
                   <DownloadCloud className="w-8 h-8 text-sky-400 mb-4 group-hover:scale-110 transition-transform" />
                   <h3 className="text-lg font-semibold mb-2 text-white">Download Manager</h3>
-                  <p className="text-gray-400 text-sm">Coordinates background file transfers with the Networking stack, exposing progress natively.</p>
+                  <p className="text-gray-400 text-sm">Saves files in the background and shows their progress in the browser.</p>
                 </div>
                 <div className="bg-[#1a1a24]/80 backdrop-blur-xl border border-emerald-400/10 rounded-2xl p-6 hover:-translate-y-2 hover:border-emerald-400/50 hover:shadow-[0_20px_40px_rgba(0,0,0,0.4)] transition-all duration-300 group">
                   <ShieldCheck className="w-8 h-8 text-emerald-400 mb-4 group-hover:scale-110 transition-transform" />
                   <h3 className="text-lg font-semibold mb-2 text-white">Session Manager</h3>
-                  <p className="text-gray-400 text-sm">Isolates cookies, indexedDB, and local storage on a per-profile or incognito mode basis.</p>
+                  <p className="text-gray-400 text-sm">Local and Guest accounts keep their data in separate folders. There are no private windows yet, and Guest data stays until you erase it.</p>
                 </div>
               </div>
             </section>
@@ -100,7 +106,7 @@ export default function ZepraEngineDoc() {
             {/* Architecture Architecture */}
             <section id="architecture" className="mb-24">
               <div className="flex items-center gap-4 mb-8">
-                <h2 className="text-3xl font-bold text-white">Process Orchestration</h2>
+                <h2 className="text-3xl font-bold text-white">Planned Process Model</h2>
                 <div className="h-px bg-white/10 flex-1"></div>
               </div>
               <div className="bg-[#1a1a24]/80 backdrop-blur-xl border border-emerald-500/20 rounded-2xl p-8 shadow-[0_0_60px_rgba(16,185,129,0.15)] overflow-x-auto">

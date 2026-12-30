@@ -57,42 +57,48 @@ export default function WebGpuDoc() {
               <h1 className="text-6xl md:text-7xl font-extrabold mb-6">
                 <span className="bg-gradient-to-br from-amber-500 via-rose-500 to-purple-500 bg-clip-text text-transparent">webGpu Subsystem</span>
               </h1>
-              <p className="text-xl text-gray-400 max-w-2xl mx-auto mb-10">Low-level GPU acceleration layer mapping WebGL and WebGPU contexts directly to the native NeolyxOS NXRender compositor.</p>
+              <p className="text-xl text-gray-400 max-w-2xl mx-auto mb-10">A design for the WebGPU API in Zepra. It is not in the browser yet.</p>
             </header>
+
+            {/* Status of the beta */}
+            <div className="bg-amber-500/5 border border-amber-500/30 rounded-2xl p-6 mb-16">
+              <h2 className="text-lg font-semibold mb-2 text-amber-400">WebGPU does not work in the beta. WebGL does.</h2>
+              <p className="text-gray-300 text-sm">Code for WebGPU is in <code>source/webGpu/</code>, but it is not part of the build, so pages in Zepra 0.1.0-beta cannot use it. This page describes the design. WebGL 1 and WebGL 2 work today. They are a separate part of the browser, in webCore and NXRender, and libraries such as three.js, Babylon.js and PixiJS were checked beside Chrome.</p>
+            </div>
 
             {/* Internal Modules */}
             <section id="components" className="mb-24">
-              <h2 className="text-3xl font-bold text-center mb-8 text-white">Internal Modules</h2>
+              <h2 className="text-3xl font-bold text-center mb-8 text-white">Planned Classes</h2>
               <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
                 <div className="bg-[#1a1a24]/80 backdrop-blur-xl border border-amber-500/10 rounded-2xl p-6 hover:-translate-y-2 hover:border-amber-500/50 hover:shadow-[0_20px_40px_rgba(0,0,0,0.4)] transition-all duration-300 group">
                   <Cpu className="w-8 h-8 text-amber-500 mb-4 group-hover:scale-110 transition-transform" />
-                  <h3 className="text-lg font-semibold mb-2 text-white">gpu_device.hpp</h3>
-                  <p className="text-gray-400 text-sm">Physical device abstraction, queue management, and memory allocations.</p>
+                  <h3 className="text-lg font-semibold mb-2 text-white">GPUDevice</h3>
+                  <p className="text-gray-400 text-sm">The device a page asks for. It makes buffers, textures, shaders and pipelines.</p>
                 </div>
                 <div className="bg-[#1a1a24]/80 backdrop-blur-xl border border-rose-500/10 rounded-2xl p-6 hover:-translate-y-2 hover:border-rose-500/50 hover:shadow-[0_20px_40px_rgba(0,0,0,0.4)] transition-all duration-300 group">
                   <Monitor className="w-8 h-8 text-rose-400 mb-4 group-hover:scale-110 transition-transform" />
-                  <h3 className="text-lg font-semibold mb-2 text-white">webgl_context.hpp</h3>
-                  <p className="text-gray-400 text-sm">Implementation of the HTMLCanvasElement WebGL 1.0/2.0 rendering contexts.</p>
+                  <h3 className="text-lg font-semibold mb-2 text-white">GPUAdapter</h3>
+                  <p className="text-gray-400 text-sm">Describes the graphics card and hands out a device.</p>
                 </div>
                 <div className="bg-[#1a1a24]/80 backdrop-blur-xl border border-purple-500/10 rounded-2xl p-6 hover:-translate-y-2 hover:border-purple-500/50 hover:shadow-[0_20px_40px_rgba(0,0,0,0.4)] transition-all duration-300 group">
                   <FastForward className="w-8 h-8 text-purple-400 mb-4 group-hover:scale-110 transition-transform" />
-                  <h3 className="text-lg font-semibold mb-2 text-white">gpu_pipeline.hpp</h3>
-                  <p className="text-gray-400 text-sm">Compute and render pipeline states, shader module binding, and execution commands.</p>
+                  <h3 className="text-lg font-semibold mb-2 text-white">Pipelines</h3>
+                  <p className="text-gray-400 text-sm">GPURenderPipeline and GPUComputePipeline: the state for drawing and for compute work.</p>
                 </div>
                 <div className="bg-[#1a1a24]/80 backdrop-blur-xl border border-emerald-500/10 rounded-2xl p-6 hover:-translate-y-2 hover:border-emerald-500/50 hover:shadow-[0_20px_40px_rgba(0,0,0,0.4)] transition-all duration-300 group">
                   <ImageIcon className="w-8 h-8 text-emerald-400 mb-4 group-hover:scale-110 transition-transform" />
-                  <h3 className="text-lg font-semibold mb-2 text-white">gpu_texture.hpp</h3>
-                  <p className="text-gray-400 text-sm">Texture sampling, image loading formats, and offscreen framebuffer backing stores.</p>
+                  <h3 className="text-lg font-semibold mb-2 text-white">GPUTexture</h3>
+                  <p className="text-gray-400 text-sm">Images in GPU memory, to read from or draw into.</p>
                 </div>
                 <div className="bg-[#1a1a24]/80 backdrop-blur-xl border border-fuchsia-500/10 rounded-2xl p-6 hover:-translate-y-2 hover:border-fuchsia-500/50 hover:shadow-[0_20px_40px_rgba(0,0,0,0.4)] transition-all duration-300 group">
                   <Database className="w-8 h-8 text-fuchsia-400 mb-4 group-hover:scale-110 transition-transform" />
-                  <h3 className="text-lg font-semibold mb-2 text-white">gpu_buffer.hpp</h3>
-                  <p className="text-gray-400 text-sm">VBOs, IBOs, Uniform structures, and staging buffer uploads mapping to GPU memory.</p>
+                  <h3 className="text-lg font-semibold mb-2 text-white">GPUBuffer</h3>
+                  <p className="text-gray-400 text-sm">Vertex, index, uniform and staging data in GPU memory.</p>
                 </div>
                 <div className="bg-[#1a1a24]/80 backdrop-blur-xl border border-cyan-500/10 rounded-2xl p-6 hover:-translate-y-2 hover:border-cyan-500/50 hover:shadow-[0_20px_40px_rgba(0,0,0,0.4)] transition-all duration-300 group">
                   <Layout className="w-8 h-8 text-cyan-400 mb-4 group-hover:scale-110 transition-transform" />
-                  <h3 className="text-lg font-semibold mb-2 text-white">canvas_renderer.hpp</h3>
-                  <p className="text-gray-400 text-sm">Specialized 2D canvas drawing paths utilizing hardware-accelerated vectors.</p>
+                  <h3 className="text-lg font-semibold mb-2 text-white">GPUQueue</h3>
+                  <p className="text-gray-400 text-sm">Takes recorded command buffers and sends them to the GPU.</p>
                 </div>
               </div>
             </section>
@@ -100,7 +106,7 @@ export default function WebGpuDoc() {
             {/* Pipeline Execution */}
             <section id="pipeline" className="mb-24">
               <div className="flex items-center gap-4 mb-8">
-                <h2 className="text-3xl font-bold text-white">Execution Hierarchy</h2>
+                <h2 className="text-3xl font-bold text-white">Planned Execution Hierarchy</h2>
                 <div className="h-px bg-white/10 flex-1"></div>
               </div>
               <div className="bg-[#1a1a24]/80 backdrop-blur-xl border border-amber-500/20 rounded-2xl p-8 shadow-[0_0_60px_rgba(245,158,11,0.15)] overflow-x-auto">
@@ -110,7 +116,7 @@ export default function WebGpuDoc() {
          <span className="text-gray-600">▼</span><br/>
 <span className="text-gray-600">┌────────────────────────────────────────────────────────┐</span><br/>
 <span className="text-gray-600">│</span>                    <span className="text-rose-400 font-bold">Context Initializer</span>                 <span className="text-gray-600">│</span><br/>
-<span className="text-gray-600">│</span>  <span className="text-gray-500">canvas.getContext('webgl2') / getContext('webgpu')</span>    <span className="text-gray-600">│</span><br/>
+<span className="text-gray-600">│</span>                <span className="text-gray-500">canvas.getContext('webgpu')</span>             <span className="text-gray-600">│</span><br/>
 <span className="text-gray-600">└───────────────────────────┬────────────────────────────┘</span><br/>
                             <span className="text-gray-600">│</span> <span className="text-gray-500">Bindings</span><br/>
 <span className="text-gray-600">┌───────────────────────────▼────────────────────────────┐</span><br/>
@@ -123,7 +129,7 @@ export default function WebGpuDoc() {
 <span className="text-gray-600">└──────────────────────────────────────────────│─────────┘</span><br/>
                                                <span className="text-gray-600">▼</span> <span className="text-emerald-400 font-bold">Native Render API</span><br/>
 <span className="text-gray-600">┌──────────────────────────────────────────────▼─────────┐</span><br/>
-<span className="text-gray-600">│</span>                 <span className="text-pink-400 font-bold">NXRender / OpenGL / DX12</span>               <span className="text-gray-600">│</span><br/>
+<span className="text-gray-600">│</span>                        <span className="text-pink-400 font-bold">NXRender</span>                        <span className="text-gray-600">│</span><br/>
 <span className="text-gray-600">└────────────────────────────────────────────────────────┘</span>
                 </pre>
               </div>

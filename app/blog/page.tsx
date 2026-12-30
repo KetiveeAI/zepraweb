@@ -17,6 +17,80 @@ export default function BlogPage() {
           </Link>
         </div>
 
+        <article id="zepra-day" className="scroll-mt-28 glass-panel rounded-3xl border border-white/10 bg-white/5 p-8 md:p-12 relative overflow-hidden mb-12">
+          {/* Subtle background glow */}
+          <div className="absolute top-0 right-0 -mr-32 -mt-32 w-96 h-96 bg-blue-500/10 rounded-full blur-[100px] pointer-events-none" />
+          <div className="absolute bottom-0 left-0 -ml-32 -mb-32 w-96 h-96 bg-purple-500/10 rounded-full blur-[100px] pointer-events-none" />
+
+          <div className="relative z-10">
+            <div className="flex items-center gap-4 text-sm text-zinc-400 mb-6">
+              <span className="flex items-center gap-2">
+                <Calendar size={16} /> December 30, 2026
+              </span>
+              <span className="px-2.5 py-1 rounded-full bg-blue-500/10 text-blue-400 border border-blue-500/20 text-xs font-medium">
+                Release
+              </span>
+            </div>
+
+            <h1 className="text-4xl md:text-5xl font-bold tracking-tight text-white mb-8">
+              Zepra 0.1.0-beta Arrives on 1 January 2027
+            </h1>
+
+            <div className="prose prose-invert prose-zinc max-w-none">
+              <p className="text-lg text-zinc-300 leading-relaxed mb-6">
+                Zepra Browser 0.1.0-beta is due on <strong>1 January 2027 at 00:00 IST</strong>. It is a web browser with its own page engine and its own JavaScript engine, ZepraScript. This first beta is for Linux on x86-64 computers, as a .deb package and an AppImage. It needs Ubuntu 24.04, Debian 13 or newer. Windows and macOS packages will come later.
+              </p>
+
+              <p className="text-lg text-zinc-300 leading-relaxed mb-6">
+                What works today:
+              </p>
+
+              <ul className="text-lg text-zinc-300 leading-relaxed mb-6 list-disc pl-6 space-y-2">
+                <li><strong>Everyday browsing.</strong> Tabs, history, bookmarks, downloads, find in page, zoom, full screen and crash recovery.</li>
+                <li><strong>Modern pages.</strong> Flexbox, grid, web fonts, animations, custom elements and shadow DOM. WebGL 1 and 2 work too.</li>
+                <li><strong>JavaScript.</strong> ZepraScript passes 41,309 of the 46,832 test262 conformance tests we ran, or 88.2%.</li>
+                <li><strong>Audio and video.</strong> MP3, FLAC, Vorbis and PCM decoders are built in. H.264, HEVC, AAC, AV1, VP8, VP9 and Opus need FFmpeg on your computer.</li>
+                <li><strong>Developer tools.</strong> Inspector, Console, Network, Sources, Media and Storage.</li>
+              </ul>
+
+              <p className="text-lg text-zinc-300 leading-relaxed mb-6">
+                This is a beta, so please know its limits before you install it:
+              </p>
+
+              <ul className="text-lg text-zinc-300 leading-relaxed mb-6 list-disc pl-6 space-y-2">
+                <li><strong>Security.</strong> Pages are not isolated in separate processes yet, and nobody outside the project has audited Zepra. Do not use it for banking or other sensitive accounts.</li>
+                <li><strong>Missing web features.</strong> There is no WebAssembly, WebGPU, service workers, Web Audio or WebRTC, and no camera or microphone access.</li>
+                <li><strong>Missing browser features.</strong> Chrome extensions, protected (DRM) video, sync and saved website passwords are not available.</li>
+                <li><strong>Speed.</strong> JavaScript runs in an interpreter, without a JIT compiler. Heavy pages can still freeze for a moment while they load.</li>
+                <li><strong>Sites.</strong> Some sites show a bot check or turn Zepra away. Signing in to Google or Microsoft has not been tested. In our test on 22 December, YouTube videos stopped after about a minute.</li>
+              </ul>
+
+              <p className="text-lg text-zinc-300 leading-relaxed mb-6">
+                Testing does not stop on release day. Testers will keep working alongside the release, because more reports and performance data help us find problems sooner.
+              </p>
+
+              <p className="text-lg text-zinc-300 leading-relaxed mb-6">
+                To report a problem, press F1 and choose <strong>Report a problem</strong>. Zepra opens a GitHub issue with your version and system filled in, and nothing is sent until you submit it. You can also <a href="https://github.com/ketiveezepra/Zepra/issues" target="_blank" rel="noopener noreferrer" className="text-blue-400 hover:underline">write an issue yourself</a>. Tell us which site you opened, what you did and what you expected. Issues are public, so leave out passwords and private data.
+              </p>
+
+              <p className="text-lg text-zinc-300 leading-relaxed mb-10">
+                The <Link href="/download" className="text-blue-400 hover:underline">download page</Link> is where the packages will appear. The <Link href="/docs/development-status" className="text-blue-400 hover:underline">development status page</Link> has the full list of what works and what does not.
+              </p>
+
+              <div className="flex flex-col sm:flex-row gap-4 mt-8">
+                <a
+                  href="https://github.com/ketiveezepra/Zepra"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center justify-center gap-2 px-6 py-3 bg-white text-black font-semibold rounded-xl hover:bg-zinc-200 transition-colors"
+                >
+                  <Github size={18} /> Review the Source
+                </a>
+              </div>
+            </div>
+          </div>
+        </article>
+
         <article id="pages-load-without-freezing" className="scroll-mt-28 glass-panel rounded-3xl border border-white/10 bg-white/5 p-8 md:p-12 relative overflow-hidden mb-12">
           {/* Subtle background glow */}
           <div className="absolute top-0 right-0 -mr-32 -mt-32 w-96 h-96 bg-blue-500/10 rounded-full blur-[100px] pointer-events-none" />
@@ -88,7 +162,7 @@ export default function BlogPage() {
 
               <div className="flex flex-col sm:flex-row gap-4 mt-8">
                 <a
-                  href="https://github.com/KetiveeAI/zepra"
+                  href="https://github.com/ketiveezepra/Zepra"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex items-center justify-center gap-2 px-6 py-3 bg-white text-black font-semibold rounded-xl hover:bg-zinc-200 transition-colors"
@@ -172,7 +246,7 @@ export default function BlogPage() {
 
               <div className="flex flex-col sm:flex-row gap-4 mt-8">
                 <a
-                  href="https://github.com/KetiveeAI/zepra"
+                  href="https://github.com/ketiveezepra/Zepra"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex items-center justify-center gap-2 px-6 py-3 bg-white text-black font-semibold rounded-xl hover:bg-zinc-200 transition-colors"
@@ -239,7 +313,7 @@ export default function BlogPage() {
 
               <div className="flex flex-col sm:flex-row gap-4 mt-8">
                 <a
-                  href="https://github.com/KetiveeAI/zepra"
+                  href="https://github.com/ketiveezepra/Zepra"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex items-center justify-center gap-2 px-6 py-3 bg-white text-black font-semibold rounded-xl hover:bg-zinc-200 transition-colors"
@@ -285,7 +359,7 @@ export default function BlogPage() {
 
               <div className="flex flex-col sm:flex-row gap-4 mt-8">
                 <a
-                  href="https://github.com/KetiveeAI/zepra"
+                  href="https://github.com/ketiveezepra/Zepra"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex items-center justify-center gap-2 px-6 py-3 bg-white text-black font-semibold rounded-xl hover:bg-zinc-200 transition-colors"
@@ -327,7 +401,7 @@ export default function BlogPage() {
 
               <div className="flex flex-col sm:flex-row gap-4 mt-8">
                 <a
-                  href="https://github.com/KetiveeAI/zepra"
+                  href="https://github.com/ketiveezepra/Zepra"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex items-center justify-center gap-2 px-6 py-3 bg-white text-black font-semibold rounded-xl hover:bg-zinc-200 transition-colors"
@@ -416,7 +490,7 @@ export default function BlogPage() {
 
               <div className="flex flex-col sm:flex-row gap-4 mt-8">
                 <a
-                  href="https://github.com/KetiveeAI/zepra"
+                  href="https://github.com/ketiveezepra/Zepra"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex items-center justify-center gap-2 px-6 py-3 bg-white text-black font-semibold rounded-xl hover:bg-zinc-200 transition-colors"
@@ -551,7 +625,7 @@ export default function BlogPage() {
 
               <div className="flex flex-col sm:flex-row gap-4 mt-8">
                 <a
-                  href="https://github.com/KetiveeAI/zepra"
+                  href="https://github.com/ketiveezepra/Zepra"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex items-center justify-center gap-2 px-6 py-3 bg-white text-black font-semibold rounded-xl hover:bg-zinc-200 transition-colors"
@@ -584,7 +658,7 @@ export default function BlogPage() {
 
             <div className="prose prose-invert prose-zinc max-w-none">
               <p className="text-lg text-zinc-300 leading-relaxed mb-6">
-                Today, we are opening the source code of the Zepra browser engine. You can now access the full repository on GitHub at <a href="https://github.com/KetiveeAI/zepra" target="_blank" rel="noopener noreferrer" className="text-blue-400 hover:underline">KetiveeAI/zepra</a> and visit our official website at <a href="https://zepra.ketivee.com" target="_blank" rel="noopener noreferrer" className="text-blue-400 hover:underline">zepra.ketivee.com</a>.
+                Today, we are opening the source code of the Zepra browser engine. You can now access the full repository on GitHub at <a href="https://github.com/ketiveezepra/Zepra" target="_blank" rel="noopener noreferrer" className="text-blue-400 hover:underline">ketiveezepra/Zepra</a> and visit our official website at <a href="https://zepra.ketivee.com" target="_blank" rel="noopener noreferrer" className="text-blue-400 hover:underline">zepra.ketivee.com</a>.
               </p>
 
               <div 
@@ -623,7 +697,7 @@ export default function BlogPage() {
 
               <div className="flex flex-col sm:flex-row gap-4 mt-8">
                 <a
-                  href="https://github.com/KetiveeAI/zepra"
+                  href="https://github.com/ketiveezepra/Zepra"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex items-center justify-center gap-2 px-6 py-3 bg-white text-black font-semibold rounded-xl hover:bg-zinc-200 transition-colors"

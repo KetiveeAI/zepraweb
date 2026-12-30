@@ -43,6 +43,7 @@ export default function NetworkingDoc() {
               <span className="text-[10px] font-semibold uppercase tracking-wider text-gray-500 px-3">This Page</span>
               <div className="mt-2 space-y-1">
                 <a href="#features" className="flex items-center gap-3 px-3 py-2 text-sm text-gray-400 hover:text-white rounded-lg hover:bg-white/5 transition-all pl-6">Features</a>
+                <a href="#limits" className="flex items-center gap-3 px-3 py-2 text-sm text-gray-400 hover:text-white rounded-lg hover:bg-white/5 transition-all pl-6">Not in the Beta</a>
                 <a href="#components" className="flex items-center gap-3 px-3 py-2 text-sm text-gray-400 hover:text-white rounded-lg hover:bg-white/5 transition-all pl-6">Components</a>
                 <a href="#flow" className="flex items-center gap-3 px-3 py-2 text-sm text-gray-400 hover:text-white rounded-lg hover:bg-white/5 transition-all pl-6">Request Flow</a>
               </div>
@@ -58,7 +59,7 @@ export default function NetworkingDoc() {
               <h1 className="text-6xl md:text-7xl font-extrabold mb-6">
                 <span className="bg-gradient-to-br from-blue-500 via-cyan-500 to-emerald-500 bg-clip-text text-transparent">Network Stack</span>
               </h1>
-              <p className="text-xl text-gray-400 max-w-2xl mx-auto mb-10">Low-latency, asynchronous networking infrastructure designed for speed, security, and next-generation protocols in ZepraBrowser.</p>
+              <p className="text-xl text-gray-400 max-w-2xl mx-auto mb-10">Zepra&apos;s own networking code: HTTP/1.1, TLS, WebSocket, cookies and caching. HTTP/2 and HTTP/3 are not supported yet.</p>
             </header>
 
             {/* Features */}
@@ -70,22 +71,37 @@ export default function NetworkingDoc() {
                     <Globe className="w-7 h-7 text-blue-500" />
                   </div>
                   <h3 className="text-xl font-semibold mb-2 text-white">HTTP Client</h3>
-                  <p className="text-gray-400 text-sm">Robust multi-protocol support including HTTP/2 multiplexing, connection pooling, and automatic retries.</p>
+                  <p className="text-gray-400 text-sm">HTTP/1.1 with connections kept open for reuse. Pages load several files at once over several connections.</p>
                 </div>
                 <div className="bg-[#1a1a24]/80 backdrop-blur-xl border border-blue-500/10 rounded-2xl p-8 hover:-translate-y-2 hover:border-cyan-500/50 hover:shadow-[0_20px_40px_rgba(0,0,0,0.4)] transition-all duration-300">
                   <div className="w-14 h-14 rounded-xl bg-gradient-to-br from-cyan-500/20 to-teal-500/20 flex items-center justify-center mb-6">
                     <Lock className="w-7 h-7 text-cyan-400" />
                   </div>
                   <h3 className="text-xl font-semibold mb-2 text-white">TLS/SSL Security</h3>
-                  <p className="text-gray-400 text-sm">Hardware-accelerated cryptographic handshakes via advanced SSL Contexts built for modern privacy standards.</p>
+                  <p className="text-gray-400 text-sm">TLS 1.2 and 1.3 through OpenSSL. Certificates are checked, and sites that ask for HTTPS only (HSTS) are remembered.</p>
                 </div>
                 <div className="bg-[#1a1a24]/80 backdrop-blur-xl border border-blue-500/10 rounded-2xl p-8 hover:-translate-y-2 hover:border-teal-500/50 hover:shadow-[0_20px_40px_rgba(0,0,0,0.4)] transition-all duration-300">
                   <div className="w-14 h-14 rounded-xl bg-gradient-to-br from-teal-500/20 to-emerald-500/20 flex items-center justify-center mb-6">
                     <Activity className="w-7 h-7 text-teal-400" />
                   </div>
                   <h3 className="text-xl font-semibold mb-2 text-white">WebSockets</h3>
-                  <p className="text-gray-400 text-sm">Full-duplex real-time communication channels specifically optimized for the JavaScript binding layer.</p>
+                  <p className="text-gray-400 text-sm">Pages and workers can hold live two-way connections. EventSource and sendBeacon also work.</p>
                 </div>
+              </div>
+            </section>
+
+            {/* Limits */}
+            <section id="limits" className="mb-24">
+              <div className="flex items-center gap-4 mb-8">
+                <h2 className="text-3xl font-bold text-white">Not in the Beta</h2>
+                <div className="h-px bg-white/10 flex-1"></div>
+              </div>
+              <div className="bg-[#1a1a24]/80 backdrop-blur-xl border border-amber-500/30 rounded-2xl p-8">
+                <ul className="list-disc pl-5 space-y-2 text-sm text-gray-400">
+                  <li>HTTP/2, HTTP/3, WebTransport and DNS over HTTPS.</li>
+                  <li>Service workers and the Cache API, so sites cannot work offline through them.</li>
+                  <li>The rules of a Content Security Policy about what a page may load, such as <code>connect-src</code>. CORS and mixed-content rules are applied.</li>
+                </ul>
               </div>
             </section>
 
@@ -101,31 +117,31 @@ export default function NetworkingDoc() {
                     <div className="flex items-center gap-3 mb-2 font-mono text-cyan-400">
                       <FileCode className="w-5 h-5" /> http_client.hpp
                     </div>
-                    <p className="text-sm text-gray-400">The core asynchronous event loop for transmitting and receiving generalized HTTP/1.1 and HTTP/2 payloads.</p>
+                    <p className="text-sm text-gray-400">Sends HTTP/1.1 requests, reads the answers and keeps idle connections for the next request to the same host.</p>
                   </div>
                   <div>
                     <div className="flex items-center gap-3 mb-2 font-mono text-cyan-400">
                       <FileCode className="w-5 h-5" /> dns_resolver.hpp
                     </div>
-                    <p className="text-sm text-gray-400">Asynchronous hostname resolution with built-in memory caching and support for experimental DNS-over-HTTPS (DoH).</p>
+                    <p className="text-sm text-gray-400">Looks up host names through the operating system and remembers the answers in memory.</p>
                   </div>
                   <div>
                     <div className="flex items-center gap-3 mb-2 font-mono text-cyan-400">
-                      <FileCode className="w-5 h-5" /> http_cache.hpp
+                      <FileCode className="w-5 h-5" /> http_cache_glue.hpp
                     </div>
-                    <p className="text-sm text-gray-400">Implements spec-compliant HTTP caching headers, conditional GETs, and disk-backed resource caching.</p>
+                    <p className="text-sm text-gray-400">Follows HTTP caching headers, asks the server whether an old copy is still good, and keeps answers in memory and on disk.</p>
                   </div>
                   <div>
                     <div className="flex items-center gap-3 mb-2 font-mono text-cyan-400">
-                      <FileCode className="w-5 h-5" /> resource_loader.hpp
+                      <FileCode className="w-5 h-5" /> fetch_pool.hpp
                     </div>
-                    <p className="text-sm text-gray-400">High-level coordinator used by the WebCore engine to orchestrate simultaneous file downloads prioritizing page critical rendering paths.</p>
+                    <p className="text-sm text-gray-400">Runs a page&apos;s downloads on a limited number of threads, with a limit per host. Style sheets that hold up the page go first.</p>
                   </div>
                   <div>
                     <div className="flex items-center gap-3 mb-2 font-mono text-cyan-400">
                       <FileCode className="w-5 h-5" /> cookie_manager.hpp
                     </div>
-                    <p className="text-sm text-gray-400">Secure storage and transmission of HTTP cookies, enforcing SameSite policies, Secure flags, and HttpOnly boundaries.</p>
+                    <p className="text-sm text-gray-400">Stores and sends cookies, and enforces the SameSite, Secure and HttpOnly rules. Cookies with an expiry date are saved to disk.</p>
                   </div>
                 </div>
               </div>
@@ -141,11 +157,11 @@ export default function NetworkingDoc() {
 <span className="text-gray-600">└──────────┬────────────┘</span><br/>
            <span className="text-gray-600">│</span><br/>
 <span className="text-gray-600">┌──────────▼────────────┐</span><br/>
-<span className="text-gray-600">│</span> <span className="text-blue-500 font-bold">resource_loader.cpp</span>   <span className="text-gray-600">│</span> <span className="text-gray-500">Prioritizes asset type</span><br/>
+<span className="text-gray-600">│</span> <span className="text-blue-500 font-bold">fetch_pool.cpp</span>        <span className="text-gray-600">│</span> <span className="text-gray-500">Orders by priority</span><br/>
 <span className="text-gray-600">└──────────┬────────────┘</span><br/>
            <span className="text-gray-600">│</span><br/>
 <span className="text-gray-600">┌──────────▼────────────┐</span>    <span className="text-gray-600">┌───────────────────┐</span><br/>
-<span className="text-gray-600">│</span>    <span className="text-cyan-400 font-bold">http_cache.cpp</span>     <span className="text-gray-600">├────▶</span> Disk / Mem Cache  <span className="text-gray-600">│</span> <span className="text-emerald-400 font-bold">(If Hit: Return Instantly)</span><br/>
+<span className="text-gray-600">│</span>  <span className="text-cyan-400 font-bold">http_cache_glue.cpp</span>  <span className="text-gray-600">├────▶</span> Disk / Mem Cache  <span className="text-gray-600">│</span> <span className="text-emerald-400 font-bold">(If fresh: no request is sent)</span><br/>
 <span className="text-gray-600">└──────────┬────────────┘</span>    <span className="text-gray-600">└───────────────────┘</span><br/>
            <span className="text-gray-600">│</span> <span className="text-amber-400 font-bold">(If Miss)</span><br/>
 <span className="text-gray-600">┌──────────▼────────────┐</span>    <span className="text-gray-600">┌───────────────────┐</span><br/>
