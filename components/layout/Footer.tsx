@@ -53,7 +53,7 @@ export function Footer() {
             <li><Link href="/community" className="hover:text-blue-400 transition-colors">Community Forum</Link></li>
             <li><Link href="/sponsor" className="hover:text-blue-400 transition-colors">Support Development</Link></li>
             <li>
-                <a href="https://github.com/KetiveeAI/zepra" target="_blank" rel="noopener noreferrer" className="hover:text-blue-400 transition-colors flex items-center gap-2">
+                <a href="https://github.com/ketiveezepra/Zepra" target="_blank" rel="noopener noreferrer" className="hover:text-blue-400 transition-colors flex items-center gap-2">
                     <Github size={14} /> Repository
                 </a>
             </li>

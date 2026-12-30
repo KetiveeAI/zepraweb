@@ -71,155 +71,105 @@ export default function TestArchitectureDoc() {
             <div className="prose prose-invert prose-pink max-w-none prose-h2:border-b prose-h2:border-white/10 prose-h2:pb-2 prose-h3:text-pink-400 prose-a:text-pink-400 hover:prose-a:text-pink-300 prose-pre:bg-[#12121a] prose-pre:border prose-pre:border-white/5 prose-pre:rounded-xl">
 
               <h1>ZepraBrowser Testing Architecture</h1>
-              <p>The ZepraBrowser project maintains a massive test suite scaling identically with core development. Test components are broadly organized into native C++ integration tests handling core DOM and browser integration alongside dedicated ZepraScript test environments.</p>
+              <p>Zepra has C++ tests for the browser and its engines, tests that drive the real browser on a virtual display, and tools that compare it with Chrome and with the JavaScript standard. On 29 December 2026 all 1,613 tests that ran passed. Two more need the live network and are turned off.</p>
+
+              <h2>▶️ Running the Tests</h2>
+              <p>Build the browser and run everything, or run the suite again on a finished build:</p>
+
+              <CodeBlock language="bash" code={`./build.sh --test
+ctest --test-dir build_ninja --output-on-failure
+
+# One suite only
+ctest --test-dir build_ninja -R WebCoreLayoutTests --output-on-failure`} />
+
+              <p>Tests that open the real browser need <code>Xvfb</code>, and some also need Python 3. They are skipped when <code>Xvfb</code> is missing.</p>
 
               <h2>🎯 Overall Test Tree</h2>
-              <p>The core <code>test/</code> directory coordinates integration testing for networking, crypto, DOM, garbage collection algorithms, and rendering engines. <strong>26 total directories governing 108 test files exist today.</strong></p>
+              <p>The <code>test/</code> directory holds the tests for networking, cryptography, the DOM, CSS and layout, media, the browser&apos;s own features and ZepraScript. These are its main parts:</p>
 
-              <CodeBlock language="bash" code={`zeprabrowser/test/
-├── browser_test_runner.cpp             # Central Test Orchestration
-├── CMakeLists.txt                      # CMake Build Setup
-├── dom_test.html                       # HTML Execution Tests
-├── nxcrypto_tests.cpp                  # Native Cryptography Integration
-├── nxhttp_security_test.cpp            # HTTP Protocol & Security Validation
-├── nxhttp_tests.cpp                    # Native networking assertions
-├── smart_ram_allocator_test.cpp        # RAM Memory Limiting Validation
-├── test_basic.cpp                      # Core Application Base Setup
-├── visual_test_nxsvg.cpp               # NX SVG Native Rendering Validation
-├── demos/                              # App GUI Emulation
-│   └── zepraEngine
-│       ├── examples
-│       │   ├── gl_demo.cpp             # Direct OpenGL Hardware Benchmarks
-│       │   ├── webgl_demo.cpp          # WebGL Native Translation Sandbox
-│       │   └── zepra_window_demo.cpp   # Full Desktop Application Pipeline Sandbox
-│       └── src
-│           ├── zepra_browser_app.cpp
-│           └── zepra_browser_nxgfx.cpp
-├── webexstest/                         # Extensions & Threading Tests
-│   ├── connectest
-│   └── crawlinf
-├── htmltest/
-│   └── test_css_cascade.html           # Full HTML CSS cascade assertions
-├── layouttest/
-│   └── test_layout.html                # Browser reflow verification
-└── jstest/
-    └── test_javascript.html            # Inline JS injection testing`} />
+              <CodeBlock language="bash" code={`Zepra/test/
+├── CMakeLists.txt                      # Every test target
+├── nxhttp_tests.cpp                    # HTTP, URLs, keep-alive, DNS cache
+├── nxhttp_security_test.cpp            # Hostile URLs, host names and HTTP/2 frames
+├── nxcrypto_tests.cpp                  # Cryptography
+├── cookie_policy_tests.cpp             # SameSite, HttpOnly, Secure
+├── cookie_store_hsts_test.cpp          # The cookie file and the HSTS store
+├── security_policy_test.cpp            # CORS, URL schemes, Referer and Origin
+├── frame_policy_test.cpp               # X-Frame-Options and frame rules of CSP
+├── http_cache_test.cpp                 # HTTP cache
+├── parser_robustness_tests.cpp         # Hostile HTML, CSS and JavaScript
+├── computed_style_tests.cpp            # getComputedStyle
+├── layout_geometry_tests.cpp           # Sizes and positions scripts read
+├── webcore_*_tests.cpp                 # DOM, layout, media, workers, frames, IndexedDB, WebSocket ...
+├── devtools_*_tests.cpp                # Developer tools models
+├── nxrender_tests.cpp                  # The renderer
+├── nxmedia_tests.cpp                   # Audio and video decoding
+├── vault_tests.cpp                     # The encrypted password vault
+├── session_store_test.cpp              # Session restore
+├── tab_unload_tests.cpp                # Unloading of background tabs
+├── packs_test.cpp                      # Zepra packs
+├── crashtest/                          # Pages that once crashed the browser, or could
+├── securitytest/                       # Cookie rules in the real browser
+├── layouttest/                         # Forms, frames and style reads in the real browser
+├── manualtest/                         # Pages to open and check by hand
+├── neolyx/                             # The NeolyxOS port, tested on Linux
+└── zeprascript/                        # The JavaScript engine`} />
 
-              <h2>🗑️ Deep Garbage Collection Validation</h2>
-              <p>Memory integrity and deterministic collection is pivotal to ZepraScript and the Browser DOM bridging functionality. Memory assertions evaluate isolated boundaries continuously:</p>
+              <h2>🗑️ Garbage Collection</h2>
+              <p>The collector that runs in the browser is tested in <code>test/zeprascript/unit/</code>:</p>
               <ul>
-                <li><code>gc_age_table_test.cpp</code> - Validating object longevity metrics in the Nursery.</li>
-                <li><code>gc_barrier_test.cpp</code> - Multi-tier write barriers cross-generational bounds.</li>
-                <li><code>gc_capacity_test.cpp</code> - Strict memory cap boundary checks to guarantee application RAM footprint thresholds.</li>
-                <li><code>gc_card_table_test.cpp</code> - High-speed Card Table manipulation for large object heaps.</li>
-                <li><code>gc_evacuation_test.cpp</code> - Live memory defragmentation correctness inside the Tenured space.</li>
-                <li><code>gc_free_list_test.cpp</code> - Quick allocation pipeline tracking validation.</li>
-                <li><code>gc_nursery_test.cpp</code> - Ephemeral object rapid garbage sweep logic testing.</li>
-                <li><code>gc_object_header_test.cpp</code> - Verifying 64-bit word tagging and headers aren't mutating improperly.</li>
-                <li><code>gc_pretenure_test.cpp</code> - Validating enormous object memory tracking mechanisms straight to tenured heap spaces.</li>
-                <li><code>gc_root_set_test.cpp</code> - Testing the internal compiler AST, stack registers, global execution context objects root tracking.</li>
-                <li><code>gc_scheduler_test.cpp</code> - Ensures garbage collection timing mechanics halt WebCore engines appropriately.</li>
-                <li><code>gc_snapshot_test.cpp</code> - Validating Heap Dump mechanics utilized via Developer Tools Performance trackers.</li>
-                <li><code>gc_tlab_test.cpp</code> - Thread-Local Allocation Buffers locking validations.</li>
-                <li><code>gc_wb_buffer_test.cpp</code> - Concurrent generational store tracking logic.</li>
-                <li><code>gc_weak_test.cpp</code> - Testing <code>WeakMap</code> / <code>WeakRef</code> zero-reference cleanup checks.</li>
+                <li><code>gc_cell_tests.cpp</code> - Which objects are kept, which are freed, and when.</li>
+                <li><code>gc_tests.cpp</code> and <code>gc_concurrent_stress_test.cpp</code> - Basic and stress tests.</li>
+                <li><code>cell_blocks_tests.cpp</code> - Small objects stored in blocks of one size.</li>
+                <li><code>property_table_tests.cpp</code> - The compact table that holds an object&apos;s properties.</li>
+                <li><code>engine_memory_tests.cpp</code>, <code>lazy_compile_tests.cpp</code> and <code>bytecode_flush_tests.cpp</code> - Memory used by the engine and by compiled functions.</li>
               </ul>
+              <p>Several webCore suites also run a second and third time with extra collector checks. These stop the test when a freed object is used, or when the collector missed a reference.</p>
+              <p><strong>Note:</strong> the <code>gc_*_test.cpp</code> files directly in <code>test/</code>, such as <code>gc_nursery_test.cpp</code>, belong to an earlier design. They are not part of the build.</p>
 
               <hr />
 
               <h2>🦓 ZepraScript Engine Test Suite</h2>
-              <p>ZepraScript maintains a fully modularized test suite encompassing <strong>exactly 72 tests</strong> focusing on standalone logic, compliance with Test262 standard ECMA validations, JIT correctness, Interpreter boundaries, WASM translation, and Core Web API bridging correctness.</p>
+              <p>The engine&apos;s tests build into two programs, <code>zeprascript-unit-tests</code> and <code>zeprascript-integration-tests</code>:</p>
 
-              <CodeBlock language="bash" code={`zeprabrowser/test/zeprascript/
-├── ZepraScriptTestRunner.cpp           # Master ZepraScript Engine Wrapper Driver
+              <CodeBlock language="bash" code={`Zepra/test/zeprascript/
 ├── CMakeLists.txt
-├── unit/                               # Deep Internal C++ Assertions
-│   ├── ast_tests.cpp                   # AST Pipeline Evaluation
-│   ├── async_tests.cpp                 # Async / Await Event Loop Ticking
-│   ├── browser_integration_tests.cpp   # WebCore Native Extension C++ Bridging
-│   ├── builtin_tests.cpp               # Native Javascript Base Utilities C++ validation
-│   ├── class_tests.cpp                 # JS Class and ES6 prototype tree building
-│   ├── gc_concurrent_stress_test.cpp   # GC Thread Starving Engine Benchmarks
-│   ├── gc_tests.cpp                    # Standalone Engine specific memory boundaries
-│   ├── generator_tests.cpp             # JS State Machine yielding and execution
-│   ├── jit_stress_test.cpp             # Extensive Just-In-Time Heat Testing Logic
-│   ├── JITTests.cpp                    # Strict JIT Tier Execution Assertion Checks
-│   ├── lexer_tests.cpp                 # Raw UTF-8 to Token Stream Parsing Checks
-│   ├── parser_tests.cpp                # Heavy AST Evaluation Parsing Tests
-│   ├── robustness_tests.cpp            # Engine failure crash protections
-│   ├── runtime_tests.cpp               # Bytecode Virtual Machine Native Evaluation
-│   ├── RuntimeTests.cpp                # Native Core Execution Evaluation Boundaries
-│   ├── sandbox_tests.cpp               # Site-Isolation Threat Protection and Jailbreak testing
-│   ├── stress_tests.cpp                # Memory and Compute Timeout Validation Checks
-│   ├── url_tests.cpp                   # Native C++ Network Layer Routing Checks
-│   ├── value_tests.cpp                 # JS Value NaN Tagging Boundaries inside Registers
-│   ├── vm_stress_test.cpp              # Extreme Operations Pipeline Bottleneck Validations
-│   ├── vm_tests.cpp                    # Raw Execution Pipeline Validations
-│   ├── wasm_tests.cpp                  # Assembly parsing and runtime limits
-│   ├── WASMTests.cpp                   # Native C++ Engine interaction to WASM Modules
-│   ├── build_comprehensive_tests.cpp   # Integration with CLI tooling
-│   └── zir_tests.cpp                   # Zepra Intermediate Representation (Bytecode) Parsing Check
-├── spec/                               # ECMA Specification Tools
-│   ├── EngineIntrospection.h
-│   ├── SpecTestRunner.cpp
-│   ├── SpecTestRunner.h
-│   ├── Test262Harness.cpp
-│   └── Test262Harness.h
-├── test262/                            # Raw ECMA Code Compliance Scripts
-│   ├── basic_compliance.js
-│   └── extended_compliance.js
-├── scripts/                            # Engine Standard Sanity Checking
-│   ├── 01_variables.js
-│   ├── 02_arithmetic.js
-│   ├── 03_strings.js
-│   ├── 04_control_flow.js
-│   ├── 05_functions.js
-│   ├── 06_objects.js
-│   ├── 07_arrays.js
-│   ├── 08_classes.js
-│   ├── 09_error_handling.js
-│   └── 10_operators.js
-├── runtime/
-│   ├── smart_ram_allocator_test.cpp
-│   └── tab_lifecycle_test.cpp          # Browser Architecture Site Isolation Pipeline checks
-├── js/                                 # Advanced Deep JS Verification
-│   ├── api_audit.js
-│   ├── async_test.js
-│   ├── builtin_tests.js
-│   ├── core_tests.js
-│   ├── es6_tests.js
-│   ├── full_compliance_test.js
-│   ├── p1_api_test.js
-│   └── simple_test.js
-├── jit/
-│   └── jit_correctness_test.cpp        # Confirm machine code execution is equivalent to bytecode results
-├── interpreter/
-│   └── interpreter_edge_cases_test.cpp # Ensure massive objects and call stacks do not break the C++ frames
-├── integration/                        # Web API Validation Checks
-│   ├── browser_vm_integration_test.cpp
-│   ├── fetch_tests.cpp                 # Network bridging JS -> C++ -> OS checks
-│   ├── indexeddb_tests.cpp             # Persistent File System Disk Sync validation
-│   ├── js_execution_test.cpp
-│   ├── module_tests.cpp                # Importing JS/TS inside native contexts
-│   └── promise_tests.cpp               # Heavy native promise multi-threaded coordination
-├── gc/
-│   ├── gc_generational_test.cpp
-│   ├── gc_stress_test.cpp
-│   └── gc_tab_isolation_test.cpp       # Checks Tab Cross-Communication memory protections are absolute
-├── browser_apis/
-│   ├── fetch_test.cpp
-│   └── secure_storage_test.cpp
-├── benchmarks/                         # Heavy Node versus Zepra Script Engine Processing tests
-│   ├── array_ops.js
-│   └── fibonacci.js
-└── wasm/
-    └── wasm_execution_test.cpp         # High performance WASM assembly interaction module validations`} />
+├── unit/                               # Built into zeprascript-unit-tests
+│   ├── lexer_tests.cpp, parser_tests.cpp
+│   ├── early_error_tests.cpp, syntax_error_tests.cpp
+│   ├── vm_tests.cpp, vm_stack_tests.cpp, vm_stress_test.cpp
+│   ├── async_tests.cpp, generator_tests.cpp, class_tests.cpp
+│   ├── array_tests.cpp, typed_array_tests.cpp, iterator_helpers_tests.cpp
+│   ├── regexp_tests.cpp, regexp_syntax_tests.cpp, intl_tests.cpp
+│   ├── debugger_tests.cpp              # Pausing and stepping scripts
+│   ├── realm_tests.cpp                 # Pages and frames with their own globals
+│   ├── real_library_tests.cpp          # Code patterns from real libraries
+│   └── ...                             # Garbage collector, memory, stress and more
+├── integration/                        # Built into zeprascript-integration-tests
+│   ├── conformance_test.cpp            # Runs the cases in conformance/
+│   ├── script_context_test.cpp
+│   ├── canvas_bindings_test.cpp
+│   ├── webgl_bindings_test.cpp
+│   └── ...
+├── conformance/                        # Language, built-in and promise cases
+├── gc/verify_corpus.js                 # Runs with a collection at every task
+└── repl/                               # How errors are reported`} />
 
-              <p><strong>Note:</strong> <code>14 directories, 72 files</code> strictly within the ZepraScript runtime module.</p>
+              <p><strong>Note:</strong> <code>JITTests.cpp</code> and <code>wasm_tests.cpp</code> test code in the engine that web pages do not use yet. Scripts run in the bytecode interpreter, and pages have no WebAssembly.</p>
+
+              <h2>📏 Measuring Against the Standard and Chrome</h2>
+              <ul>
+                <li><code>source/zepraScript/tools/test262/run.sh</code> - test262, the JavaScript standard&apos;s own test suite. Zepra passes 41,309 of 46,832 tests (88.2%), with no crashes or timeouts.</li>
+                <li><code>tools/render-compat/compare.py</code> - Loads small test pages in Zepra and in Chrome, then compares positions and pixels. 109 of 120 cases match.</li>
+                <li><code>tools/beta-sweep/run.sh</code> - Loads the 25 beta sites and reports crashes, script errors, memory and load times. <code>--memory</code> opens ten sites at once, and <code>--soak 60</code> leaves one tab idle for an hour.</li>
+              </ul>
+
+              <h2>🔁 Checks on Pull Requests</h2>
+              <p>The workflow in <code>.github/workflows/ci.yml</code> has jobs that build Zepra on Linux, Windows and macOS. Another Linux job runs test suites with AddressSanitizer and UndefinedBehaviorSanitizer, which find memory errors. Recent changes were tested on Linux only.</p>
               
               <hr />
-              <p><strong>Last Updated:</strong> 2026-03-15 <br />
-                <strong>Version:</strong> v0.01 Alpha <br />
+              <p><strong>Last Updated:</strong> 2026-12-30 <br />
+                <strong>Version:</strong> 0.1.0-beta (due 1 January 2027) <br />
                 <strong>Maintainer:</strong> Swanaya</p>
 
             </div>

@@ -63,19 +63,73 @@ export default function GuideDoc() {
               </div>
               <div>
                 <h1 className="text-4xl sm:text-5xl font-extrabold text-transparent bg-clip-text bg-gradient-to-br from-white to-gray-400 tracking-tight">Guide</h1>
-                <p className="text-emerald-400 mt-2 text-sm font-mono tracking-wide">Developer Handbook</p>
+                <p className="text-emerald-400 mt-2 text-sm font-mono tracking-wide">For Beta Users and Developers</p>
               </div>
             </div>
 
             <div className="prose prose-invert prose-emerald min-w-full max-w-none prose-h2:border-b prose-h2:border-white/10 prose-h2:pb-2 prose-h3:text-emerald-400 prose-a:text-emerald-400 hover:prose-a:text-emerald-300 prose-pre:bg-[#12121a] prose-pre:border prose-pre:border-white/5 prose-pre:rounded-xl">
 
-              <h1>ZepraBrowser Development Guide</h1>
+              <h1>ZepraBrowser Guide</h1>
               <div className="p-6 rounded-2xl border border-white/10 mb-10 text-sm bg-white/5 backdrop-blur-md">
                 <p className="!mt-0"><strong>Project:</strong> ZepraBrowser - Independent Web Browser<br />
+                  <strong>Version:</strong> 0.1.0-beta, due 1 January 2027 at 00:00 IST<br />
                   <strong>Engine:</strong> ZepraScript (JavaScript) + WebCore (HTML/CSS) + NXRender (Graphics)<br />
                   <strong>Trademark:</strong> ZepraScript is a trademark of KetiveeAI<br />
-                  <strong>Last Updated:</strong> 2025-12-13</p>
+                  <strong>Last Updated:</strong> 2026-12-30</p>
               </div>
+
+              <h2>Before You Start</h2>
+              <div className="p-6 rounded-2xl border border-amber-500/30 mb-10 text-sm bg-amber-500/5">
+                <p className="!my-0">Zepra is new. It does not isolate sites from each other in separate processes, and nobody outside the project has audited it. Keep another browser for banking, health, work accounts and anything else you could not afford to lose.</p>
+              </div>
+
+              <h2>Install the Beta</h2>
+              <p>The beta is for Linux on x86-64 only. You need 4 GB of memory and OpenGL 2.0. From the release on, get the files from the <Link href="/download">download page</Link>. Windows and macOS packages come later.</p>
+              <h3>Ubuntu 24.04, Debian 13 and newer</h3>
+              <CodeBlock language="bash" code={`sudo apt install ./zepra-browser_0.1.0-beta_amd64.deb`} />
+              <h3>Other distributions</h3>
+              <CodeBlock language="bash" code={`chmod +x ZepraBrowser-0.1.0-beta-x86_64.AppImage
+./ZepraBrowser-0.1.0-beta-x86_64.AppImage`} />
+              <p>We tested the AppImage on Ubuntu 24.04. Some video formats, such as H.264, need FFmpeg. The .deb recommends it.</p>
+              <h3>Check a download</h3>
+              <p>Put <code>SHA256SUMS</code> next to the file, then run:</p>
+              <CodeBlock language="bash" code={`sha256sum -c SHA256SUMS --ignore-missing`} />
+
+              <h2>What to Expect</h2>
+              <h3>What works</h3>
+              <ul>
+                <li>Tabs, history, bookmarks, downloads, find in page, zoom and full screen (F11)</li>
+                <li>Audio, video and picture-in-picture (Ctrl+Shift+])</li>
+                <li>After a crash, Zepra offers to reopen your tabs</li>
+                <li>Tabs you have not used for 10 minutes are unloaded, and load again when you return. Tabs with text you typed are kept</li>
+                <li>Developer tools (F12)</li>
+              </ul>
+              <p>In our test on 30 December 2026, 19 of 25 pages could be read: 24 popular sites and the new tab page. Zepra did not crash in the 75 page loads.</p>
+              <h3>What does not work yet</h3>
+              <ul>
+                <li>Google Search, Stack Overflow and DuckDuckGo showed bot checks in our tests. Bing is the default search engine</li>
+                <li>YouTube videos stopped after about a minute in our test on 22 December 2026</li>
+                <li>Signing in to Google or Microsoft has not been tested</li>
+                <li>Sites that need WebAssembly, service workers, WebRTC, camera or microphone</li>
+                <li>Notifications and location: every request is refused</li>
+                <li>Chrome extensions, sync, private windows, saving website passwords, and protected (DRM) video</li>
+                <li>Heavy pages can freeze for a moment while they load</li>
+              </ul>
+              <p>Cookies with an expiry date are kept when you close Zepra, so many sign-ins should last. Session cookies are dropped.</p>
+
+              <h2>Report a Problem</h2>
+              <p>Testing goes on after the release, and your reports help us find what is slow or broken.</p>
+              <ol>
+                <li>Open <strong>Help and shortcuts</strong> in the sidebar, or press F1.</li>
+                <li>Choose <strong>Report a problem</strong>. It opens a GitHub issue with your version and system filled in. Nothing is sent until you submit it.</li>
+                <li>If Zepra crashed, it may put the crash log on your clipboard. Paste it into the report.</li>
+                <li>Say which site, what you did and what you expected.</li>
+              </ol>
+              <p>You can also <a href="https://github.com/ketiveezepra/Zepra/issues" target="_blank" rel="noreferrer">write an issue yourself</a>. Issues are public, so leave out passwords and private data. For a private report, or without a GitHub account, write to <a href="mailto:support@ketivee.com">support@ketivee.com</a>.</p>
+
+              <hr />
+
+              <h1>Development Guide</h1>
 
               <h2>Architecture Overview</h2>
               <div className="bg-[#12121a] rounded-xl overflow-hidden border border-white/10 shadow-xl mb-12">
@@ -85,31 +139,31 @@ export default function GuideDoc() {
 +----------------------------------------------------------+
 |  UI Layer (NXRENDER)                                     |
 |  - Tab Bar, Address Bar, DevTools                        |
-|  - Native X11/Wayland + OpenGL rendering                 |
+|  - Native X11 window + OpenGL rendering                  |
 +----------------------------------------------------------+
 |  Browser Core                                            |
 |  - Tab Management, History, Bookmarks                    |
-|  - Downloads, Settings, Extensions                       |
+|  - Downloads, Settings, Packs                            |
 +----------------------------------------------------------+
 |  WebCore Engine                                          |
 |  - HTML Parser (Tokenizer + Tree Builder)                |
 |  - CSS Engine (Parser + Selector Matching)               |
-|  - Layout Engine (Box Model + Flow)                      |
-|  - Paint/Composite (GPU accelerated)                     |
+|  - Layout Engine (Block, Flex, Grid, Table)              |
+|  - Paint through NXRender (OpenGL)                       |
 +----------------------------------------------------------+
 |  ZepraScript Engine                                      |
 |  - Lexer, Parser, AST                                    |
-|  - Bytecode Compiler                                     |
-|  - Multi-tier JIT (Baseline, DFG, FTL)                   |
+|  - Bytecode Compiler and Interpreter                     |
+|  - JIT code exists, but does not run yet                 |
 |  - Garbage Collector                                     |
 +----------------------------------------------------------+
 |  Networking                                              |
-|  - HTTP/HTTPS Client (curl/OpenSSL)                      |
+|  - Own HTTP/1.1 Client (TLS from OpenSSL)                |
 |  - WebSocket, Fetch API                                  |
 +----------------------------------------------------------+
 |  Platform Layer                                          |
-|  - X11/Wayland Window                                    |
-|  - File System, Process Sandbox                          |
+|  - X11 Window                                            |
+|  - File System (no process sandbox yet)                  |
 +----------------------------------------------------------+`}
                 </code></pre>
               </div>
@@ -118,42 +172,37 @@ export default function GuideDoc() {
               <div className="bg-[#12121a] rounded-xl overflow-hidden border border-white/10 shadow-xl my-8">
                 <pre className="!bg-transparent text-sm leading-relaxed text-blue-200 p-6 overflow-x-auto"><code>
                   {`zeprabrowser/
-├── CMakeLists.txt                              # ROOT BUILD
-├── Architecture.md                             # Architecture docs
+├── CMakeLists.txt                              # Root build
+├── build.sh                                    # Build script
 ├── README.md
+├── RELEASE_NOTES.md
 │
-├── source/                                     # === NEW ARCHITECTURE ===
-│   │
-│   ├── ThirdParty/                            # External dependencies
-│   ├── aiEngine/                              # AI integration & LLM APIs
-│   ├── bin/                                   # Built executables
-│   ├── devtools/                              # Developer tools, debugger GUI
-│   ├── extensions/                            # Extension system & sandbox
-│   ├── integration/                           # Service integrations
-│   ├── main.cpp                               # Application Entry
-│   ├── media/                                 # Audio/Video processing
-│   ├── networking/                            # Network stack, sockets
-│   ├── nxbase/                                # NeolyxOS Base components
-│   ├── nxcrypto/                              # Cryptography, TLS/SSL
-│   ├── nxhttp/                                # HTTP/HTTP2 parser & client
-│   ├── nxjson/                                # JSON parsing & generation
-│   ├── nxrender-cpp/                          # Core rendering logic (C++)
-│   ├── nxsvg_wrapper.cpp                      # SVG Rendering Support
-│   ├── nxxml/                                 # XML/DOM parsing
-│   ├── platform/                              # Cross-platform abstractions
-│   ├── privacy/                               # Privacy & tracking protection
-│   ├── sandbox/                               # IPC sandboxing model
-│   ├── storage/                               # LocalStorage, IndexedDB, Cache
-│   ├── webCore/                               # Core layout and rendering
-│   ├── webGpu/                                # WebGL & WebGPU implementation
-│   ├── webapp/                                # Progressive Web PWA
-│   ├── zepraEngine/                           # Browser shell & core UI
-│   └── zepraScript/                           # JavaScript Engine Core
+├── source/
+│   ├── main.cpp                               # Application entry
+│   ├── integration/                           # The browser: tabs, pages, downloads, devtools
+│   ├── zepraScript/                           # JavaScript engine
+│   ├── webCore/                               # HTML, CSS, layout, page APIs
+│   ├── nxrender-cpp/                          # Graphics, text, windows, input
+│   ├── NXNet/                                 # HTTP, TLS, DNS, cookies, WebSocket
+│   ├── media/                                 # NXMedia (video) and NXAudio (sound)
+│   ├── vault/                                 # Encrypted password vault
+│   ├── platform/                              # Operating system layer
+│   ├── neolyx/                                # NeolyxOS port
+│   ├── nxjson/                                # JSON parsing
+│   ├── nxxml/                                 # XML parsing
+│   ├── storage/                               # Older storage code (the live stores are in integration/)
+│   ├── zepraEngine/                           # Older browser shell code
+│   ├── aiEngine/                              # AI code, not usable in the beta
+│   ├── sandbox/                               # Placeholder, no sandbox yet
+│   ├── webGpu/                                # Not part of the build
+│   └── ThirdParty/                            # External dependencies
 │
-├── config/                                    # Configuration files
-├── docs/                                      # Documentation
-├── tools/                                     # Dev tools
-└── zepra.ketivee.com/                         # Branding assets`}
+├── UI/                                        # Tab strip, panels, settings
+├── test/                                      # Tests
+├── tools/                                     # Developer tools
+├── installer/                                 # .deb and AppImage packaging
+├── resources/                                 # Icons, sample pack
+└── docs/                                      # Documentation and test reports`}
                 </code></pre>
               </div>
 
@@ -162,19 +211,19 @@ export default function GuideDoc() {
                 <div className="p-6 rounded-2xl bg-white/[0.02] border border-white/5 hover:border-white/10 transition-colors">
                   <h3 className="!mt-0 !mb-2 flex items-center gap-2 text-fuchsia-400"><svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path></svg> 1. ZepraScript Engine</h3>
                   <p className="text-xs font-mono text-zinc-500 mb-4 bg-black/50 inline-block px-2 py-1 rounded">Location: source/zepraScript/</p>
-                  <p className="text-gray-300">The JavaScript engine implementing ECMAScript 2024. Features:</p>
+                  <p className="text-gray-300">Zepra&apos;s own JavaScript engine. It passes 41,309 of 46,832 test262 tests (88.2 %). Features:</p>
                   <ul className="text-gray-400 mt-2">
-                    <li>Multi-tier JIT compilation</li>
+                    <li>Bytecode interpreter. JIT code is in the source, but does not run yet</li>
                     <li>Generational garbage collection</li>
-                    <li>ES modules support & Web API bindings</li>
+                    <li>ES modules, classes, async functions, generators, proxies and workers</li>
                   </ul>
                   <p className="font-medium text-white mb-2 mt-4">Key Files:</p>
                   <ul className="text-sm font-mono text-fuchsia-300 space-y-1">
                     <li>frontend/lexer.cpp - Tokenization</li>
                     <li>frontend/parser.cpp - AST generation</li>
                     <li>bytecode/bytecode_generator.cpp - Bytecode</li>
-                    <li>runtime/vm.cpp - Virtual machine</li>
-                    <li>jit/baseline_jit.cpp - First-tier JIT</li>
+                    <li>runtime/execution/vm.cpp - Virtual machine</li>
+                    <li>heap/heap.hpp - Garbage collector</li>
                   </ul>
                   <div className="mt-4">
                     <Link href="/docs/zeprascript" className="inline-flex items-center gap-2 px-4 py-2 bg-fuchsia-500/10 hover:bg-fuchsia-500/20 text-fuchsia-400 text-sm font-medium rounded-lg transition-colors border border-fuchsia-500/20">
@@ -186,15 +235,15 @@ export default function GuideDoc() {
                 <div className="p-6 rounded-2xl bg-white/[0.02] border border-white/5 hover:border-white/10 transition-colors">
                   <h3 className="!mt-0 !mb-2 flex items-center gap-2 text-blue-400"><svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 002-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path></svg> 2. WebCore Engine</h3>
                   <p className="text-xs font-mono text-zinc-500 mb-4 bg-black/50 inline-block px-2 py-1 rounded">Location: source/webCore/</p>
-                  <p className="text-gray-300">High performance HTML/CSS parsing and layout engine.</p>
+                  <p className="text-gray-300">HTML and CSS parsing, layout, and the APIs that pages use.</p>
                   <p className="font-medium text-white mb-2 mt-4">Key Files:</p>
                   <ul className="text-sm font-mono text-blue-300 space-y-1">
-                    <li>html/tokenizer.cpp - HTML5 tokenizer</li>
-                    <li>src/html/tree_builder.cpp - DOM construction</li>
-                    <li>src/css/parser.cpp - CSS parsing</li>
-                    <li>src/css/selector.cpp - Selector matching</li>
-                    <li>src/layout/box.cpp - Box model</li>
-                    <li>src/paint/painter.cpp - Rendering</li>
+                    <li>html/html_tokenizer.cpp - HTML tokenizer</li>
+                    <li>html/html_tree_constructor.cpp - DOM construction</li>
+                    <li>css/css_engine.cpp - CSS engine</li>
+                    <li>css/selector_matcher.cpp - Selector matching</li>
+                    <li>browser/layout_engine.cpp - Layout</li>
+                    <li>scripting/dom_bindings.cpp - DOM for scripts</li>
                   </ul>
                   <div className="mt-4">
                     <Link href="/docs/webcore" className="inline-flex items-center gap-2 px-4 py-2 bg-blue-500/10 hover:bg-blue-500/20 text-blue-400 text-sm font-medium rounded-lg transition-colors border border-blue-500/20">
@@ -210,9 +259,9 @@ export default function GuideDoc() {
                   <p className="font-medium text-white mb-2 mt-4">Key Components:</p>
                   <ul className="text-sm font-mono text-pink-300 space-y-1">
                     <li>nxgfx - GPU context, primitives, text</li>
-                    <li>nxrender-core - Compositor, surfaces</li>
-                    <li>nxrender-widgets - Button, TextField, etc.</li>
-                    <li>nxrender-input - Mouse, keyboard, gestures</li>
+                    <li>core - Compositor, surfaces</li>
+                    <li>widgets - Button, TextField, etc.</li>
+                    <li>input - Mouse, keyboard, gestures</li>
                   </ul>
                   <div className="mt-4">
                     <Link href="/docs/nxrender" className="inline-flex items-center gap-2 px-4 py-2 bg-pink-500/10 hover:bg-pink-500/20 text-pink-400 text-sm font-medium rounded-lg transition-colors border border-pink-500/20">
@@ -223,13 +272,13 @@ export default function GuideDoc() {
 
                 <div className="p-6 rounded-2xl bg-white/[0.02] border border-white/5 hover:border-white/10 transition-colors">
                   <h3 className="!mt-0 !mb-2 flex items-center gap-2 text-amber-400"><svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg> 4. Networking</h3>
-                  <p className="text-xs font-mono text-zinc-500 mb-4 bg-black/50 inline-block px-2 py-1 rounded">Location: source/networking/</p>
-                  <p className="text-gray-300">HTTP client using libcurl and OpenSSL.</p>
+                  <p className="text-xs font-mono text-zinc-500 mb-4 bg-black/50 inline-block px-2 py-1 rounded">Location: source/NXNet/networking/</p>
+                  <p className="text-gray-300">Own HTTP/1.1 client, with TLS from OpenSSL.</p>
                   <p className="font-medium text-white mb-2 mt-4">Key Files:</p>
                   <ul className="text-sm font-mono text-amber-300 space-y-1">
                     <li>http_client.cpp - Request/response handling</li>
-                    <li>cookie_jar.cpp - Cookie management</li>
-                    <li>tls.cpp - HTTPS support</li>
+                    <li>cookie_manager.cpp - Cookie management</li>
+                    <li>ssl_context.cpp - HTTPS support</li>
                   </ul>
                   <div className="mt-4">
                     <Link href="/docs/networking" className="inline-flex items-center gap-2 px-4 py-2 bg-amber-500/10 hover:bg-amber-500/20 text-amber-400 text-sm font-medium rounded-lg transition-colors border border-amber-500/20">
@@ -241,42 +290,43 @@ export default function GuideDoc() {
 
               <h2>Building</h2>
               <h3>Prerequisites</h3>
-              <CodeBlock language="bash" code={`# Ubuntu/Debian
-sudo apt install build-essential cmake libcurl4-openssl-dev \\
-    libssl-dev libx11-dev libgl1-mesa-dev libfreetype6-dev \\
-    libharfbuzz-dev
+              <CodeBlock language="bash" code={`# Ubuntu 24.04
+sudo apt install build-essential cmake ninja-build pkg-config git \\
+    libcurl4-openssl-dev libssl-dev libx11-dev libxrandr-dev \\
+    libgl-dev libglu1-mesa-dev libfreetype-dev libharfbuzz-dev \\
+    libfontconfig-dev libwebp-dev libsdl2-dev libjson-c-dev zlib1g-dev
 
-# Build Browser
-mkdir build && cd build
-cmake .. -DUSE_NXRENDER=ON
-make -j$(nproc)`} />
+# Get the source and build
+git clone --recursive https://github.com/ketiveezepra/Zepra.git
+cd Zepra
+./build.sh release`} />
+              <p>The full package list is in <code>installer/linux/build-deps.txt</code>. FFmpeg is not needed to build.</p>
               <h3>Running</h3>
-              <CodeBlock language="bash" code={`cd build/bin
-LD_LIBRARY_PATH=../../source/nxrender/target/release ./zepra_nxrender`} />
+              <CodeBlock language="bash" code={`./build_ninja/bin/zepra_browser https://en.wikipedia.org`} />
 
               <hr />
 
               <h2>Development Workflow</h2>
               <h3>Adding a Web API</h3>
               <ol>
-                <li>Define interface in <code>source/zepraScript/browser/</code></li>
-                <li>Implement in <code>source/zepraScript/browser/</code></li>
-                <li>Register in global object</li>
-                <li>Add tests</li>
+                <li>Add a bindings file in <code>source/webCore/scripting/</code></li>
+                <li>Install it from <code>source/webCore/scripting/script_context.cpp</code></li>
+                <li>Do the same in <code>worker_bindings.cpp</code> if workers need it</li>
+                <li>Add tests in <code>test/</code></li>
               </ol>
               <h3>Adding HTML Element Support</h3>
               <ol>
-                <li>Add element handling in <code>source/webCore/src/html/tree_builder.cpp</code></li>
-                <li>Implement DOM interface in <code>source/webCore/src/dom/</code></li>
-                <li>Add layout behavior in <code>source/webCore/src/layout/</code></li>
-                <li>Add rendering in <code>source/webCore/src/paint/</code></li>
+                <li>Add element handling in <code>source/webCore/html/html_tree_constructor.cpp</code></li>
+                <li>Implement the DOM interface in <code>source/webCore/scripting/dom_bindings.cpp</code></li>
+                <li>Add layout behavior in <code>source/webCore/browser/layout_engine.cpp</code></li>
+                <li>Add tests in <code>test/</code></li>
               </ol>
               <h3>Adding CSS Property</h3>
               <ol>
-                <li>Add property to enum in <code>source/webCore/include/webcore/css/properties.h</code></li>
-                <li>Add parsing in <code>source/webCore/src/css/parser.cpp</code></li>
-                <li>Add computation in <code>source/webCore/src/css/computed_style.cpp</code></li>
-                <li>Use in layout/paint</li>
+                <li>Read the declaration in <code>source/webCore/css/style_resolver.cpp</code></li>
+                <li>Give its computed value in <code>source/webCore/css/computed_style_values.cpp</code></li>
+                <li>Use it in layout or paint, in <code>source/webCore/browser/</code></li>
+                <li>Add tests in <code>test/</code></li>
               </ol>
 
               <hr />
@@ -286,7 +336,7 @@ LD_LIBRARY_PATH=../../source/nxrender/target/release ./zepra_nxrender`} />
               <ul>
                 <li><a href="https://html.spec.whatwg.org/" target="_blank" rel="noreferrer">HTML Living Standard</a></li>
                 <li><a href="https://www.w3.org/Style/CSS/" target="_blank" rel="noreferrer">CSS Specifications</a></li>
-                <li><a href="https://tc39.es/ecma262/" target="_blank" rel="noreferrer">ECMAScript 2024</a></li>
+                <li><a href="https://tc39.es/ecma262/" target="_blank" rel="noreferrer">ECMAScript Language Specification</a></li>
                 <li><a href="https://dom.spec.whatwg.org/" target="_blank" rel="noreferrer">DOM Living Standard</a></li>
                 <li><a href="https://fetch.spec.whatwg.org/" target="_blank" rel="noreferrer">Fetch Standard</a></li>
               </ul>
@@ -303,7 +353,7 @@ LD_LIBRARY_PATH=../../source/nxrender/target/release ./zepra_nxrender`} />
               <h2>Code Style</h2>
               <h3>C++ (ZepraScript, WebCore, NXRENDER)</h3>
               <ul>
-                <li>C++17 standard</li>
+                <li>C++20 standard</li>
                 <li>PascalCase for classes</li>
                 <li>camelCase for methods</li>
                 <li>snake_case for variables</li>
@@ -313,22 +363,13 @@ LD_LIBRARY_PATH=../../source/nxrender/target/release ./zepra_nxrender`} />
               <hr />
 
               <h2>Testing</h2>
-              <CodeBlock language="bash" code={`# ZepraScript tests
-cd source/zepraScript/build
-ctest
-
-# WebCore tests
-cd source/webCore/build
-ctest
-
-# NXRENDER tests
-cd build_nxrender
-ctest`} />
+              <CodeBlock language="bash" code={`# Build, then run the whole test suite
+./build.sh --test`} />
 
               <hr />
 
               <h2>Trademark Notice</h2>
-              <p><strong>ZepraScript</strong> is a registered trademark of <strong>KetiveeAI</strong>. All rights reserved.</p>
+              <p><strong>ZepraScript</strong> is a trademark of <strong>KetiveeAI</strong>. All rights reserved.</p>
 
             </div>
           </div>

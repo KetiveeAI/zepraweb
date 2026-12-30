@@ -43,6 +43,7 @@ export default function MediaDoc() {
               <span className="text-[10px] font-semibold uppercase tracking-wider text-gray-500 px-3">This Page</span>
               <div className="mt-2 space-y-1">
                 <a href="#features" className="flex items-center gap-3 px-3 py-2 text-sm text-gray-400 hover:text-white rounded-lg hover:bg-white/5 transition-all pl-6 outline-none">Features</a>
+                <a href="#limits" className="flex items-center gap-3 px-3 py-2 text-sm text-gray-400 hover:text-white rounded-lg hover:bg-white/5 transition-all pl-6 outline-none">Beta Limits</a>
                 <a href="#components" className="flex items-center gap-3 px-3 py-2 text-sm text-gray-400 hover:text-white rounded-lg hover:bg-white/5 transition-all pl-6 outline-none">Components</a>
                 <a href="#architecture" className="flex items-center gap-3 px-3 py-2 text-sm text-gray-400 hover:text-white rounded-lg hover:bg-white/5 transition-all pl-6 outline-none">Architecture</a>
               </div>
@@ -58,7 +59,7 @@ export default function MediaDoc() {
               <h1 className="text-6xl md:text-7xl font-extrabold mb-6">
                 <span className="bg-gradient-to-br from-rose-500 via-fuchsia-500 to-purple-500 bg-clip-text text-transparent">Media Subsystem</span>
               </h1>
-              <p className="text-xl text-gray-400 max-w-2xl mx-auto mb-10">High-performance video and audio decoding, rendering, and WebRTC integration directly in the browser core layer.</p>
+              <p className="text-xl text-gray-400 max-w-2xl mx-auto mb-10">Audio, video and streaming in Zepra, played by the project&apos;s own media engine, NXMedia, with FFmpeg for some formats.</p>
             </header>
 
             {/* Features */}
@@ -70,22 +71,40 @@ export default function MediaDoc() {
                     <Film className="w-7 h-7 text-rose-500" />
                   </div>
                   <h3 className="text-xl font-semibold mb-2 text-white">Video Decoding</h3>
-                  <p className="text-gray-400 text-sm">GPU-accelerated video decoding via native platform integrations, supporting AV1, VP9, and H.264 profiles.</p>
+                  <p className="text-gray-400 text-sm">H.264, HEVC, AV1, VP8 and VP9 play through FFmpeg, which Zepra loads when it is installed. The .deb recommends it.</p>
                 </div>
                 <div className="bg-[#1a1a24]/80 backdrop-blur-xl border border-purple-500/10 rounded-2xl p-8 hover:-translate-y-2 hover:border-purple-500/50 hover:shadow-[0_20px_40px_rgba(0,0,0,0.4)] transition-all duration-300">
                   <div className="w-14 h-14 rounded-xl bg-gradient-to-br from-purple-500/20 to-pink-500/20 flex items-center justify-center mb-6">
                     <Music4 className="w-7 h-7 text-purple-400" />
                   </div>
                   <h3 className="text-xl font-semibold mb-2 text-white">Audio Engine</h3>
-                  <p className="text-gray-400 text-sm">Low-latency audio mixing and rendering with robust nxaudio integration and spatial audio support.</p>
+                  <p className="text-gray-400 text-sm">PCM, FLAC, MP3 and Vorbis decoders are built in. AAC and Opus need FFmpeg. NXAudio plays the sound through PulseAudio, or ALSA.</p>
                 </div>
                 <div className="bg-[#1a1a24]/80 backdrop-blur-xl border border-pink-500/10 rounded-2xl p-8 hover:-translate-y-2 hover:border-pink-500/50 hover:shadow-[0_20px_40px_rgba(0,0,0,0.4)] transition-all duration-300">
                   <div className="w-14 h-14 rounded-xl bg-gradient-to-br from-pink-500/20 to-rose-500/20 flex items-center justify-center mb-6">
                     <RadioTower className="w-7 h-7 text-pink-400" />
                   </div>
-                  <h3 className="text-xl font-semibold mb-2 text-white">WebRTC Support</h3>
-                  <p className="text-gray-400 text-sm">Real-time peer-to-peer communication stack natively integrated with the media source manager.</p>
+                  <h3 className="text-xl font-semibold mb-2 text-white">Streaming by Pages</h3>
+                  <p className="text-gray-400 text-sm">Media Source Extensions let a page stream video piece by piece, as fragmented MP4 or WebM.</p>
                 </div>
+              </div>
+            </section>
+
+            {/* Limits */}
+            <section id="limits" className="mb-24">
+              <div className="flex items-center gap-4 mb-8">
+                <h2 className="text-3xl font-bold text-white">What to Expect in the Beta</h2>
+                <div className="h-px bg-white/10 flex-1"></div>
+              </div>
+              <div className="bg-[#1a1a24]/80 backdrop-blur-xl border border-rose-500/10 rounded-2xl p-8">
+                <ul className="list-disc pl-5 space-y-2 text-sm text-gray-400">
+                  <li>Without FFmpeg, videos in the formats above that need it do not play.</li>
+                  <li>Picture-in-picture works from the browser (Ctrl+Shift+]) and from a page&apos;s own button.</li>
+                  <li>Pages cannot start sound by themselves until you click or press a key on them. You can change this in Settings or for one site.</li>
+                  <li>WebRTC, Web Audio, camera and microphone are not available, so video calls do not work.</li>
+                  <li>Protected (DRM) video does not play.</li>
+                  <li>In our test on 22 December 2026, YouTube videos stopped after about a minute.</li>
+                </ul>
               </div>
             </section>
 
@@ -99,33 +118,33 @@ export default function MediaDoc() {
                 <div className="grid md:grid-cols-2 gap-8">
                   <div>
                     <div className="flex items-center gap-3 mb-2 font-mono text-emerald-400">
-                      <FileCode className="w-5 h-5" /> video_decoder.hpp
+                      <FileCode className="w-5 h-5" /> avcodec_backend.cpp
                     </div>
-                    <p className="text-sm text-gray-400">Manages hardware-accelerated video frame extraction pipeline and demuxing routines.</p>
+                    <p className="text-sm text-gray-400">Loads FFmpeg at run time and decodes the formats that need it. FFmpeg is not needed to build Zepra.</p>
                   </div>
                   <div>
                     <div className="flex items-center gap-3 mb-2 font-mono text-emerald-400">
-                      <FileCode className="w-5 h-5" /> audio_decoder.hpp
+                      <FileCode className="w-5 h-5" /> demuxer.h
                     </div>
-                    <p className="text-sm text-gray-400">Handles sample rate conversions, buffering, and interfacing with the platform audio sink.</p>
+                    <p className="text-sm text-gray-400">Reads WAV, MP3, FLAC, Ogg, MP4 and WebM/Matroska files and splits them into audio and video.</p>
                   </div>
                   <div>
                     <div className="flex items-center gap-3 mb-2 font-mono text-emerald-400">
-                      <FileCode className="w-5 h-5" /> media_player.hpp
+                      <FileCode className="w-5 h-5" /> media_element.h, player.h
                     </div>
-                    <p className="text-sm text-gray-400">The primary component binding HTML5 &lt;video&gt; and &lt;audio&gt; tags to the underlying decoders.</p>
+                    <p className="text-sm text-gray-400">Connect HTML &lt;video&gt; and &lt;audio&gt; tags to the decoders, and keep sound and picture in step.</p>
                   </div>
                   <div>
                     <div className="flex items-center gap-3 mb-2 font-mono text-emerald-400">
-                      <FileCode className="w-5 h-5" /> webrtc_manager.hpp
+                      <FileCode className="w-5 h-5" /> nxaudio/src/device
                     </div>
-                    <p className="text-sm text-gray-400">Establishes peer connections, manages ICE candidates, and routes media streams contextually.</p>
+                    <p className="text-sm text-gray-400">Sends sound to the system: PulseAudio (also PipeWire&apos;s PulseAudio server) first, then ALSA.</p>
                   </div>
                   <div>
                     <div className="flex items-center gap-3 mb-2 font-mono text-emerald-400">
-                      <FileCode className="w-5 h-5" /> media_source.hpp
+                      <FileCode className="w-5 h-5" /> stream_source.h
                     </div>
-                    <p className="text-sm text-gray-400">Manages HTTP byte range requests, adaptive bitrate streaming (HLS/DASH), and cache buffering.</p>
+                    <p className="text-sm text-gray-400">Holds the media a page appends through Media Source Extensions. There is no built-in HLS or DASH player.</p>
                   </div>
                 </div>
               </div>
@@ -138,20 +157,19 @@ export default function MediaDoc() {
                 <pre className="text-xs md:text-sm font-mono text-gray-400 bg-transparent p-0 m-0 leading-relaxed">
 <span className="text-gray-600">┌────────────────────────────────────────────────────────┐</span><br/>
 <span className="text-gray-600">│</span>                    <span className="text-emerald-400 font-bold">Browser Core</span>                        <span className="text-gray-600">│</span><br/>
-<span className="text-gray-600">│</span>  HTMLMediaElement (src/dom)  <span className="text-gray-500">&lt;--&gt;</span>  WebCore Binding     <span className="text-gray-600">│</span><br/>
+<span className="text-gray-600">│</span>  HTML media tags  <span className="text-gray-500">&lt;--&gt;</span>  media_bindings.cpp             <span className="text-gray-600">│</span><br/>
 <span className="text-gray-600">└───────────────────────────┬────────────────────────────┘</span><br/>
-                            <span className="text-gray-600">│</span> <span className="text-rose-500 font-bold">media_player.cpp</span><br/>
+                            <span className="text-gray-600">│</span> <span className="text-rose-500 font-bold">media_element.cpp, player.cpp</span><br/>
 <span className="text-gray-600">┌───────────────────────────▼────────────────────────────┐</span><br/>
-<span className="text-gray-600">│</span>                  <span className="text-rose-500 font-bold">Media Subsystem</span>                       <span className="text-gray-600">│</span><br/>
+<span className="text-gray-600">│</span>                    <span className="text-rose-500 font-bold">NXMedia Engine</span>                      <span className="text-gray-600">│</span><br/>
 <span className="text-gray-600">│</span>                                                        <span className="text-gray-600">│</span><br/>
-<span className="text-gray-600">│</span>     <span className="text-gray-600">┌──────────────┐</span>           <span className="text-gray-600">┌─────────────────┐</span>     <span className="text-gray-600">│</span><br/>
-<span className="text-gray-600">│</span>     <span className="text-gray-600">│</span> <span className="text-blue-400 font-bold">media_source</span> <span className="text-gray-600">│</span><span className="text-gray-500">───────────▶</span><span className="text-gray-600">│</span> <span className="text-purple-400 font-bold">webrtc_manager</span> <span className="text-gray-600">│</span>     <span className="text-gray-600">│</span><br/>
-<span className="text-gray-600">│</span>     <span className="text-gray-600">└──────┬───────┘</span>           <span className="text-gray-600">└─────────────────┘</span>     <span className="text-gray-600">│</span><br/>
-<span className="text-gray-600">│</span>            <span className="text-gray-600">│</span> <span className="text-gray-500">Demuxer</span>                                   <span className="text-gray-600">│</span><br/>
-<span className="text-gray-600">│</span>            <span className="text-gray-600">▼</span>                                           <span className="text-gray-600">│</span><br/>
-<span className="text-gray-600">│</span>     <span className="text-gray-600">┌──────────────┐</span>           <span className="text-gray-600">┌─────────────────┐</span>     <span className="text-gray-600">│</span><br/>
-<span className="text-gray-600">│</span>     <span className="text-gray-600">│</span><span className="text-pink-400 font-bold">video_decoder</span> <span className="text-gray-600">│</span>           <span className="text-gray-600">│</span>  <span className="text-amber-400 font-bold">audio_decoder</span>  <span className="text-gray-600">│</span>     <span className="text-gray-600">│</span><br/>
-<span className="text-gray-600">│</span>     <span className="text-gray-600">└──────┬───────┘</span>           <span className="text-gray-600">└─────────┬───────┘</span>     <span className="text-gray-600">│</span><br/>
+<span className="text-gray-600">│</span>     <span className="text-blue-400 font-bold">demuxer.cpp (files), stream_source.cpp (streams)</span>   <span className="text-gray-600">│</span><br/>
+<span className="text-gray-600">│</span>            <span className="text-gray-600">▼</span> <span className="text-gray-500">Packets</span>                                   <span className="text-gray-600">│</span><br/>
+<span className="text-gray-600">│</span>     <span className="text-gray-600">┌────────────────┐</span>         <span className="text-gray-600">┌─────────────────┐</span>     <span className="text-gray-600">│</span><br/>
+<span className="text-gray-600">│</span>     <span className="text-gray-600">│</span><span className="text-pink-400 font-bold">Built-in codecs </span><span className="text-gray-600">│</span>         <span className="text-gray-600">│</span><span className="text-amber-400 font-bold">     FFmpeg      </span><span className="text-gray-600">│</span>     <span className="text-gray-600">│</span><br/>
+<span className="text-gray-600">│</span>     <span className="text-gray-600">│</span><span className="text-gray-500">PCM, FLAC, MP3, </span><span className="text-gray-600">│</span>         <span className="text-gray-600">│</span><span className="text-gray-500">H.264, HEVC, AV1,</span><span className="text-gray-600">│</span>     <span className="text-gray-600">│</span><br/>
+<span className="text-gray-600">│</span>     <span className="text-gray-600">│</span><span className="text-gray-500">     Vorbis     </span><span className="text-gray-600">│</span>         <span className="text-gray-600">│</span><span className="text-gray-500">VP8/9, AAC, Opus </span><span className="text-gray-600">│</span>     <span className="text-gray-600">│</span><br/>
+<span className="text-gray-600">│</span>     <span className="text-gray-600">└────────────────┘</span>         <span className="text-gray-600">└─────────────────┘</span>     <span className="text-gray-600">│</span><br/>
 <span className="text-gray-600">└────────────│─────────────────────────────│─────────────┘</span><br/>
              <span className="text-gray-600">▼</span> <span className="text-gray-500">Frames</span>                      <span className="text-gray-600">▼</span> <span className="text-gray-500">PCM Audio</span><br/>
 <span className="text-gray-600">┌────────────┴─────────────┐</span>   <span className="text-gray-600">┌───────────┴─────────────┐</span><br/>

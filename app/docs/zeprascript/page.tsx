@@ -25,7 +25,7 @@ export default function ZepraScriptDoc() {
               </div>
               <div>
                 <h1 className="font-bold text-lg text-white">ZepraScript</h1>
-                <span className="text-xs text-gray-500">v1.0.0 Documentation</span>
+                <span className="text-xs text-gray-500">Zepra 0.1.0-beta</span>
               </div>
             </Link>
           </div>
@@ -70,12 +70,12 @@ export default function ZepraScriptDoc() {
             <header className="mb-24 text-center">
               <div className="inline-flex items-center gap-2 px-4 py-2 bg-[#1a1a24]/80 backdrop-blur-xl border border-indigo-500/10 rounded-full mb-8">
                 <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                <span className="text-sm text-gray-400">v1.0.0 Stable Release</span>
+                <span className="text-sm text-gray-400">Zepra 0.1.0-beta, due 1 January 2027</span>
               </div>
               <h1 className="text-6xl md:text-7xl font-extrabold mb-6">
                 <span className="bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 bg-clip-text text-transparent">ZepraScript</span>
               </h1>
-              <p className="text-xl text-gray-400 max-w-2xl mx-auto mb-10">High-performance JavaScript engine powering ZepraBrowser. Full ES2024 support, WebAssembly, and multi-tier JIT compilation.</p>
+              <p className="text-xl text-gray-400 max-w-2xl mx-auto mb-10">The JavaScript engine of ZepraBrowser, written for this project. It has modules, classes, async functions, generators, proxies and workers, and passes 88.2 % of the test262 language tests.</p>
               <div className="flex gap-4 justify-center">
                 <Link href="/docs/guide" className="px-6 py-3 bg-gradient-to-r from-indigo-500 to-purple-500 text-white font-semibold rounded-xl hover:opacity-90 transition-opacity">
                   API Reference →
@@ -90,23 +90,34 @@ export default function ZepraScriptDoc() {
             <section className="mb-24">
               <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
                 <div className="bg-[#1a1a24]/80 backdrop-blur-xl border border-indigo-500/30 rounded-2xl p-6 text-center shadow-[0_0_30px_rgba(99,102,241,0.15)] hover:-translate-y-2 transition-transform duration-300">
-                  <div className="text-4xl font-bold bg-gradient-to-r from-indigo-400 to-purple-400 bg-clip-text text-transparent mb-2">187</div>
-                  <div className="text-sm text-gray-500">API Headers</div>
+                  <div className="text-4xl font-bold bg-gradient-to-r from-indigo-400 to-purple-400 bg-clip-text text-transparent mb-2">88.2 %</div>
+                  <div className="text-sm text-gray-500">of test262 tests pass</div>
                 </div>
                 <div className="bg-[#1a1a24]/80 backdrop-blur-xl border border-indigo-500/10 rounded-2xl p-6 text-center hover:-translate-y-2 transition-transform duration-300">
-                  <div className="text-4xl font-bold text-purple-400 mb-2">25</div>
-                  <div className="text-sm text-gray-500">Modules</div>
+                  <div className="text-4xl font-bold text-purple-400 mb-2">41,309</div>
+                  <div className="text-sm text-gray-500">of 46,832 test262 tests</div>
                 </div>
                 <div className="bg-[#1a1a24]/80 backdrop-blur-xl border border-indigo-500/10 rounded-2xl p-6 text-center hover:-translate-y-2 transition-transform duration-300">
-                  <div className="text-4xl font-bold text-pink-400 mb-2">950+</div>
-                  <div className="text-sm text-gray-500">Tests</div>
+                  <div className="text-4xl font-bold text-pink-400 mb-2">1,613</div>
+                  <div className="text-sm text-gray-500">browser tests, all passed</div>
                 </div>
                 <div className="bg-[#1a1a24]/80 backdrop-blur-xl border border-indigo-500/10 rounded-2xl p-6 text-center hover:-translate-y-2 transition-transform duration-300">
-                  <div className="text-4xl font-bold text-emerald-400 mb-2">4</div>
-                  <div className="text-sm text-gray-500">JIT Tiers</div>
+                  <div className="text-4xl font-bold text-emerald-400 mb-2">0</div>
+                  <div className="text-sm text-gray-500">test262 crashes or timeouts</div>
                 </div>
               </div>
+              <p className="text-center text-sm text-gray-500 mt-6">Measured in December 2026. The browser tests cover all of Zepra, not only the engine; two more tests need the live network and are switched off.</p>
             </section>
+
+            {/* Limits of the beta */}
+            <div className="bg-amber-500/5 border border-amber-500/30 rounded-2xl p-6 mb-24">
+              <h2 className="text-lg font-semibold mb-2 text-amber-400">Not in the beta</h2>
+              <ul className="list-disc pl-5 space-y-2 text-gray-300 text-sm">
+                <li>No JIT runs. The source has JIT code, but nothing switches it on. Scripts run in the bytecode interpreter.</li>
+                <li>Pages and workers have no WebAssembly. The source has an interpreter for it that is not connected to pages.</li>
+                <li>Temporal, SharedArrayBuffer, decorators and <code>using</code> declarations are missing.</li>
+              </ul>
+            </div>
 
             {/* Features */}
             <section id="features" className="mb-24">
@@ -117,7 +128,7 @@ export default function ZepraScriptDoc() {
                     <BookOpen className="w-7 h-7 text-indigo-400" />
                   </div>
                   <h3 className="text-xl font-semibold mb-2 text-white">API Reference</h3>
-                  <p className="text-gray-400 text-sm mb-4">Complete docs for all APIs, classes, and functions.</p>
+                  <p className="text-gray-400 text-sm mb-4">How to use the engine from C++.</p>
                   <span className="text-indigo-400 text-sm font-medium">Explore →</span>
                 </Link>
                 <Link href="/docs/guide" className="bg-[#1a1a24]/80 backdrop-blur-xl border border-indigo-500/10 rounded-2xl p-8 block hover:-translate-y-2 hover:border-emerald-500/50 hover:shadow-[0_25px_50px_rgba(0,0,0,0.5)] transition-all duration-300">
@@ -143,7 +154,7 @@ export default function ZepraScriptDoc() {
             {/* What's new */}
             <section id="whats-new" className="mb-24">
               <h2 className="text-3xl font-bold text-center mb-4 text-white">What&apos;s New</h2>
-              <p className="text-center text-gray-400 mb-12">November 2026: the work that lets ZepraScript run Next.js sites and the YouTube app.</p>
+              <p className="text-center text-gray-400 mb-12">November and December 2026: the work that lets ZepraScript run Next.js sites and the YouTube app.</p>
               <div className="grid md:grid-cols-2 gap-6">
                 <div className="bg-[#1a1a24]/80 backdrop-blur-xl border border-indigo-500/10 rounded-2xl p-6">
                   <h3 className="text-lg font-semibold mb-2 text-white">Language</h3>
@@ -151,15 +162,15 @@ export default function ZepraScriptDoc() {
                 </div>
                 <div className="bg-[#1a1a24]/80 backdrop-blur-xl border border-indigo-500/10 rounded-2xl p-6">
                   <h3 className="text-lg font-semibold mb-2 text-white">Strings</h3>
-                  <p className="text-gray-400 text-sm">Full UTF-16 semantics for length, indexing, slicing and surrogate pairs, with an ASCII fast path. A charCodeAt loop over 200 KB went from 624 ms to 41 ms.</p>
+                  <p className="text-gray-400 text-sm">Full UTF-16 semantics for length, indexing, slicing and surrogate pairs, with an ASCII fast path.</p>
                 </div>
                 <div className="bg-[#1a1a24]/80 backdrop-blur-xl border border-indigo-500/10 rounded-2xl p-6">
                   <h3 className="text-lg font-semibold mb-2 text-white">Regular Expressions</h3>
-                  <p className="text-gray-400 text-sm">Alternation, counted repeats, lookahead and lookbehind, Unicode text, <code>{'\\p{…}'}</code> classes, named groups, the d flag and the source/flags accessors.</p>
+                  <p className="text-gray-400 text-sm">Alternation, counted repeats, lookahead and lookbehind, Unicode text, <code>{'\\p{…}'}</code> classes, named groups, the d flag and the source/flags accessors. An invalid pattern or flag throws a SyntaxError.</p>
                 </div>
                 <div className="bg-[#1a1a24]/80 backdrop-blur-xl border border-indigo-500/10 rounded-2xl p-6">
                   <h3 className="text-lg font-semibold mb-2 text-white">Built-ins</h3>
-                  <p className="text-gray-400 text-sm">Rewritten Date (ISO and RFC parsing) and JSON, Intl (NumberFormat, DateTimeFormat, PluralRules and more), DataView, working Proxy traps, Reflect.construct with newTarget.</p>
+                  <p className="text-gray-400 text-sm">Rewritten Date (ISO and RFC parsing) and JSON, Intl (NumberFormat with Indian digit grouping, DateTimeFormat, PluralRules and more), DataView, working Proxy traps, Reflect.construct with newTarget.</p>
                 </div>
                 <div className="bg-[#1a1a24]/80 backdrop-blur-xl border border-indigo-500/10 rounded-2xl p-6">
                   <h3 className="text-lg font-semibold mb-2 text-white">Very Large Scripts</h3>
@@ -167,7 +178,7 @@ export default function ZepraScriptDoc() {
                 </div>
                 <div className="bg-[#1a1a24]/80 backdrop-blur-xl border border-indigo-500/10 rounded-2xl p-6">
                   <h3 className="text-lg font-semibold mb-2 text-white">Memory</h3>
-                  <p className="text-gray-400 text-sm">Faster string building, freeing code compiled by eval and a fixed Object.create cut YouTube&apos;s peak memory from 4.1 GB to about 1.3 GB.</p>
+                  <p className="text-gray-400 text-sm">Faster string building, freeing code compiled by eval and a fixed Object.create cut YouTube&apos;s memory from about 4 GB to 1.3 GB in November. The garbage collector marks and sweeps, with a young and an old generation, and marks the old one in small steps.</p>
                 </div>
               </div>
             </section>
@@ -180,19 +191,19 @@ export default function ZepraScriptDoc() {
 <span className="text-gray-600">│</span>                        <span className="text-indigo-400 font-bold">ZepraBrowser</span>                             <span className="text-gray-600">│</span><br/>
 <span className="text-gray-600">│</span>  <span className="text-gray-600">┌─────────────┐</span>  <span className="text-gray-600">┌─────────────┐</span>  <span className="text-gray-600">┌─────────────┐</span>            <span className="text-gray-600">│</span><br/>
 <span className="text-gray-600">│</span>  <span className="text-gray-600">│</span>   <span className="text-purple-400">Tab 1</span>     <span className="text-gray-600">│</span>  <span className="text-gray-600">│</span>   <span className="text-purple-400">Tab 2</span>     <span className="text-gray-600">│</span>  <span className="text-gray-600">│</span>   <span className="text-purple-400">Tab 3</span>     <span className="text-gray-600">│</span>            <span className="text-gray-600">│</span><br/>
-<span className="text-gray-600">│</span>  <span className="text-gray-600">│</span>  (Isolate)  <span className="text-gray-600">│</span>  <span className="text-gray-600">│</span>  (Isolate)  <span className="text-gray-600">│</span>  <span className="text-gray-600">│</span>  (Isolate)  <span className="text-gray-600">│</span>            <span className="text-gray-600">│</span><br/>
+<span className="text-gray-600">│</span>  <span className="text-gray-600">│</span>  (Own VM)   <span className="text-gray-600">│</span>  <span className="text-gray-600">│</span>  (Own VM)   <span className="text-gray-600">│</span>  <span className="text-gray-600">│</span>  (Own VM)   <span className="text-gray-600">│</span>            <span className="text-gray-600">│</span><br/>
 <span className="text-gray-600">└─────────────────────────────────────────────────────────────────┘</span><br/>
                               <span className="text-gray-600">│</span><br/>
 <span className="text-gray-600">┌─────────────────────────────▼───────────────────────────────────┐</span><br/>
 <span className="text-gray-600">│</span>                      <span className="text-emerald-400 font-bold">ZepraScript Core</span>                           <span className="text-gray-600">│</span><br/>
 <span className="text-gray-600">│</span>  <span className="text-gray-600">┌──────────┐</span>  <span className="text-gray-600">┌──────────┐</span>  <span className="text-gray-600">┌──────────┐</span>  <span className="text-gray-600">┌──────────┐</span>       <span className="text-gray-600">│</span><br/>
 <span className="text-gray-600">│</span>  <span className="text-gray-600">│</span>  <span className="text-pink-400">Parser</span>  <span className="text-gray-600">│→│</span> <span className="text-pink-400">Bytecode</span> <span className="text-gray-600">│→│</span>    <span className="text-pink-400">VM</span>    <span className="text-gray-600">│→│</span>   <span className="text-pink-400">JIT</span>    <span className="text-gray-600">│</span>       <span className="text-gray-600">│</span><br/>
-<span className="text-gray-600">│</span>  <span className="text-gray-600">│</span>  (AST)   <span className="text-gray-600">│</span> <span className="text-gray-600">│</span> Compiler <span className="text-gray-600">│</span> <span className="text-gray-600">│</span>(Execute) <span className="text-gray-600">│</span> <span className="text-gray-600">│</span>(Optimize)<span className="text-gray-600">│</span>       <span className="text-gray-600">│</span><br/>
+<span className="text-gray-600">│</span>  <span className="text-gray-600">│</span>  (AST)   <span className="text-gray-600">│</span> <span className="text-gray-600">│</span> Compiler <span className="text-gray-600">│</span> <span className="text-gray-600">│</span>(Execute) <span className="text-gray-600">│</span> <span className="text-gray-600">│</span> (Not on) <span className="text-gray-600">│</span>       <span className="text-gray-600">│</span><br/>
 <span className="text-gray-600">│</span>  <span className="text-gray-600">└──────────┘</span>  <span className="text-gray-600">└──────────┘</span>  <span className="text-gray-600">└──────────┘</span>  <span className="text-gray-600">└──────────┘</span>       <span className="text-gray-600">│</span><br/>
 <span className="text-gray-600">│</span>                                                                 <span className="text-gray-600">│</span><br/>
 <span className="text-gray-600">│</span>  <span className="text-gray-600">┌──────────┐</span>  <span className="text-gray-600">┌──────────┐</span>  <span className="text-gray-600">┌──────────┐</span>  <span className="text-gray-600">┌──────────┐</span>       <span className="text-gray-600">│</span><br/>
 <span className="text-gray-600">│</span>  <span className="text-gray-600">│</span> <span className="text-blue-400">Builtins</span> <span className="text-gray-600">│</span>  <span className="text-gray-600">│</span>    <span className="text-blue-400">GC</span>    <span className="text-gray-600">│</span>  <span className="text-gray-600">│</span>  <span className="text-blue-400">Debug</span>   <span className="text-gray-600">│</span>  <span className="text-gray-600">│</span>   <span className="text-blue-400">WASM</span>   <span className="text-gray-600">│</span>       <span className="text-gray-600">│</span><br/>
-<span className="text-gray-600">│</span>  <span className="text-gray-600">│</span>(ES2024)  <span className="text-gray-600">│</span>  <span className="text-gray-600">│</span>(Gen/Inc) <span className="text-gray-600">│</span>  <span className="text-gray-600">│</span>  (CDP)   <span className="text-gray-600">│</span>  <span className="text-gray-600">│</span> (SIMD+)  <span className="text-gray-600">│</span>       <span className="text-gray-600">│</span><br/>
+<span className="text-gray-600">│</span>  <span className="text-gray-600">│</span>(Map, etc)<span className="text-gray-600">│</span>  <span className="text-gray-600">│</span>(Gen/Inc) <span className="text-gray-600">│</span>  <span className="text-gray-600">│</span>(DevTools)<span className="text-gray-600">│</span>  <span className="text-gray-600">│</span> (Not on) <span className="text-gray-600">│</span>       <span className="text-gray-600">│</span><br/>
 <span className="text-gray-600">│</span>  <span className="text-gray-600">└──────────┘</span>  <span className="text-gray-600">└──────────┘</span>  <span className="text-gray-600">└──────────┘</span>  <span className="text-gray-600">└──────────┘</span>       <span className="text-gray-600">│</span><br/>
 <span className="text-gray-600">└─────────────────────────────────────────────────────────────────┘</span>
                 </pre>
@@ -225,7 +236,7 @@ export default function ZepraScriptDoc() {
             </section>
 
             <footer className="pt-12 border-t border-white/5 text-center">
-              <div className="text-sm text-gray-500">ZepraScript v1.0.0 • ZepraBrowser • © 2026 KetiveeAI</div>
+              <div className="text-sm text-gray-500">ZepraScript • Zepra 0.1.0-beta • ZepraBrowser • © 2026 KetiveeAI</div>
             </footer>
           </div>
         </main>

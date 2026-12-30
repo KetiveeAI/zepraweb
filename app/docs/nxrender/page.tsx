@@ -24,7 +24,7 @@ export default function NXRenderDoc() {
               </div>
               <div>
                 <h1 className="font-bold text-lg text-white">NXRender</h1>
-                <span className="text-xs text-gray-500">v0.01 Alpha</span>
+                <span className="text-xs text-gray-500">Zepra 0.1.0-beta</span>
               </div>
             </Link>
           </div>
@@ -63,11 +63,12 @@ export default function NXRenderDoc() {
               <div className="flex items-center gap-3 mt-4">
                 <span className="px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-xs font-medium text-emerald-400 flex items-center gap-2">
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
-                  v0.01 Alpha
+                  Part of Zepra 0.1.0-beta
                 </span>
-                <span className="px-3 py-1 rounded-full bg-blue-500/10 border border-blue-500/20 text-xs font-medium text-blue-400">C++ Migration</span>
+                <span className="px-3 py-1 rounded-full bg-blue-500/10 border border-blue-500/20 text-xs font-medium text-blue-400">C++20</span>
               </div>
               <p className="text-rose-400 mt-4 font-mono text-sm tracking-wide">Deep dive into NXRender internals and subsystems</p>
+              <p className="text-gray-400 mt-4 text-sm">NXRender is the drawing library of Zepra Browser. The beta runs on Linux and draws with OpenGL. There is no Vulkan backend.</p>
             </div>
 
             {/* Architecture ASCII Block */}
@@ -75,17 +76,17 @@ export default function NXRenderDoc() {
               <div className="bg-[#1a1a24]/80 backdrop-blur-xl border border-rose-500/20 rounded-2xl p-6 shadow-[0_0_80px_rgba(244,63,94,0.1)] overflow-x-auto mb-12">
 <pre className="text-xs md:text-sm font-mono leading-relaxed bg-transparent p-0 m-0">
 <span className="text-gray-500">┌─────────────────────────────────────────────────────────┐</span><br/>
-<span className="text-gray-500">│                   USER APPLICATIONS                      │</span><br/>
-<span className="text-gray-500">│  Calculator | Notes | Settings | File Manager | etc.    │</span><br/>
+<span className="text-gray-500">│                      ZEPRA BROWSER                      │</span><br/>
+<span className="text-gray-500">│  Window | Tabs | Toolbar | Menus | Web pages            │</span><br/>
 <span className="text-gray-500">└──────────────────────┬──────────────────────────────────┘</span><br/>
 <span className="text-gray-500">                       │</span><br/>
 <span className="text-gray-500">                       ▼</span><br/>
 <span className="text-rose-400 font-bold">┌─────────────────────────────────────────────────────────┐</span><br/>
-<span className="text-rose-400 font-bold">│                  NXRender API (Public)                   │</span><br/>
-<span className="text-rose-400 font-bold">│  - Window creation                                       │</span><br/>
-<span className="text-rose-400 font-bold">│  - Widget library                                        │</span><br/>
-<span className="text-rose-400 font-bold">│  - Event handling                                        │</span><br/>
-<span className="text-rose-400 font-bold">│  - Layout engine                                         │</span><br/>
+<span className="text-rose-400 font-bold">│                  NXRender API (Public)                  │</span><br/>
+<span className="text-rose-400 font-bold">│  - Window creation                                      │</span><br/>
+<span className="text-rose-400 font-bold">│  - Widget library                                       │</span><br/>
+<span className="text-rose-400 font-bold">│  - Event handling                                       │</span><br/>
+<span className="text-rose-400 font-bold">│  - Widget layout                                        │</span><br/>
 <span className="text-rose-400 font-bold">└──────────────────────┬──────────────────────────────────┘</span><br/>
 <span className="text-gray-500">                       │</span><br/>
 <span className="text-gray-500">       ┌───────────────┴───────────────┐</span><br/>
@@ -103,19 +104,19 @@ export default function NXRenderDoc() {
 <span className="text-gray-500">                       │</span><br/>
 <span className="text-gray-500">                       ▼</span><br/>
 <span className="text-emerald-400">┌─────────────────────────────────────────────────────────┐</span><br/>
-<span className="text-emerald-400">│               GRAPHICS BACKEND (NXGFX)                   │</span><br/>
-<span className="text-emerald-400">│  - GPU acceleration (Vulkan/OpenGL)                      │</span><br/>
-<span className="text-emerald-400">│  - Text rendering (FreeType)                             │</span><br/>
-<span className="text-emerald-400">│  - Image decoding (PNG, JPEG, SVG)                       │</span><br/>
-<span className="text-emerald-400">│  - Primitive drawing (rect, circle, line, path)          │</span><br/>
+<span className="text-emerald-400">│               GRAPHICS BACKEND (NXGFX)                  │</span><br/>
+<span className="text-emerald-400">│  - GPU acceleration (OpenGL)                            │</span><br/>
+<span className="text-emerald-400">│  - Text rendering (FreeType, HarfBuzz)                  │</span><br/>
+<span className="text-emerald-400">│  - Image decoding (PNG, JPEG, GIF, WebP)                │</span><br/>
+<span className="text-emerald-400">│  - Primitive drawing (rect, circle, line, path)         │</span><br/>
 <span className="text-emerald-400">└──────────────────────┬──────────────────────────────────┘</span><br/>
 <span className="text-gray-500">                       │</span><br/>
 <span className="text-gray-500">                       ▼</span><br/>
 <span className="text-gray-400">┌─────────────────────────────────────────────────────────┐</span><br/>
-<span className="text-gray-400">│                  KERNEL DRIVERS                          │</span><br/>
-<span className="text-gray-400">│  - DRM/KMS (display management)                          │</span><br/>
-<span className="text-gray-400">│  - GPU drivers (Intel, AMD, NVIDIA)                      │</span><br/>
-<span className="text-gray-400">│  - Input drivers (mouse, keyboard, touchscreen)          │</span><br/>
+<span className="text-gray-400">│                  SYSTEM (LINUX)                         │</span><br/>
+<span className="text-gray-400">│  - X11 windows with GLX                                 │</span><br/>
+<span className="text-gray-400">│  - OpenGL driver                                        │</span><br/>
+<span className="text-gray-400">│  - Mouse and keyboard events                            │</span><br/>
 <span className="text-gray-400">└─────────────────────────────────────────────────────────┘</span>
 </pre>
               </div>
@@ -125,36 +126,39 @@ export default function NXRenderDoc() {
 <pre className="text-xs md:text-sm font-mono leading-relaxed bg-transparent p-0 m-0 text-rose-100">
 <span className="text-white font-bold">source/nxrender-cpp/</span><br/>
 ├── CMakeLists.txt<br/>
-├── README.md<br/>
-├── <span className="text-rose-400">include/</span>                 <span className="text-gray-500"># Header declarations</span><br/>
-│   ├── <span className="text-indigo-300">core/</span>                <span className="text-gray-500"># Core engine</span><br/>
-│   │   ├── compositor.h     <span className="text-gray-500"># Main compositor</span><br/>
-│   │   ├── surface.h        <span className="text-gray-500"># Drawing surfaces</span><br/>
-│   │   └── layer.h          <span className="text-gray-500"># Layer management</span><br/>
-│   ├── <span className="text-emerald-400">nxgfx/</span>               <span className="text-gray-500"># Graphics backend</span><br/>
-│   │   ├── context.h        <span className="text-gray-500"># Hardware render ctx</span><br/>
-│   │   ├── primitives.h     <span className="text-gray-500"># Draw primitives</span><br/>
-│   │   └── color.h          <span className="text-gray-500"># Color structures</span><br/>
-│   ├── <span className="text-purple-400">widgets/</span>             <span className="text-gray-500"># Widget library</span><br/>
-│   │   ├── widget.h         <span className="text-gray-500"># Base widget class</span><br/>
-│   │   ├── button.h         <span className="text-gray-500"># Buttons</span><br/>
-│   │   └── textfield.h      <span className="text-gray-500"># Text inputs</span><br/>
-│   ├── <span className="text-amber-400">layout/</span>              <span className="text-gray-500"># Layout engine</span><br/>
-│   │   ├── layout.h         <span className="text-gray-500"># Layout traits</span><br/>
-│   │   ├── flexbox.h        <span className="text-gray-500"># Flex logic</span><br/>
-│   │   └── constraints.h    <span className="text-gray-500"># Constraints logic</span><br/>
-│   ├── <span className="text-pink-400">theme/</span>               <span className="text-gray-500"># Theming system</span><br/>
-│   │   └── theme.h          <span className="text-gray-500"># Global theme defs</span><br/>
-│   ├── <span className="text-cyan-400">input/</span>               <span className="text-gray-500"># Input handling</span><br/>
-│   │   ├── events.h         <span className="text-gray-500"># Event payload</span><br/>
-│   │   └── mouse.h          <span className="text-gray-500"># Mouse events</span><br/>
-│   ├── <span className="text-lime-400">animation/</span>           <span className="text-gray-500"># Animations</span><br/>
-│   │   └── animator.h       <span className="text-gray-500"># Engine timing</span><br/>
-│   ├── <span className="text-blue-400">platform/</span>            <span className="text-gray-500"># Native platform hooks</span><br/>
-│   ├── <span className="text-teal-400">web/</span>                 <span className="text-gray-500"># Web View integration</span><br/>
-│   ├── nxrender_cpp.h       <span className="text-gray-500"># Main C++ wrapper include</span><br/>
-│   └── nxrender_c_bridge.h  <span className="text-gray-500"># C interface bridge</span><br/>
-└── <span className="text-rose-400">src/</span>                     <span className="text-gray-500"># C++ source code matching headers structure</span>
+├── <span className="text-indigo-300">core/</span>                   <span className="text-gray-500"># Core engine</span><br/>
+│   ├── compositor.h        <span className="text-gray-500"># Main compositor</span><br/>
+│   ├── surface.h           <span className="text-gray-500"># Drawing surfaces</span><br/>
+│   └── layer_tree_host.h   <span className="text-gray-500"># Layer management</span><br/>
+├── <span className="text-emerald-400">nxgfx/</span>                  <span className="text-gray-500"># Graphics backend</span><br/>
+│   ├── context.h           <span className="text-gray-500"># OpenGL drawing context</span><br/>
+│   ├── primitives.h        <span className="text-gray-500"># Draw primitives</span><br/>
+│   ├── color.h             <span className="text-gray-500"># Color structures</span><br/>
+│   ├── text/               <span className="text-gray-500"># Text shaping and glyphs</span><br/>
+│   ├── canvas2d/           <span className="text-gray-500"># 2D canvas</span><br/>
+│   └── webgl/              <span className="text-gray-500"># WebGL 1 and 2</span><br/>
+├── <span className="text-purple-400">widgets/</span>                <span className="text-gray-500"># Widget library</span><br/>
+│   ├── widget.h            <span className="text-gray-500"># Base widget class</span><br/>
+│   ├── button.h            <span className="text-gray-500"># Buttons</span><br/>
+│   └── textfield.h         <span className="text-gray-500"># Text inputs</span><br/>
+├── <span className="text-amber-400">layout/</span>                 <span className="text-gray-500"># Widget layout</span><br/>
+│   ├── layout.h            <span className="text-gray-500"># Layout traits</span><br/>
+│   ├── flexbox.h           <span className="text-gray-500"># Flex logic</span><br/>
+│   └── constraints.h       <span className="text-gray-500"># Constraints logic</span><br/>
+├── <span className="text-pink-400">theme/</span>                  <span className="text-gray-500"># Theming system</span><br/>
+│   └── theme.h             <span className="text-gray-500"># Global theme defs</span><br/>
+├── <span className="text-cyan-400">input/</span>                  <span className="text-gray-500"># Input handling</span><br/>
+│   ├── events.h            <span className="text-gray-500"># Event payload</span><br/>
+│   └── mouse.h             <span className="text-gray-500"># Mouse events</span><br/>
+├── <span className="text-lime-400">animation/</span>              <span className="text-gray-500"># Animations</span><br/>
+│   └── animator.h          <span className="text-gray-500"># Engine timing</span><br/>
+├── <span className="text-blue-400">platform/</span>               <span className="text-gray-500"># Native platform hooks</span><br/>
+├── <span className="text-teal-400">web/</span>                    <span className="text-gray-500"># Web page support</span><br/>
+├── <span className="text-rose-400">accessibility/</span>          <span className="text-gray-500"># Accessibility tree</span><br/>
+├── <span className="text-orange-400">media/</span>                  <span className="text-gray-500"># Media elements</span><br/>
+├── <span className="text-indigo-300">nxpdf/</span>                  <span className="text-gray-500"># PDF library</span><br/>
+├── nxrender_cpp.h          <span className="text-gray-500"># Main C++ include</span><br/>
+└── nxrender_c_bridge.h     <span className="text-gray-500"># C interface bridge (not built)</span>
 </pre>
               </div>
 
@@ -167,10 +171,10 @@ export default function NXRenderDoc() {
                       <div className="w-8 h-8 rounded-lg bg-blue-500/20 flex items-center justify-center text-blue-400">
                         <Cpu className="w-4 h-4" />
                       </div>
-                      <h3 className="text-xl font-bold text-white">C++ Migration</h3>
+                      <h3 className="text-xl font-bold text-white">Written in C++</h3>
                     </div>
                     <p className="text-gray-400 text-sm leading-relaxed">
-                      NXRender has been successfully ported from Rust to a C++ based architecture (`nxrender-cpp`) to allow for tighter integration with ZepraBrowser's core libraries and NeolyxOS. This migration ensures zero-overhead bindings and unified memory management across the entire browser stack.
+                      NXRender is a C++20 library in `source/nxrender-cpp`. The browser links it directly: it draws the browser's own window and the web pages in it. Page layout is done by webCore, not by NXRender.
                     </p>
                   </div>
 
@@ -179,23 +183,23 @@ export default function NXRenderDoc() {
                       <div className="w-8 h-8 rounded-lg bg-emerald-500/20 flex items-center justify-center text-emerald-400">
                         <Layers className="w-4 h-4" />
                       </div>
-                      <h3 className="text-xl font-bold text-white">Phase 1: Foundation (In Progress)</h3>
+                      <h3 className="text-xl font-bold text-white">In the Beta</h3>
                     </div>
                     <ul className="space-y-3 text-sm text-gray-400">
                       <li className="flex items-center gap-2">
-                        <span className="text-emerald-500">✓</span> Graphics Backend (`nxgfx`) structure established
+                        <span className="text-emerald-500">✓</span> OpenGL graphics backend (`nxgfx`)
                       </li>
                       <li className="flex items-center gap-2">
-                        <span className="text-emerald-500">✓</span> Image Support (PNG/JPEG/WebP decoders)
+                        <span className="text-emerald-500">✓</span> Images: PNG, JPEG, GIF and WebP
                       </li>
                       <li className="flex items-center gap-2">
-                        <span className="text-emerald-500">✓</span> Effects rendering (Gradients, Shadows, Blurs)
+                        <span className="text-emerald-500">✓</span> Effects: gradients, shadows and blurs
                       </li>
                       <li className="flex items-center gap-2">
-                        <span className="text-emerald-500">✓</span> OpenGL ES 3.0 Backend Porting
+                        <span className="text-emerald-500">✓</span> Primitive drawing and text shaping (HarfBuzz)
                       </li>
                       <li className="flex items-center gap-2">
-                        <span className="text-yellow-500">⟳</span> Primitive drawing & Text shaping (WIP)
+                        <span className="text-yellow-500">⟳</span> Native Wayland windows: a stub today, so Zepra uses X11
                       </li>
                     </ul>
                   </div>

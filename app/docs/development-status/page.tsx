@@ -70,86 +70,116 @@ export default function DevelopmentStatusDoc() {
               <div className="prose prose-invert prose-emerald min-w-full max-w-none prose-h2:border-b prose-h2:border-white/10 prose-h2:pb-2 prose-h3:text-emerald-400 prose-a:text-emerald-400 hover:prose-a:text-emerald-300 prose-pre:bg-[#12121a] prose-pre:border prose-pre:border-white/5 prose-pre:rounded-xl">
 
                 <h1>Zepra Browser Development Status</h1>
-                <p><em>Last updated: November 12, 2026</em></p>
+                <p><em>Last updated: December 30, 2026</em></p>
 
                 <h2>🎯 Where Zepra Stands</h2>
-                <p>Zepra is a web browser written from scratch in C++: its own HTML and CSS engine (webCore), its own JavaScript engine (ZepraScript), its own renderer (NXRender) and its own networking stack (NXNet). We measure progress against real sites, comparing every page with Chrome. Two sites are the current targets:</p>
+                <p>Zepra is a web browser written from scratch in C++: its own HTML and CSS engine (webCore), its own JavaScript engine (ZepraScript), its own renderer (NXRender) and its own networking stack (NXNet).</p>
+                <p>The first version, <strong>Zepra Browser 0.1.0-beta</strong>, is due on 1 January 2027 at 00:00 IST. It is for Linux on x86-64 only (Ubuntu 24.04, Debian 13 or newer), as a <code>.deb</code> package and an AppImage. Windows and macOS packages come later.</p>
+                <p>What we measured in December 2026:</p>
                 <ul>
-                  <li><strong>ketivee.com</strong> (Next.js, Tailwind CSS 4, GSAP animations): renders like Chrome. The navigation, hero and animated sections line up with Chrome to within a pixel, and its JavaScript runs with no errors.</li>
-                  <li><strong>YouTube</strong> (a 10.7 MB script, Polymer web components): the app boots and draws the signed-out home page, including the masthead, sidebar guide and content area. Video playback is not supported yet.</li>
+                  <li><strong>Real sites:</strong> on 30 December, 25 pages (24 popular sites and our own new tab page) were loaded three times each. None of the 75 loads crashed, and 19 of the 25 opened and could be read.</li>
+                  <li><strong>JavaScript standard:</strong> 41,309 of 46,832 test262 tests pass (88.2%), with no crashes or timeouts.</li>
+                  <li><strong>Rendering next to Chrome:</strong> 109 of 120 comparison cases match.</li>
+                  <li><strong>Our own tests:</strong> all 1,613 tests that ran pass. Two more need the live network and are turned off.</li>
+                  <li><strong>Memory:</strong> on 30 December a new tab used 160 MB. Ten open sites used 945 and 1,000 MB in two runs with background tabs unloaded, and 2.2 GB with all of them loaded. That is more than we want: our goal for ten sites is 550 MB.</li>
                 </ul>
 
-                <h2>✅ Recently Landed (November 2026)</h2>
+                <h2>✅ Landed Since 12 November 2026</h2>
 
                 <h3>CSS and Layout</h3>
                 <ul>
-                  <li>Selector specificity follows the spec: the strongest selector in a list wins, and unknown selectors match nothing.</li>
-                  <li>Cascade layers (<code>@layer</code>), <code>calc()</code>/<code>min()</code>/<code>max()</code>/<code>clamp()</code>, logical properties and <code>color-mix()</code>.</li>
-                  <li><code>line-height</code> drives line boxes; inline spacing follows the source&apos;s white space.</li>
-                  <li>Flexbox fixes: minimum heights of column items, items that don&apos;t shrink, sizing of images in flex containers.</li>
-                  <li>CSS transforms are painted and hit-tested; CSS animations and transitions play over time; <code>backdrop-filter: blur()</code>.</li>
-                  <li>Opacity and transform changes repaint without restyling the page.</li>
+                  <li>CSS Grid track sizing and placement, named lines and implicit tracks.</li>
+                  <li>Lines, floats, margin collapsing, justified text, ellipses and line clamping. Table captions are placed as CSS says.</li>
+                  <li>Text in many scripts through HarfBuzz shaping and fallback fonts, right-to-left lines, and variable fonts.</li>
+                  <li>3D transforms with depth, <code>clip-path</code>, masks, filters and blend modes.</li>
+                  <li>Container queries, responsive images, and <code>media</code> attributes on stylesheets.</li>
+                  <li>Style changes restyle only the elements they can affect.</li>
                 </ul>
 
-                <h3>DOM and Web Components</h3>
+                <h3>Pages and Web APIs</h3>
                 <ul>
-                  <li>Custom elements with lifecycle callbacks and upgrades.</li>
-                  <li>Shadow DOM with slots, scoped styles and <code>:host</code>.</li>
-                  <li>Real <code>&lt;template&gt;</code> contents and the SVG element interfaces.</li>
-                  <li>Scripts inserted by other scripts run, with <code>load</code>/<code>error</code> events and <code>document.currentScript</code>.</li>
-                  <li><code>fetch</code> with <code>Request</code>/<code>Response</code>, <code>ReadableStream</code>, <code>URL</code>, <code>MessageChannel</code>, and IntersectionObserver/ResizeObserver callbacks that fire.</li>
+                  <li>HTML is parsed a piece at a time, so scripts see only the page above them. <code>document.write</code> works.</li>
+                  <li>Iframes load, paint and run their own scripts, with <code>sandbox</code> and cross-origin checks.</li>
+                  <li>WebSocket, EventSource, IndexedDB, <code>crypto.subtle</code>, BroadcastChannel, Web Locks, CompressionStream and dedicated workers.</li>
+                  <li>WebGL 1 and 2. Pages built with three.js, Babylon.js and PixiJS were compared with Chrome.</li>
                 </ul>
 
                 <h3>ZepraScript (JavaScript Engine)</h3>
                 <ul>
-                  <li>Class private fields and methods (<code>#x</code>), static blocks, numeric separators, Unicode identifiers.</li>
-                  <li>Strings follow JavaScript&apos;s UTF-16 rules, with a fast path for ASCII text.</li>
-                  <li>Regular expression engine fixes: alternation, repeat counts, lookahead and lookbehind, Unicode, named groups.</li>
-                  <li>Rewritten <code>Date</code> and <code>JSON</code>; <code>Intl</code> installed; working <code>Proxy</code> traps.</li>
-                  <li>No more size limits on very large functions (needed for YouTube&apos;s main module).</li>
-                  <li>Memory on YouTube dropped from 4.1 GB to about 1.3 GB.</li>
+                  <li>ES modules, <code>import()</code>, top-level <code>await</code>, BigInt, async generators and <code>for await</code>.</li>
+                  <li>Typed arrays, a new regular expression engine, and <code>Intl</code> with Indian digit grouping.</li>
+                  <li>A new garbage collector with young and old generations. Large collections mark in small steps.</li>
+                  <li>Functions are compiled on their first call, and code that is no longer used is dropped.</li>
                 </ul>
 
-                <h3>Loading and Performance</h3>
+                <h3>Audio and Video</h3>
                 <ul>
-                  <li>Pages load without freezing the window: resources download in parallel, and scripts run in small slices between frames.</li>
-                  <li>First paint as soon as the CSS arrives: about 2 s on ketivee.com and about 2.5 s on YouTube (previously 10 to 34 s).</li>
-                  <li>Stylesheets added after load are applied; web fonts load in the background.</li>
+                  <li><code>&lt;video&gt;</code> and <code>&lt;audio&gt;</code> play, with Zepra&apos;s own controls. Media Source streaming works.</li>
+                  <li>PCM, FLAC, MP3 and Vorbis need nothing extra. H.264, HEVC, AAC, AV1, VP8, VP9 and Opus need FFmpeg on the computer.</li>
+                  <li>Picture-in-picture in its own window, also when the page asks for it.</li>
                 </ul>
 
-                <h2>🚧 In Review</h2>
+                <h3>Browser Features</h3>
                 <ul>
-                  <li>Incremental HTML parsing, so scripts see only the page above them, plus <code>document.write</code>.</li>
-                  <li><code>media</code> attributes on stylesheets.</li>
-                  <li>Targeted restyles that recompute only the elements a change can affect.</li>
-                  <li><code>getComputedStyle</code> returning resolved values (pixel lengths, used sizes), as other browsers do.</li>
+                  <li>Bookmarks, history, downloads, session restore, crash recovery, find in page, page zoom and full screen.</li>
+                  <li>Tabs that are idle for 10 minutes are unloaded to free memory. Tabs with text you typed are kept.</li>
+                  <li>Ketivee sign-in, plus Local and Guest accounts with separate folders. Guest is not private browsing: its data stays until you erase it.</li>
+                  <li>Zepra packs: themes, block rules and site styles. Packs run no code.</li>
+                  <li>Developer tools: breakpoints, stepping, call stack and variables in Sources, plus Network, Media and Storage panels.</li>
                 </ul>
 
-                <h2>📋 Next Steps</h2>
+                <h3>Safety and Loading</h3>
+                <ul>
+                  <li>CORS, HSTS and mixed-content rules, and the cookie rules <code>SameSite</code>, <code>HttpOnly</code> and <code>Secure</code>.</li>
+                  <li>Cookies with an expiry date are saved, so a sign-in can last after you close Zepra. The cookie file is not encrypted; only your Linux user can read it.</li>
+                  <li>An HTTP cache in memory and on disk.</li>
+                  <li>On seven heavy sites the longest freeze while loading is now about 0.6 to 1.5 seconds. Flipkart still freezes for almost 3 seconds.</li>
+                </ul>
+
+                <h2>🚧 Known Limits</h2>
+                <ul>
+                  <li><strong>No process isolation:</strong> pages are not isolated from each other in separate processes yet, and there is no sandbox around them. Nobody outside the project has audited Zepra. Keep another browser for banking, health and work accounts.</li>
+                  <li><strong>Sites that refuse Zepra:</strong> Google Search, Stack Overflow and DuckDuckGo show bot checks. Amazon.in sometimes does. IRCTC did not respond.</li>
+                  <li><strong>YouTube:</strong> videos stopped after about a minute when we tested on 22 December.</li>
+                  <li><strong>Sign-in:</strong> signing in to Google and Microsoft accounts has not been tested.</li>
+                  <li><strong>No JIT:</strong> the source has JIT code, but nothing turns it on. Scripts run in the bytecode interpreter.</li>
+                  <li><strong>Missing for pages:</strong> WebAssembly, WebGPU, service workers, Web Audio, WebRTC, camera and microphone. Requests for notifications and location are always refused.</li>
+                  <li><strong>Network:</strong> HTTP/1.1 only, no HTTP/2 or HTTP/3. Content Security Policy is applied only in part.</li>
+                  <li><strong>CSS:</strong> no subgrid, masonry or SVG filter references.</li>
+                  <li><strong>Browser:</strong> no Chrome extensions, sync, private windows, saved website passwords or protected (DRM) video.</li>
+                </ul>
+
+                <h2>📋 Next Steps After 0.1.0</h2>
+                <p>This is the plan, not a promise. It has no dates yet.</p>
                 <ol>
-                  <li><strong>YouTube styling and video:</strong> close the remaining layout differences, then media playback.</li>
-                  <li><strong>JavaScript engine:</strong> a new garbage collector (in progress), BigInt, dynamic <code>import()</code>, and compiling large scripts off the main thread.</li>
-                  <li><strong>Text and fonts:</strong> <code>@font-face</code> <code>local()</code> and <code>size-adjust</code>, the <code>font</code> shorthand, and closer line heights.</li>
-                  <li><strong>More sites:</strong> extend the Chrome comparison to more real-world pages.</li>
+                  <li><strong>0.2.0-beta, use web apps:</strong> more of the missing web APIs, pages in a sandboxed process, signed updates, a Windows package, and checks on 100 sites.</li>
+                  <li><strong>0.3.0-beta, use it every day:</strong> a password manager and import, screen reader support, service workers, and a macOS package.</li>
+                  <li><strong>1.0, stable:</strong> four weeks of beta use with no open crash or security bug, checks on 200 sites, and a security review by people outside the project.</li>
                 </ol>
 
                 <h2>🛠️ Building</h2>
-                <p>Zepra builds with CMake and Ninja and a C++17 compiler. On Linux:</p>
-<pre><code className="language-bash">git clone --recursive https://github.com/KetiveeAI/zepra
-cd zepra
-cmake -S . -B build-linux -G Ninja -DCMAKE_BUILD_TYPE=Release -DUSE_NXRENDER=ON
-ninja -C build-linux
-./build-linux/bin/zepra_browser https://www.ketivee.com
-</code></pre>
+                <p>Zepra builds with CMake, Ninja and a C++20 compiler. Install the packages listed in <Link href="/docs/requirements">Requirements</Link> first. On Linux:</p>
+<pre><code className="language-bash">{`git clone --recursive https://github.com/ketiveezepra/Zepra.git
+cd Zepra
+./build.sh release
+./build_ninja/bin/zepra_browser https://en.wikipedia.org
+`}</code></pre>
+                <p><code>./build.sh</code> without <code>release</code> makes a Debug build. <code>./build.sh --help</code> lists every option.</p>
 
                 <h2>🧪 Testing</h2>
-                <p>Every change is checked against 28 test suites with over 1,300 tests: layout, computed styles, DOM bindings, CSS imports and media queries, the page loader, networking, crypto, rendering, and ZepraScript&apos;s own 520+ unit tests. Run them all after building:</p>
-<pre><code className="language-bash">{`for t in build-linux/bin/*_tests build-linux/bin/zeprascript-unit-tests; do "$t"; done
+                <p>Build and run the whole test suite, or run it again on a finished build:</p>
+<pre><code className="language-bash">{`./build.sh --test
+ctest --test-dir build_ninja --output-on-failure
 `}</code></pre>
-                <p>Rendering changes are also compared screenshot by screenshot against Chrome on the target sites.</p>
+                <p>Three more tools measure the engine and the browser. They need a finished build. The last two also need Xvfb and Python with Pillow, and <code>compare.py</code> needs Chrome or Chromium:</p>
+<pre><code className="language-bash">{`source/zepraScript/tools/test262/run.sh   # the JavaScript standard's own tests
+tools/render-compat/compare.py            # layout and paint next to Chrome
+tools/beta-sweep/run.sh --runs 1          # the 25 beta sites
+`}</code></pre>
+                <p>See <Link href="/docs/test">Testing Infrastructure</Link> for what each part covers.</p>
 
                 <h2>🤝 Contributing</h2>
-                <p>The codebase is open on GitHub. The best way to help is to find a page Zepra renders differently from Chrome, reduce it to a small test page, and open an issue or a pull request with the fix.</p>
+                <p>The code is on <a href="https://github.com/ketiveezepra/Zepra">GitHub</a>. The best way to help is to find a page Zepra renders differently from Chrome, reduce it to a small test page, and open an issue or a pull request with the fix.</p>
 
               </div>
           </div>

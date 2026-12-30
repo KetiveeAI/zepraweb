@@ -57,8 +57,19 @@ export default function WebCoreDoc() {
               <h1 className="text-6xl md:text-7xl font-extrabold mb-6">
                 <span className="bg-gradient-to-br from-blue-500 via-cyan-500 to-emerald-500 bg-clip-text text-transparent">webCore Subsystem</span>
               </h1>
-              <p className="text-xl text-gray-400 max-w-2xl mx-auto mb-10">The heart of ZepraBrowser's rendering logic. Handles HTML parsing, DOM tree construction, CSS calculations, box models, and render trees.</p>
+              <p className="text-xl text-gray-400 max-w-2xl mx-auto mb-10">The heart of ZepraBrowser's rendering logic. Handles HTML parsing, DOM tree construction, CSS calculations, layout, and the Web APIs that scripts use.</p>
             </header>
+
+            {/* Status of the beta */}
+            <div className="bg-[#1a1a24]/80 backdrop-blur-xl border border-blue-500/20 rounded-2xl p-6 mb-16">
+              <h2 className="text-lg font-semibold mb-2 text-white">In Zepra 0.1.0-beta</h2>
+              <ul className="list-disc pl-5 space-y-2 text-gray-400 text-sm">
+                <li>Layout: flexbox, grid, tables, custom properties, media queries, and web and variable fonts.</li>
+                <li>Effects: 3D transforms, clip-path, masks, filters, blend modes, transitions and animations.</li>
+                <li>109 of the project&apos;s 120 page-comparison cases match Chrome (December 2026).</li>
+                <li>Not supported yet: subgrid, masonry layout, and CSS filters that point to an SVG filter.</li>
+              </ul>
+            </div>
 
             {/* Pipeline Architecture ASCII */}
             <section id="pipeline" className="mb-24">
@@ -79,7 +90,7 @@ export default function WebCoreDoc() {
 <span className="text-gray-600">┌────────────────────────────────────────────┐</span><br/>
 <span className="text-gray-600">│</span>              <span className="text-rose-400 font-bold">Style Attachment</span>              <span className="text-gray-600">│</span><br/>
 <span className="text-gray-600">└──────────────────────┬─────────────────────┘</span><br/>
-                       <span className="text-gray-600">│</span> <span className="text-gray-500">(Render Tree)</span><br/>
+                       <span className="text-gray-600">│</span> <span className="text-gray-500">(Styled DOM)</span><br/>
                        <span className="text-gray-600">▼</span><br/>
 <span className="text-gray-600">┌────────────────────────────────────────────┐</span><br/>
 <span className="text-gray-600">│</span>               <span className="text-purple-400 font-bold">Layout Engine</span>                <span className="text-gray-600">│</span><br/>
@@ -89,9 +100,9 @@ export default function WebCoreDoc() {
 <span className="text-gray-600">┌────────────────────────────────────────────┐</span><br/>
 <span className="text-gray-600">│</span>             <span className="text-fuchsia-400 font-bold">Paint / Compositing</span>            <span className="text-gray-600">│</span><br/>
 <span className="text-gray-600">└──────────────────────┬─────────────────────┘</span><br/>
-                       <span className="text-gray-600">│</span> <span className="text-gray-500">(Display Lists)</span><br/>
+                       <span className="text-gray-600">│</span> <span className="text-gray-500">(Draw Calls)</span><br/>
                        <span className="text-gray-600">▼</span><br/>
-<span className="text-amber-400 font-bold">Handed over to NXRender via WebGPU/C++ interface</span>
+<span className="text-amber-400 font-bold">Handed over to NXRender (C++), which draws with OpenGL</span>
                 </pre>
               </div>
             </section>
@@ -108,27 +119,27 @@ export default function WebCoreDoc() {
                 <div className="bg-[#1a1a24]/80 backdrop-blur-xl border border-emerald-500/10 rounded-2xl p-6 hover:-translate-y-2 hover:border-emerald-500/50 hover:shadow-[0_20px_40px_rgba(0,0,0,0.4)] transition-all duration-300 group">
                   <FileJson className="w-8 h-8 text-emerald-400 mb-4 group-hover:scale-110 transition-transform" />
                   <h3 className="text-lg font-semibold mb-2 text-white">html/</h3>
-                  <p className="text-gray-400 text-sm">HTML5 Tokenizer, Tree Builder, and specification-compliant state machines.</p>
+                  <p className="text-gray-400 text-sm">HTML tokenizer, tree builder and the classes of the HTML elements.</p>
                 </div>
                 <div className="bg-[#1a1a24]/80 backdrop-blur-xl border border-rose-500/10 rounded-2xl p-6 hover:-translate-y-2 hover:border-rose-500/50 hover:shadow-[0_20px_40px_rgba(0,0,0,0.4)] transition-all duration-300 group">
                   <Palette className="w-8 h-8 text-rose-400 mb-4 group-hover:scale-110 transition-transform" />
                   <h3 className="text-lg font-semibold mb-2 text-white">css/</h3>
-                  <p className="text-gray-400 text-sm">CSS parsing, specificity scoring, and cascading styles computation logic.</p>
+                  <p className="text-gray-400 text-sm">CSS parsing, selector matching, the cascade, media queries and animations.</p>
                 </div>
                 <div className="bg-[#1a1a24]/80 backdrop-blur-xl border border-purple-500/10 rounded-2xl p-6 hover:-translate-y-2 hover:border-purple-500/50 hover:shadow-[0_20px_40px_rgba(0,0,0,0.4)] transition-all duration-300 group">
                   <LayoutTemplate className="w-8 h-8 text-purple-400 mb-4 group-hover:scale-110 transition-transform" />
-                  <h3 className="text-lg font-semibold mb-2 text-white">layout/</h3>
-                  <p className="text-gray-400 text-sm">Block, Inline, Flex, and Grid layout constraint definitions mapping DOM to screen coordinates.</p>
+                  <h3 className="text-lg font-semibold mb-2 text-white">browser/</h3>
+                  <p className="text-gray-400 text-sm">Block, inline, flex, grid and table layout, and the painting of borders, shadows, gradients and SVG.</p>
                 </div>
                 <div className="bg-[#1a1a24]/80 backdrop-blur-xl border border-fuchsia-500/10 rounded-2xl p-6 hover:-translate-y-2 hover:border-fuchsia-500/50 hover:shadow-[0_20px_40px_rgba(0,0,0,0.4)] transition-all duration-300 group">
                   <Monitor className="w-8 h-8 text-fuchsia-400 mb-4 group-hover:scale-110 transition-transform" />
-                  <h3 className="text-lg font-semibold mb-2 text-white">render/</h3>
-                  <p className="text-gray-400 text-sm">Render tree instantiation and invalidation paths.</p>
+                  <h3 className="text-lg font-semibold mb-2 text-white">rendering/</h3>
+                  <p className="text-gray-400 text-sm">Fonts: loading web fonts, WOFF2 decoding and the settings of variable fonts.</p>
                 </div>
                 <div className="bg-[#1a1a24]/80 backdrop-blur-xl border border-amber-500/10 rounded-2xl p-6 hover:-translate-y-2 hover:border-amber-500/50 hover:shadow-[0_20px_40px_rgba(0,0,0,0.4)] transition-all duration-300 group">
                   <Paintbrush className="w-8 h-8 text-amber-400 mb-4 group-hover:scale-110 transition-transform" />
-                  <h3 className="text-lg font-semibold mb-2 text-white">paint/</h3>
-                  <p className="text-gray-400 text-sm">Graphics context recording traversing z-index stacking context hierarchies.</p>
+                  <h3 className="text-lg font-semibold mb-2 text-white">scripting/</h3>
+                  <p className="text-gray-400 text-sm">The Web APIs that JavaScript sees: DOM, fetch, canvas, WebGL, storage, workers and media.</p>
                 </div>
               </div>
             </section>

@@ -79,9 +79,7 @@ export default function DocsPage() {
       colorClass: "hover:border-amber-500/50 hover:shadow-[0_0_30px_rgba(245,158,11,0.1)]",
       links: [
         { label: "Security Model", href: "/docs/security" },
-        { label: "TLS/SSL Encryption", href: "/docs/tls-ssl-documentation" },
-        { label: "Web API Privacy Policy", href: "/docs/zepra-web-api-policy" },
-        { label: "Ketivee OSS License", href: "/docs/ketivee-public-license" },
+        { label: "Ketivee OSS License", href: "/license" },
       ]
     }
   ];
@@ -101,7 +99,7 @@ export default function DocsPage() {
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
               <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
             </span>
-            v0.01 Alpha
+            v0.1.0-beta, due 1 January 2027
           </div>
         </div>
         <h1 className="text-5xl md:text-7xl font-extrabold tracking-tight mb-8 bg-clip-text text-transparent bg-gradient-to-br from-white via-white to-white/40">
@@ -156,7 +154,7 @@ export default function DocsPage() {
           <Terminal size={48} className="mx-auto text-blue-400 mb-6" />
           <h3 className="text-3xl font-bold text-white mb-4">Core Principles and Setup</h3>
           <p className="text-lg text-zinc-400 max-w-2xl mx-auto mb-8 font-light leading-relaxed">
-            Ensure you have read the architecture specifications before submitting patches via GitHub. We strictly follow a capability-driven memory model.
+            Ensure you have read the architecture specifications before submitting patches via GitHub. Some pages describe designs that are not in the browser yet; Development Status lists what works today.
           </p>
           <Link 
             href="/docs/guide" 

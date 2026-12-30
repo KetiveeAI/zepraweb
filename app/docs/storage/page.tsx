@@ -57,7 +57,7 @@ export default function StorageDoc() {
               <h1 className="text-6xl md:text-7xl font-extrabold mb-6">
                 <span className="bg-gradient-to-br from-sky-500 via-purple-500 to-fuchsia-500 bg-clip-text text-transparent">Storage Subsystem</span>
               </h1>
-              <p className="text-xl text-gray-400 max-w-2xl mx-auto mb-10">Persistent data management layer for cookies, LocalStorage, SessionStorage, IndexedDB, and the unified HTTP cache.</p>
+              <p className="text-xl text-gray-400 max-w-2xl mx-auto mb-10">Where Zepra keeps cookies, LocalStorage, SessionStorage, IndexedDB and the HTTP cache. All of it is kept on your computer.</p>
             </header>
 
             {/* Features */}
@@ -67,32 +67,32 @@ export default function StorageDoc() {
                 <div className="bg-[#1a1a24]/80 backdrop-blur-xl border border-sky-500/10 rounded-2xl p-6 hover:-translate-y-2 hover:border-sky-500/50 hover:shadow-[0_20px_40px_rgba(0,0,0,0.4)] transition-all duration-300 group">
                   <Database className="w-8 h-8 text-sky-500 mb-4 group-hover:scale-110 transition-transform" />
                   <h3 className="text-lg font-semibold mb-2 text-white">IndexedDB Implementation</h3>
-                  <p className="text-gray-400 text-sm">Full implementation of the async transactional object store database API using SQLite under the hood.</p>
+                  <p className="text-gray-400 text-sm">Object stores, indexes and transactions, kept on disk with one file per origin. It works in pages, but not in workers yet. Blob and File values cannot be stored.</p>
                 </div>
                 <div className="bg-[#1a1a24]/80 backdrop-blur-xl border border-fuchsia-500/10 rounded-2xl p-6 hover:-translate-y-2 hover:border-fuchsia-500/50 hover:shadow-[0_20px_40px_rgba(0,0,0,0.4)] transition-all duration-300 group">
                   <Server className="w-8 h-8 text-fuchsia-400 mb-4 group-hover:scale-110 transition-transform" />
                   <h3 className="text-lg font-semibold mb-2 text-white">Key-Value Stores</h3>
-                  <p className="text-gray-400 text-sm">Sync and async key-value mappings managing LocalStorage and SessionStorage across origins.</p>
+                  <p className="text-gray-400 text-sm">LocalStorage is saved on disk, one file per origin. SessionStorage stays in memory and belongs to its tab.</p>
                 </div>
                 <div className="bg-[#1a1a24]/80 backdrop-blur-xl border border-amber-500/10 rounded-2xl p-6 hover:-translate-y-2 hover:border-amber-500/50 hover:shadow-[0_20px_40px_rgba(0,0,0,0.4)] transition-all duration-300 group">
                   <Cookie className="w-8 h-8 text-amber-400 mb-4 group-hover:scale-110 transition-transform" />
                   <h3 className="text-lg font-semibold mb-2 text-white">Cookie Jar</h3>
-                  <p className="text-gray-400 text-sm">RFC6265 compliant cookie management handling SameSite policies, HTTPOnly flags, and secure traits.</p>
+                  <p className="text-gray-400 text-sm">SameSite, HttpOnly and Secure are enforced. Cookies with an expiry date are saved on disk. Session cookies are dropped when Zepra closes.</p>
                 </div>
                 <div className="bg-[#1a1a24]/80 backdrop-blur-xl border border-cyan-500/10 rounded-2xl p-6 hover:-translate-y-2 hover:border-cyan-500/50 hover:shadow-[0_20px_40px_rgba(0,0,0,0.4)] transition-all duration-300 group">
                   <HardDrive className="w-8 h-8 text-cyan-400 mb-4 group-hover:scale-110 transition-transform" />
                   <h3 className="text-lg font-semibold mb-2 text-white">Disk Cache</h3>
-                  <p className="text-gray-400 text-sm">LRU-based HTTP resource caching to filesystem mapping, reducing bandwidth and improving load times.</p>
+                  <p className="text-gray-400 text-sm">HTTP answers are kept for reuse: up to 64 MB in memory and 256 MB on disk. Private answers are never written to disk.</p>
                 </div>
                 <div className="bg-[#1a1a24]/80 backdrop-blur-xl border border-rose-500/10 rounded-2xl p-6 hover:-translate-y-2 hover:border-rose-500/50 hover:shadow-[0_20px_40px_rgba(0,0,0,0.4)] transition-all duration-300 group">
                   <Lock className="w-8 h-8 text-rose-400 mb-4 group-hover:scale-110 transition-transform" />
                   <h3 className="text-lg font-semibold mb-2 text-white">Quota Management</h3>
-                  <p className="text-gray-400 text-sm">Granular storage limits enforced per origin to prevent abuse (e.g., persistent vs temporary limits).</p>
+                  <p className="text-gray-400 text-sm">Each origin may keep 5 MB in LocalStorage, 5 MB in SessionStorage and 512 MB in IndexedDB.</p>
                 </div>
                 <div className="bg-[#1a1a24]/80 backdrop-blur-xl border border-emerald-500/10 rounded-2xl p-6 hover:-translate-y-2 hover:border-emerald-500/50 hover:shadow-[0_20px_40px_rgba(0,0,0,0.4)] transition-all duration-300 group">
                   <ShieldAlert className="w-8 h-8 text-emerald-400 mb-4 group-hover:scale-110 transition-transform" />
-                  <h3 className="text-lg font-semibold mb-2 text-white">Incognito Volatility</h3>
-                  <p className="text-gray-400 text-sm">In-memory overrides for all storage classes during private browsing mode; securely wiped on exit.</p>
+                  <h3 className="text-lg font-semibold mb-2 text-white">No Private Windows Yet</h3>
+                  <p className="text-gray-400 text-sm">The beta has no private browsing. A Guest account keeps its data in a separate folder, but that data stays until you erase it.</p>
                 </div>
               </div>
             </section>
@@ -107,25 +107,30 @@ export default function StorageDoc() {
                 <pre className="text-xs md:text-sm font-mono text-gray-400 bg-transparent p-0 m-0 leading-relaxed">
 <span className="text-gray-600">┌────────────────────────────────────────────────────────┐</span><br/>
 <span className="text-gray-600">│</span>                  <span className="text-sky-500 font-bold">User Profile Directory</span>                <span className="text-gray-600">│</span><br/>
-<span className="text-gray-600">│</span> <span className="text-gray-500">~/.config/zeprabrowser/Default/</span>                        <span className="text-gray-600">│</span><br/>
+<span className="text-gray-600">│</span> <span className="text-gray-500">~/.config/zepra/</span>                                       <span className="text-gray-600">│</span><br/>
 <span className="text-gray-600">└───────────────────────────┬────────────────────────────┘</span><br/>
                             <span className="text-gray-600">│</span><br/>
 <span className="text-gray-600">┌───────────────────────────▼────────────────────────────┐</span><br/>
-<span className="text-gray-600">│</span> <span className="text-emerald-400 font-bold">Cookies (SQLite)</span>                                       <span className="text-gray-600">│</span><br/>
-<span className="text-gray-600">│</span>   <span className="text-gray-500">├─ host_key, name, value, path, expires_utc, secure</span>  <span className="text-gray-600">│</span><br/>
+<span className="text-gray-600">│</span> <span className="text-emerald-400 font-bold">Cookies (text file)</span>                                    <span className="text-gray-600">│</span><br/>
+<span className="text-gray-600">│</span>   <span className="text-gray-500">├─ cookies.txt (only cookies with an expiry date)</span>    <span className="text-gray-600">│</span><br/>
+<span className="text-gray-600">│</span>   <span className="text-gray-500">├─ hsts.txt (sites that must use HTTPS)</span>              <span className="text-gray-600">│</span><br/>
 <span className="text-gray-600">│</span>                                                        <span className="text-gray-600">│</span><br/>
-<span className="text-gray-600">│</span> <span className="text-fuchsia-400 font-bold">Local Storage (LevelDB)</span>                                <span className="text-gray-600">│</span><br/>
-<span className="text-gray-600">│</span>   <span className="text-gray-500">├─ partitioned by: https://example.com/</span>              <span className="text-gray-600">│</span><br/>
+<span className="text-gray-600">│</span> <span className="text-fuchsia-400 font-bold">Local Storage (one file per origin)</span>                    <span className="text-gray-600">│</span><br/>
+<span className="text-gray-600">│</span>   <span className="text-gray-500">├─ localStorage/https%3A%2F%2Fexample.com</span>            <span className="text-gray-600">│</span><br/>
+<span className="text-gray-600">│</span>   <span className="text-gray-500">│      .localstorage</span>                                 <span className="text-gray-600">│</span><br/>
 <span className="text-gray-600">│</span>                                                        <span className="text-gray-600">│</span><br/>
-<span className="text-gray-600">│</span> <span className="text-cyan-400 font-bold">IndexedDB (SQLite/LevelDB hybrid)</span>                      <span className="text-gray-600">│</span><br/>
-<span className="text-gray-600">│</span>   <span className="text-gray-500">├─ /IndexedDB/https_example.com_0.indexeddb/</span>         <span className="text-gray-600">│</span><br/>
+<span className="text-gray-600">│</span> <span className="text-cyan-400 font-bold">IndexedDB (one file per origin)</span>                        <span className="text-gray-600">│</span><br/>
+<span className="text-gray-600">│</span>   <span className="text-gray-500">├─ IndexedDB/https%3A%2F%2Fexample.com.indexeddb</span>     <span className="text-gray-600">│</span><br/>
 <span className="text-gray-600">│</span>                                                        <span className="text-gray-600">│</span><br/>
-<span className="text-gray-600">│</span> <span className="text-amber-400 font-bold">Cache (Custom Block Format)</span>                            <span className="text-gray-600">│</span><br/>
-<span className="text-gray-600">│</span>   <span className="text-gray-500">├─ /Cache/Cache_Data/index</span>                           <span className="text-gray-600">│</span><br/>
-<span className="text-gray-600">│</span>   <span className="text-gray-500">├─ /Cache/Cache_Data/data_0, data_1 (Block files)</span>    <span className="text-gray-600">│</span><br/>
+<span className="text-gray-600">│</span> <span className="text-amber-400 font-bold">HTTP Cache (one file per entry)</span>                        <span className="text-gray-600">│</span><br/>
+<span className="text-gray-600">│</span>   <span className="text-gray-500">├─ cache/http/</span>                                       <span className="text-gray-600">│</span><br/>
+<span className="text-gray-600">│</span>                                                        <span className="text-gray-600">│</span><br/>
+<span className="text-gray-600">│</span> <span className="text-purple-400 font-bold">Browser Data</span>                                           <span className="text-gray-600">│</span><br/>
+<span className="text-gray-600">│</span>   <span className="text-gray-500">├─ history.tsv, bookmarks.tsv, session.tsv</span>           <span className="text-gray-600">│</span><br/>
 <span className="text-gray-600">└────────────────────────────────────────────────────────┘</span>
                 </pre>
               </div>
+              <p className="text-gray-400 text-sm mt-6">These files are not encrypted. On Linux, the cookie file can be read only by your own user account. Local accounts and Guest have folders of their own.</p>
             </section>
           </div>
 

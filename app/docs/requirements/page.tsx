@@ -68,87 +68,103 @@ export default function RequirementsDoc() {
               <div className="prose prose-invert prose-emerald min-w-full max-w-none prose-h2:border-b prose-h2:border-white/10 prose-h2:pb-2 prose-h3:text-emerald-400 prose-a:text-emerald-400 hover:prose-a:text-emerald-300 prose-pre:bg-[#12121a] prose-pre:border prose-pre:border-white/5 prose-pre:rounded-xl">
 
                   <h2>Hardware Requirements</h2>
-                  <p>ZepraBrowser is designed to be lean and performant, targeting NeolyxOS and generic Linux environments. However, compiling the browser engine (ZepraScript, WebCore, and NXRender-cpp) from source requires slightly more resources than just running it.</p>
+                  <p>Zepra Browser 0.1.0-beta is due on 1 January 2027 for Linux on x86-64 only. Windows and macOS packages come later, and the browser does not run on NeolyxOS yet. Building Zepra from source needs more than running it.</p>
                   
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-6 my-8 not-prose">
                       <div className="p-6 rounded-2xl bg-white/[0.02] border border-white/5">
-                          <h3 className="text-lg font-bold text-white mb-2 flex items-center gap-2"><Cpu className="w-5 h-5 text-emerald-400" /> Minimum (Runtime)</h3>
+                          <h3 className="text-lg font-bold text-white mb-2 flex items-center gap-2"><Cpu className="w-5 h-5 text-emerald-400" /> To Run Zepra</h3>
                           <ul className="space-y-2 text-sm text-gray-400">
-                              <li><strong className="text-gray-300">CPU:</strong> 1.0 GHz dual-core processor</li>
-                              <li><strong className="text-gray-300">RAM:</strong> 1 GB (2 GB recommended)</li>
-                              <li><strong className="text-gray-300">Storage:</strong> 250 MB free disk space</li>
-                              <li><strong className="text-gray-300">GPU:</strong> OpenGL 3.3 compatible</li>
-                              <li><strong className="text-gray-300">OS:</strong> Linux (X11/Wayland), NeolyxOS</li>
+                              <li><strong className="text-gray-300">System:</strong> Ubuntu 24.04, Debian 13 or newer</li>
+                              <li><strong className="text-gray-300">CPU:</strong> x86-64</li>
+                              <li><strong className="text-gray-300">RAM:</strong> 4 GB</li>
+                              <li><strong className="text-gray-300">GPU:</strong> OpenGL 2.0</li>
+                              <li><strong className="text-gray-300">Video:</strong> FFmpeg for H.264, HEVC, AAC, AV1, VP8, VP9 and Opus</li>
                           </ul>
                       </div>
                       <div className="p-6 rounded-2xl border border-emerald-500/20 bg-emerald-500/[0.02] shadow-[0_0_30px_rgba(16,185,129,0.05)]">
-                          <h3 className="text-lg font-bold text-white mb-2 flex items-center gap-2"><Cpu className="w-5 h-5 text-emerald-400" /> Recommended (Compilation)</h3>
+                          <h3 className="text-lg font-bold text-white mb-2 flex items-center gap-2"><Cpu className="w-5 h-5 text-emerald-400" /> To Build Zepra</h3>
                           <ul className="space-y-2 text-sm text-gray-400">
-                              <li><strong className="text-gray-300">CPU:</strong> 4+ cores (e.g., Intel i5 / Ryzen 5)</li>
-                              <li><strong className="text-gray-300">RAM:</strong> 8 GB+ (for fast parallel builds)</li>
-                              <li><strong className="text-gray-300">Storage:</strong> 2 GB free disk space (SSD)</li>
-                              <li><strong className="text-gray-300">Compiler:</strong> GCC 11+ or Clang 14+</li>
-                              <li><strong className="text-gray-300">Build Tool:</strong> Ninja (highly recommended)</li>
+                              <li><strong className="text-gray-300">Compiler:</strong> one with C++20 support</li>
+                              <li><strong className="text-gray-300">Build tools:</strong> CMake 3.16 or newer, Ninja, pkg-config</li>
+                              <li><strong className="text-gray-300">Source:</strong> Git, with submodules</li>
+                              <li><strong className="text-gray-300">Checked on:</strong> Ubuntu 24.04</li>
                           </ul>
                       </div>
                   </div>
 
                   <h2>Software Dependencies</h2>
-                  <p>The Zepra engine stack relies on modern C++17 paradigms and explicit C allocations for critical loops. We minimize external dependencies to maintain OS-independence, but compiling the standalone native browser requires the following libraries.</p>
+                  <p>Zepra is written in C++20 with its own engine. It still uses system libraries for encryption, fonts, windows and graphics. FFmpeg is not needed to build: Zepra looks for it when it runs.</p>
 
                   <div className="bg-amber-500/10 border border-amber-500/20 p-4 rounded-xl flex items-start gap-4 mb-8 not-prose">
                       <AlertTriangle className="w-6 h-6 text-amber-500 shrink-0 mt-0.5" />
                       <div>
                           <h4 className="text-amber-500 font-bold mb-1">C++ Standards Note</h4>
-                          <p className="text-sm text-amber-200/80">ZepraScript and WebCore strictly require C++17 support. Ensure your compiler is updated before proceeding. C++20 features are explicitly avoided to guarantee compatibility with older NeolyxOS kernel headers.</p>
+                          <p className="text-sm text-amber-200/80">The whole project is built as C++20. An older compiler that only knows C++17 cannot build it.</p>
                       </div>
                   </div>
 
                   <h3>Ubuntu / Debian Based Systems</h3>
-                  <p>Install the required compilation toolchain and headers via apt:</p>
+                  <p>Install the toolchain and headers with apt. This is the list the project uses to build its packages on Ubuntu 24.04 (<code>installer/linux/build-deps.txt</code>):</p>
 <pre><code className="language-bash">{`sudo apt update
 sudo apt install \\
     build-essential \\
+    ca-certificates \\
     cmake \\
-    ninja-build \\
+    curl \\
+    file \\
+    git \\
     libcurl4-openssl-dev \\
-    libssl-dev \\
-    libx11-dev \\
-    libgl1-mesa-dev \\
-    libfreetype6-dev \\
+    libfontconfig-dev \\
+    libfreetype-dev \\
+    libgl-dev \\
+    libglu1-mesa-dev \\
     libharfbuzz-dev \\
-    libsdl2-dev \\
     libjson-c-dev \\
-    libsqlite3-dev`}</code></pre>
+    libsdl2-dev \\
+    libssl-dev \\
+    libwebp-dev \\
+    libx11-dev \\
+    libxrandr-dev \\
+    ninja-build \\
+    patchelf \\
+    pkg-config \\
+    python3 \\
+    zlib1g-dev`}</code></pre>
 
                   <h3>Arch Linux based systems</h3>
-                  <p>Install the required compilation toolchain and headers via pacman:</p>
+                  <p>The project does not test builds on Arch. These packages should match the Ubuntu list:</p>
 <pre><code className="language-bash">{`sudo pacman -S \\
     base-devel \\
     cmake \\
     ninja \\
+    git \\
     curl \\
     openssl \\
     libx11 \\
+    libxrandr \\
     mesa \\
+    glu \\
+    fontconfig \\
     freetype2 \\
     harfbuzz \\
+    libwebp \\
     sdl2 \\
     json-c \\
-    sqlite`}</code></pre>
+    zlib`}</code></pre>
 
                   <h3>macOS (Homebrew)</h3>
-                  <p>macOS builds are supported primarily for developer debugging.</p>
-<pre><code className="language-bash">{`brew install cmake ninja sdl2 curl openssl sqlite harfbuzz freetype`}</code></pre>
+                  <p>There is no macOS release yet, and recent changes were tested on Linux only. The project&apos;s macOS build check installs:</p>
+<pre><code className="language-bash">{`brew install ninja pkg-config freetype harfbuzz webp openssl@3 json-c`}</code></pre>
 
                   <hr />
                   
                   <h2>Compilation Verification</h2>
-                  <p>To verify that all requirements have been met, simply run a configuration pass with CMake:</p>
-<pre><code className="language-bash">{`mkdir build && cd build
-cmake .. -G Ninja -DZEPRA_BUILD_TESTS=ON`}</code></pre>
+                  <p>To check that everything is installed, get the source and run the configure step:</p>
+<pre><code className="language-bash">{`git clone --recursive https://github.com/ketiveezepra/Zepra.git
+cd Zepra
+cmake -S . -B build_ninja -G Ninja -DCMAKE_BUILD_TYPE=Release -DUSE_NXRENDER=ON`}</code></pre>
                   
-                  <p>If CMake completes without missing package errors, your system meets all requirements to compile ZepraBrowser.</p>
+                  <p>If CMake finishes without missing package errors, build with <code>./build.sh release</code>. The browser is then at <code>build_ninja/bin/zepra_browser</code>.</p>
 
               </div>
           </div>
