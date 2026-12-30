@@ -1,9 +1,43 @@
-.dial { width: 100%; height: auto; display: block; }
+/* ---- The first screen: night over water, reaching up behind the menu ---- */
+.first {
+  --ground: clamp(9rem, 24svh, 15rem);
+  position: relative; isolation: isolate; overflow: hidden; color: #fff;
+  margin-top: -72px; padding-top: 72px;
+  background:
+    radial-gradient(60rem 40rem at 76% 92%, rgb(255 90 190 / 0.75), rgb(255 90 190 / 0) 70%),
+    linear-gradient(to bottom, #0a0338, #2a0a5e 45%, #6d1684 78%, #a3228f);
+}
+.stage { min-height: calc(100svh - 72px); padding-top: 2.5rem; padding-bottom: calc(var(--ground) + 1rem); }
 
-.rim { fill: #0d0d12; stroke: rgb(255 255 255 / 0.14); stroke-width: 1; }
-.minuteMark { stroke: rgb(255 255 255 / 0.28); stroke-width: 0.8; }
-.hourMark { stroke: rgb(255 255 255 / 0.75); stroke-width: 1.8; }
-.noon { stroke: #f88787; stroke-width: 3; }
+.scenery { position: absolute; inset: 0; z-index: -1; }
+.stars { position: absolute; inset: 0; width: 100%; height: 100%; }
+.twinkle { animation: twinkle 4s ease-in-out infinite alternate; }
+
+.water { position: absolute; inset: auto 0 0; height: calc(var(--ground) * 0.5); background: linear-gradient(to bottom, #c22bb4, #4b1a9c 60%, #1d0f6e); }
+.water svg { width: 100%; height: 100%; display: block; }
+.cliff { position: absolute; left: 0; bottom: 0; height: var(--ground); width: auto; max-width: none; }
+.tail { transform-origin: -18px 66px; animation: wag 2.4s ease-in-out infinite alternate; }
+
+/* ---- The planet ---- */
+.sky { position: relative; width: min(100%, 24rem); margin-inline: auto; }
+.planet { position: relative; aspect-ratio: 1; }
+.face { position: absolute; inset: 0; border-radius: 50%; overflow: hidden; isolation: isolate; background: #fff; box-shadow: 0 0 5rem rgb(255 120 200 / 0.45); }
+/* The planet's own colour lies over the ink, so white paper turns cream, peach and pink */
+.face::after {
+  content: ""; position: absolute; inset: 0; mix-blend-mode: multiply;
+  background: linear-gradient(135deg, #fff0bd 8%, #ffd0a8 40%, #ff9fd2 72%, #8d6bff 100%);
+}
+.ink { position: absolute; inset: 0; background: url("/landing/ink.webp") center / cover; }
+.ink canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 0.5s ease; }
+.ink canvas[data-shown="true"] { opacity: 1; }
+
+.ringFar, .ringNear { position: absolute; inset: -41%; width: 182%; height: 182%; fill: none; pointer-events: none; }
+
+/* ---- The clock on it ---- */
+.dial { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.minuteMark { stroke: rgb(18 6 74 / 0.6); stroke-width: 1; }
+.hourMark { stroke: #12064a; stroke-width: 2.4; }
+.noon { stroke: #12064a; stroke-width: 5; }
 
 .hands { opacity: 0; transition: opacity 0.4s ease; }
 .dial[data-ready="true"] .hands { opacity: 1; }
@@ -11,16 +45,37 @@
 
 /* The SVG's origin is the centre of the dial */
 .hour, .minute, .second { transform-origin: 0 0; }
-.hour { stroke: #fff; stroke-width: 5; }
-.minute { stroke: #fff; stroke-width: 3; }
-.second line { stroke: #f88787; stroke-width: 1.4; }
-.second circle { fill: #f88787; }
+.hour { stroke: #12064a; stroke-width: 6.5; }
+.minute { stroke: #12064a; stroke-width: 4; }
+.second line { stroke: #d1003f; stroke-width: 2; }
+.second circle { fill: #d1003f; }
 
 /* The second hand overshoots a little and settles, like a clock's */
 .dial[data-ready="true"] .second { transition: transform 0.2s cubic-bezier(0.3, 2.1, 0.5, 1); }
 
 .digits { font-variant-numeric: tabular-nums; }
 
+/* ---- After midnight: the downloads take the clock's place ---- */
+.panel {
+  position: relative; margin-top: -72%; padding: 1.5rem; border-radius: 1.5rem;
+  background: var(--color-indigo-deep); border: 1px solid rgb(255 255 255 / 0.2); box-shadow: 0 1.5rem 3rem rgb(10 3 56 / 0.5);
+}
+
+@media (max-width: 639px) {
+  .first { --ground: 8.5rem; }
+  /* The words fill a phone's width: keep the sky behind them plain */
+  .stars { mask-image: linear-gradient(#000 5rem, transparent 6.5rem); }
+}
+@media (min-width: 1024px) {
+  .sky { width: min(100%, 31rem, 60svh); }
+  .panel { position: absolute; margin: 0; top: 50%; left: 50%; transform: translate(-50%, -50%); width: min(24rem, 86%); }
+}
+
+@keyframes twinkle { to { opacity: 0.15; } }
+@keyframes wag { from { transform: rotate(-5deg); } to { transform: rotate(9deg); } }
+
 @media (prefers-reduced-motion: reduce) {
   .dial[data-ready="true"] .second { transition: none; }
+  .ink canvas { display: none; }
+  .twinkle, .tail { animation: none; }
 }

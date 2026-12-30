@@ -3,7 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Home, FileText, MessageSquare, ShoppingBag, User as UserIcon } from 'lucide-react';
+import { Home, FileText, MessageSquare, Download, User as UserIcon } from 'lucide-react';
 
 export function MobileNav() {
   const [user, setUser] = useState<any>(null);
@@ -35,11 +35,11 @@ export function MobileNav() {
     { label: 'Home', icon: Home, href: '/' },
     { label: 'Docs', icon: FileText, href: '/docs' },
     { label: 'Community', icon: MessageSquare, href: '/community' },
-    { label: 'Blog', icon: FileText, href: '/blog' },
+    { label: 'Download', icon: Download, href: '/download' },
   ];
 
   return (
-    <div className="md:hidden fixed bottom-6 left-4 right-4 z-50 bg-[#09090b]/80 backdrop-blur-2xl border border-white/10 rounded-3xl px-2 py-2 shadow-[0_10px_50px_rgba(0,0,0,0.8)] pb-safe-offset">
+    <div className="md:hidden fixed bottom-6 left-4 right-4 z-50 bg-night/80 backdrop-blur-2xl border border-white/10 rounded-3xl px-2 py-2 shadow-[0_10px_50px_rgba(0,0,0,0.8)] pb-safe-offset">
       <div className="flex items-center justify-around w-full">
         {navItems.map((item) => {
           const isActive = pathname === item.href || (item.href !== '/' && pathname?.startsWith(item.href));
@@ -49,7 +49,7 @@ export function MobileNav() {
               key={item.href} 
               href={item.href}
               className={`flex flex-col items-center justify-center p-2 rounded-xl transition-all ${
-                isActive ? 'text-blue-500 bg-blue-500/10' : 'text-zinc-500 hover:text-zinc-300'
+                isActive ? 'text-cream bg-white/10' : 'text-violet-200 hover:text-white'
               }`}
             >
               <Icon size={20} strokeWidth={isActive ? 2.5 : 2} />
@@ -64,7 +64,7 @@ export function MobileNav() {
             <Link 
               href="/settings"
               className={`flex flex-col items-center justify-center p-2 rounded-xl transition-all ${
-                pathname?.startsWith('/settings') ? 'text-blue-500 bg-blue-500/10' : 'text-zinc-500 hover:text-zinc-300'
+                pathname?.startsWith('/settings') ? 'text-cream bg-white/10' : 'text-violet-200 hover:text-white'
               }`}
             >
               <div className="w-6 h-6 rounded-full bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center text-[10px] font-bold shadow-inner text-white mb-0.5">
@@ -75,7 +75,7 @@ export function MobileNav() {
           ) : (
             <button 
               onClick={handleLogin}
-              className="flex flex-col items-center justify-center p-2 rounded-xl transition-all text-zinc-500 hover:text-zinc-300"
+              className="flex flex-col items-center justify-center p-2 rounded-xl transition-all text-violet-200 hover:text-white"
             >
               <UserIcon size={20} />
               <span className="text-[10px] mt-1 font-medium">Log In</span>

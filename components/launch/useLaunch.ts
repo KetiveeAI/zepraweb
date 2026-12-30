@@ -33,7 +33,7 @@ export function useLaunch() {
     };
 
     const asked = Date.now();
-    fetch('/api/release', { cache: 'no-store' })
+    fetch('/api/release', { cache: 'no-store', signal: AbortSignal.timeout(3000) })
       .then((res) => (res.ok ? res.json() : Promise.reject(new Error(String(res.status)))))
       .then((status: ReleaseStatus) => {
         if (stopped) return;

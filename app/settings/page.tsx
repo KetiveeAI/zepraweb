@@ -720,7 +720,7 @@ export default function SettingsPage() {
                  <div className="p-10 text-center bg-black/30 border border-white/5 rounded-2xl">
                    <Heart className="w-10 h-10 text-zinc-600 mx-auto mb-3" />
                    <p className="text-zinc-400 font-medium">No donation records found for your account.</p>
-                   <Link href="/dev" className="text-blue-400 text-sm hover:underline mt-2 inline-block">Support the project →</Link>
+                   <Link href="/sponsor" className="text-blue-400 text-sm hover:underline mt-2 inline-block">Support the project →</Link>
                  </div>
                ) : (
                  <div className="space-y-4">

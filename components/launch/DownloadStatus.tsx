@@ -1,27 +1,16 @@
 "use client";
 
 import React from 'react';
-import Link from 'next/link';
-import { RELEASES_URL, VERSION } from '@/app/lib/release';
-import { ReleaseDownloads } from './ReleaseDownloads';
+import { Platforms } from './Platforms';
 import { useLaunch } from './useLaunch';
 
+/** The download list, which turns into links by itself when the release is out. */
 export function DownloadStatus() {
   const { phase, assets } = useLaunch();
-
-  if (phase === 'live') return <ReleaseDownloads assets={assets} />;
-  if (phase === 'publishing') {
-    return (
-      <p className="text-zinc-300" role="status">
-        The files are going up now, and the buttons appear here by themselves. You can also watch the{' '}
-        <a href={RELEASES_URL} className="underline underline-offset-4 hover:text-white">releases page</a>.
-      </p>
-    );
-  }
   return (
-    <p className="text-zinc-300">
-      Zepra {VERSION} comes out at 12:00 am India time on 1 January 2027. The download buttons appear here then.{' '}
-      <Link href="/" className="underline underline-offset-4 hover:text-white">See the countdown</Link>
-    </p>
+    <div className="rounded-3xl bg-indigo-deep border border-white/15 p-6 sm:p-8" role="status">
+      <h2 className="sr-only">Choose your system</h2>
+      <Platforms phase={phase} assets={assets} />
+    </div>
   );
 }

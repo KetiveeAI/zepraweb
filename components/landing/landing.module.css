@@ -1,0 +1,12 @@
+.parcel { display: block; width: 100%; height: auto; stroke: #2b1b4d; stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+.fur { fill: #fff; }
+.pop { animation: pop 6s ease-in-out infinite; }
+.blink { animation: blink 4.6s linear infinite; }
+
+/* The pictures of each step on "How it works" */
+.sheet { background: #fff; color: #0c0533; border-radius: 0.75rem; }
+.drawn { background: url("/landing/ink.webp") center / cover; }
+
+@keyframes pop { 0%, 60%, 100% { transform: translateY(0); } 72%, 80% { transform: translateY(34px); } }
+@keyframes blink { 0%, 94%, 100% { transform: scaleY(1); } 97% { transform: scaleY(0.1); } }
+@media (prefers-reduced-motion: reduce) { .pop, .blink { animation: none; } }
