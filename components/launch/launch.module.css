@@ -1,0 +1,26 @@
+.dial { width: 100%; height: auto; display: block; }
+
+.rim { fill: #0d0d12; stroke: rgb(255 255 255 / 0.14); stroke-width: 1; }
+.minuteMark { stroke: rgb(255 255 255 / 0.28); stroke-width: 0.8; }
+.hourMark { stroke: rgb(255 255 255 / 0.75); stroke-width: 1.8; }
+.noon { stroke: #f88787; stroke-width: 3; }
+
+.hands { opacity: 0; transition: opacity 0.4s ease; }
+.dial[data-ready="true"] .hands { opacity: 1; }
+.hands line { stroke-linecap: round; }
+
+/* The SVG's origin is the centre of the dial */
+.hour, .minute, .second { transform-origin: 0 0; }
+.hour { stroke: #fff; stroke-width: 5; }
+.minute { stroke: #fff; stroke-width: 3; }
+.second line { stroke: #f88787; stroke-width: 1.4; }
+.second circle { fill: #f88787; }
+
+/* The second hand overshoots a little and settles, like a clock's */
+.dial[data-ready="true"] .second { transition: transform 0.2s cubic-bezier(0.3, 2.1, 0.5, 1); }
+
+.digits { font-variant-numeric: tabular-nums; }
+
+@media (prefers-reduced-motion: reduce) {
+  .dial[data-ready="true"] .second { transition: none; }
+}
