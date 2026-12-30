@@ -2,7 +2,16 @@
 @plugin "@tailwindcss/typography";
 
 @theme inline {
-  --color-background: #000000;
+  /* Night sky over water: the site's own colours */
+  --color-night: #0c0533;
+  --color-indigo-deep: #1a0a56;
+  --color-plum: #4a1072;
+  --color-berry: #a81f93;
+  --color-blossom: #ff9ad8;
+  --color-peach: #ffb48a;
+  --color-cream: #ffe6a6;
+
+  --color-background: #0c0533;
   --color-foreground: #ffffff;
   --font-sans: Arial, Helvetica, sans-serif;
   --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;

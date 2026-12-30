@@ -49,7 +49,7 @@ export default function ContactPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#09090b] text-white pt-24 pb-24 px-6 lg:px-8">
+    <div className="min-h-screen bg-night text-white pt-24 pb-24 px-6 lg:px-8">
       <div className="max-w-2xl mx-auto">
         <div className="mb-12">
           <Link href="/" className="inline-flex items-center gap-2 text-sm text-zinc-500 hover:text-white transition-colors">

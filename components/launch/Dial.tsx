@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { type Ref } from 'react';
 import styles from './launch.module.css';
 
 const MARKS = Array.from({ length: 60 }, (_, i) => i);
@@ -7,13 +7,12 @@ const MARKS = Array.from({ length: 60 }, (_, i) => i);
  * A clock showing India's time. The angles come from the seconds left, so the three
  * hands only ever move forward and all reach twelve at the launch.
  */
-export function Dial({ seconds }: { seconds: number | null }) {
+export function Dial({ seconds, ref }: { seconds: number | null; ref?: Ref<SVGSVGElement> }) {
   const left = seconds ?? 0;
   const turn = (degrees: number) => ({ transform: `rotate(${degrees}deg)` });
 
   return (
-    <svg viewBox="-110 -110 220 220" className={styles.dial} data-ready={seconds !== null} aria-hidden="true">
-      <circle r="106" className={styles.rim} />
+    <svg ref={ref} viewBox="-110 -110 220 220" className={styles.dial} data-ready={seconds !== null} aria-hidden="true">
       {MARKS.map((i) => (
         <line
           key={i}
@@ -33,4 +32,16 @@ export function Dial({ seconds }: { seconds: number | null }) {
       </g>
     </svg>
   );
+}
+
+/** Where the second hand's tip is on the screen, and which way it is going. */
+export function handTip(dial: SVGSVGElement, seconds: number) {
+  const box = dial.getBoundingClientRect();
+  const angle = (-seconds * 6 * Math.PI) / 180;
+  const reach = (90 / 220) * box.width;
+  return {
+    x: box.left + box.width / 2 + Math.sin(angle) * reach,
+    y: box.top + box.height / 2 - Math.cos(angle) * reach,
+    along: [Math.cos(angle), Math.sin(angle)] as const,
+  };
 }

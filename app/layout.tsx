@@ -9,8 +9,8 @@ import ThemeBackground from "../components/ThemeBackground";
 import { SmoothScrollProvider } from "../components/providers/SmoothScrollProvider";
 
 export const metadata: Metadata = {
-  title: "ZepraBrowser | The Next-Gen Engine",
-  description: "A high-performance, community-driven browser engine designed from scratch.",
+  title: "Zepra Browser",
+  description: "A web browser for Linux with its own engine, made by Ketivee.",
 };
 
 export default function RootLayout({
@@ -20,11 +20,11 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className="dark" data-scroll-behavior="smooth" suppressHydrationWarning>
-      <body suppressHydrationWarning className="antialiased min-h-screen flex flex-col bg-black text-white overflow-x-hidden">
+      <body suppressHydrationWarning className="antialiased min-h-screen flex flex-col bg-night text-white overflow-x-hidden">
         <ThemeProvider>
           <SmoothScrollProvider>
             <ThemeBackground />
-            <NextTopLoader color="#3b82f6" showSpinner={false} />
+            <NextTopLoader color="#ff9ad8" showSpinner={false} />
             <Navbar />
             <main className="flex-grow pt-[72px] pb-[80px] md:pb-0">
               {children}

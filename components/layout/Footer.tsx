@@ -5,26 +5,26 @@ import { Mail, Github, Globe, Twitter, Youtube, Linkedin } from 'lucide-react';
 
 export function Footer() {
   return (
-    <footer className="border-t border-white/10 bg-black pt-16 pb-8 px-8 mt-24">
+    <footer className="border-t border-white/10 bg-night pt-16 pb-8 px-8">
       <div className="max-w-7xl mx-auto grid grid-cols-2 md:grid-cols-6 gap-8 md:gap-12">
         
         <div className="col-span-2 md:col-span-2 mb-4 md:mb-0">
           <div className="flex items-center gap-3 mb-4">
             <Image src="/resources/icons/zepra.svg" alt="Zepra Logo" width={32} height={32} />
             <h3 className="text-2xl font-bold tracking-tighter text-white">
-              Zepra<span className="text-blue-500">Browser</span>
+              Zepra<span className="text-blossom">Browser</span>
             </h3>
           </div>
-          <p className="text-zinc-400 max-w-md mb-6 leading-relaxed">
-            A next-generation, community-driven browser engine designed from scratch for maximum performance, security, and developer control. 
+          <p className="text-violet-200 max-w-md mb-6 leading-relaxed">
+            A web browser for Linux with its own engine.
           </p>
           
-          <div className="p-5 rounded-xl bg-gradient-to-br from-blue-900/10 to-purple-900/10 border border-white/10 mb-6">
+          <div className="p-5 rounded-xl bg-gradient-to-br from-plum/60 to-indigo-deep border border-white/10 mb-6">
              <h4 className="text-white font-semibold mb-3 flex items-center gap-2">
-              <Globe size={18} className="text-blue-500" /> By Ketivee
+              <Globe size={18} className="text-blossom" /> By Ketivee
             </h4>
-            <p className="text-sm text-zinc-400 mb-4">
-              ZepraBrowser is proudly incubated by Ketivee AI. Discover our other projects and join our growing open-source ecosystem.
+            <p className="text-sm text-violet-200 mb-4">
+              Zepra is made by Ketivee AI. Have a look at what else we make.
             </p>
             <div className="flex flex-wrap gap-2 md:gap-3 text-sm">
                 <a href="https://ketivee.com" className="px-3 py-1.5 bg-white/5 hover:bg-white/10 border border-white/10 rounded-lg text-white transition-colors">Ketivee.com</a>
@@ -35,34 +35,36 @@ export function Footer() {
         </div>
         
         <div>
-          <h4 className="text-white font-semibold mb-6">Engine Architecture</h4>
-          <ul className="space-y-4 text-zinc-400 text-sm">
-            <li><Link href="/dev" className="hover:text-blue-400 transition-colors">NXRender</Link></li>
-            <li><Link href="/dev" className="hover:text-blue-400 transition-colors">ZepraScript Runtime</Link></li>
-            <li><Link href="/dev" className="hover:text-blue-400 transition-colors">Capability Sandboxing</Link></li>
-            <li><Link href="/dev" className="hover:text-blue-400 transition-colors">System UI Framework</Link></li>
+          <h4 className="text-white font-semibold mb-6">Inside Zepra</h4>
+          <ul className="space-y-4 text-violet-200 text-sm">
+            <li><Link href="/understand" className="hover:text-cream transition-colors">How it works</Link></li>
+            <li><Link href="/docs/nxrender" className="hover:text-cream transition-colors">NXRender: drawing</Link></li>
+            <li><Link href="/docs/zeprascript" className="hover:text-cream transition-colors">ZepraScript: JavaScript</Link></li>
+            <li><Link href="/docs/webcore" className="hover:text-cream transition-colors">webCore: pages and layout</Link></li>
+            <li><Link href="/docs/networking" className="hover:text-cream transition-colors">NXNet: network</Link></li>
           </ul>
         </div>
         
         <div>
           <h4 className="text-white font-semibold mb-6">Resources</h4>
-          <ul className="space-y-4 text-zinc-400 text-sm">
-            <li><Link href="/docs" className="hover:text-blue-400 transition-colors">Developer Hub</Link></li>
-            <li><Link href="/docs" className="hover:text-blue-400 transition-colors">API Reference</Link></li>
-            <li><Link href="/feedback" className="hover:text-blue-400 transition-colors">Submit Feedback & Patches</Link></li>
-            <li><Link href="/community" className="hover:text-blue-400 transition-colors">Community Forum</Link></li>
-            <li><Link href="/sponsor" className="hover:text-blue-400 transition-colors">Support Development</Link></li>
+          <ul className="space-y-4 text-violet-200 text-sm">
+            <li><Link href="/download" className="hover:text-cream transition-colors">Download</Link></li>
+            <li><Link href="/docs" className="hover:text-cream transition-colors">Docs</Link></li>
+            <li><Link href="/docs/api-support" className="hover:text-cream transition-colors">Web APIs in Zepra</Link></li>
+            <li><Link href="/feedback" className="hover:text-cream transition-colors">Send feedback</Link></li>
+            <li><Link href="/community" className="hover:text-cream transition-colors">Community</Link></li>
+            <li><Link href="/sponsor" className="hover:text-cream transition-colors">Sponsor</Link></li>
             <li>
-                <a href="https://github.com/ketiveezepra/Zepra" target="_blank" rel="noopener noreferrer" className="hover:text-blue-400 transition-colors flex items-center gap-2">
-                    <Github size={14} /> Repository
+                <a href="https://github.com/ketiveezepra/Zepra" target="_blank" rel="noopener noreferrer" className="hover:text-cream transition-colors flex items-center gap-2">
+                    <Github size={14} /> Source code
                 </a>
             </li>
           </ul>
         </div>
 
         <div>
-           <h4 className="text-white font-semibold mb-6">Contact & Support</h4>
-           <ul className="space-y-4 text-zinc-400 text-sm">
+           <h4 className="text-white font-semibold mb-6">Contact</h4>
+           <ul className="space-y-4 text-violet-200 text-sm">
              <li>
                  <a href="mailto:support@ketivee.com" className="flex items-center gap-2 hover:text-white transition-colors">
                      <Mail size={16} /> support@ketivee.com
@@ -80,7 +82,7 @@ export function Footer() {
                   </div>
                   <div className="flex flex-col">
                     <span className="text-sm font-medium">Business & Partnership</span>
-                    <span className="text-xs text-zinc-500">Contact Form</span>
+                    <span className="text-xs text-violet-300">Contact Form</span>
                   </div>
                 </Link>
              </li>
@@ -88,20 +90,20 @@ export function Footer() {
         </div>
 
         <div>
-           <h4 className="text-white font-semibold mb-6">Social Links</h4>
-           <ul className="space-y-4 text-zinc-400 text-sm">
+           <h4 className="text-white font-semibold mb-6">Follow</h4>
+           <ul className="space-y-4 text-violet-200 text-sm">
              <li>
-                 <a href="https://x.com/ZepraBrowser" target="_blank" rel="noopener noreferrer" className="hover:text-blue-400 transition-colors flex items-center gap-2">
+                 <a href="https://x.com/ZepraBrowser" target="_blank" rel="noopener noreferrer" className="hover:text-cream transition-colors flex items-center gap-2">
                      <Twitter size={14} /> X (Twitter)
                  </a>
              </li>
              <li>
-                 <a href="https://www.youtube.com/@ketivee" target="_blank" rel="noopener noreferrer" className="hover:text-blue-400 transition-colors flex items-center gap-2">
+                 <a href="https://www.youtube.com/@ketivee" target="_blank" rel="noopener noreferrer" className="hover:text-cream transition-colors flex items-center gap-2">
                      <Youtube size={14} /> YouTube
                  </a>
              </li>
              <li>
-                 <a href="https://www.linkedin.com/company/ketiveeai" target="_blank" rel="noopener noreferrer" className="hover:text-blue-400 transition-colors flex items-center gap-2">
+                 <a href="https://www.linkedin.com/company/ketiveeai" target="_blank" rel="noopener noreferrer" className="hover:text-cream transition-colors flex items-center gap-2">
                      <Linkedin size={14} /> LinkedIn
                  </a>
              </li>
@@ -110,7 +112,7 @@ export function Footer() {
         
       </div>
       
-      <div className="max-w-7xl mx-auto mt-16 pt-8 border-t border-white/10 flex flex-col md:flex-row items-center justify-between text-zinc-500 text-xs">
+      <div className="max-w-7xl mx-auto mt-16 pt-8 border-t border-white/10 flex flex-col md:flex-row items-center justify-between text-violet-300 text-xs">
         <p>© {new Date().getFullYear()} Ketivee AI / ZepraBrowser Project.</p>
         <div className="flex gap-6 mt-4 md:mt-0">
           <Link href="/terms" className="hover:text-white transition-colors">Terms of Service</Link>

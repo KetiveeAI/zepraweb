@@ -606,7 +606,7 @@ export default function CommunityPage() {
 
 
   return (
-    <div className="min-h-screen pt-[120px] pb-24 px-4 sm:px-6 lg:px-8 flex flex-col items-center bg-[#09090b] selection:bg-blue-500/30">
+    <div className="min-h-screen pt-[120px] pb-24 px-4 sm:px-6 lg:px-8 flex flex-col items-center bg-night selection:bg-blue-500/30">
       
       <div className="w-full max-w-7xl relative">
 
@@ -617,7 +617,7 @@ export default function CommunityPage() {
             Zepra <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-purple-500">Community</span>
           </h1>
           <p className="text-lg text-zinc-400 max-w-2xl mx-auto">
-            Connect with browser engineers, ask questions, share extensions, and help shape the future of native web.
+            Ask a question, show what you made, or tell us what broke.
           </p>
         </div>
 
